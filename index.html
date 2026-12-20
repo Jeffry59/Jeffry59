@@ -1,0 +1,779 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MORRIS OFICIAL</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+
+header {
+  background: #172438;
+  padding: 20px;
+  border-bottom: 2px solid #00bfff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+header h1 { color: #00c8ff; margin: 0; }
+
+.container {
+  max-width: 1400px;
+  margin: auto;
+  padding: 22px;
+}
+
+button {
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #526780;
+  background: #0b1727;
+  color: white;
+}
+
+.login-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: linear-gradient(135deg,#07111f,#183653);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.login-box {
+  background: #172438;
+  border: 1px solid #00bfff;
+  border-radius: 18px;
+  padding: 28px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.login-box h2 { color: #00c8ff; }
+
+.primary {
+  width: 100%;
+  background: #00bfff;
+  color: #07111f;
+  margin-top: 10px;
+}
+
+.logout {
+  background: #e63946;
+  color: white;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.tab {
+  background: #30445f;
+  color: white;
+}
+
+.tab.active {
+  background: #00bfff;
+  color: #07111f;
+}
+
+.panel {
+  background: #1c2c42;
+  border: 1px solid #30445f;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.stats {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  flex: 1;
+  min-width: 140px;
+  padding: 18px;
+  background: #1c2c42;
+  border-radius: 12px;
+}
+
+.stat strong {
+  display: block;
+  color: #00d4ff;
+  font-size: 25px;
+  margin-top: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 18px;
+}
+
+.device {
+  background: #1c2c42;
+  border: 1px solid #30445f;
+  border-radius: 15px;
+  padding: 15px;
+}
+
+.device img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.device h3 { color: #00d4ff; }
+
+.status { color: #35e69b; }
+
+.youtube {
+  width: 100%;
+  background: #ff0033;
+  color: white;
+  margin-top: 10px;
+}
+
+.info {
+  width: 100%;
+  background: #30445f;
+  color: white;
+  margin-top: 8px;
+}
+
+.user-card {
+  background: #263c56;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+}
+
+.role {
+  color: #00d4ff;
+  font-weight: bold;
+}
+
+.action-button {
+  background: #00bfff;
+  color: #07111f;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.danger {
+  background: #e63946;
+  color: white;
+}
+
+.hidden { display: none !important; }
+
+.message {
+  color: #35e69b;
+  margin-top: 10px;
+}
+
+.error {
+  color: #ff7777;
+  margin-top: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #8294aa;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN Y REGISTRO -->
+
+<div class="login-screen" id="loginScreen">
+
+  <div class="login-box">
+
+    <div style="font-size:55px">🚀</div>
+
+    <h2>MORRIS OFICIAL</h2>
+    <p id="authTitle">INICIAR SESIÓN</p>
+
+    <div id="loginForm">
+
+      <input id="loginUser"
+        placeholder="Nombre de usuario"
+        autocomplete="username">
+
+      <input id="loginPass"
+        type="password"
+        placeholder="Contraseña"
+        autocomplete="current-password">
+
+      <button class="primary" onclick="login()">
+        ENTRAR
+      </button>
+
+      <button class="primary"
+        style="background:#30445f;color:white"
+        onclick="showRegister()">
+        CREAR CUENTA NUEVA
+      </button>
+
+    </div>
+
+    <div id="registerForm" class="hidden">
+
+      <input id="registerUser"
+        placeholder="Crear nombre de usuario"
+        autocomplete="username">
+
+      <input id="registerPass"
+        type="password"
+        placeholder="Crear contraseña"
+        autocomplete="new-password">
+
+      <input id="registerConfirm"
+        type="password"
+        placeholder="Confirmar contraseña"
+        autocomplete="new-password">
+
+      <button class="primary" onclick="register()">
+        REGISTRARME
+      </button>
+
+      <button class="primary"
+        style="background:#30445f;color:white"
+        onclick="showLogin()">
+        VOLVER AL INICIO
+      </button>
+
+    </div>
+
+    <div id="authMessage"></div>
+
+  </div>
+</div>
+
+<!-- PANEL PRINCIPAL -->
+
+<div id="dashboard" class="hidden">
+
+<header>
+  <h1>🚀 MORRIS OFICIAL</h1>
+  <button class="logout" onclick="logout()">
+    CERRAR SESIÓN
+  </button>
+</header>
+
+<div class="container">
+
+  <div class="panel" id="welcome"></div>
+
+  <div class="stats">
+    <div class="stat">
+      Dispositivos
+      <strong>10</strong>
+    </div>
+
+    <div class="stat">
+      Usuarios registrados
+      <strong id="totalUsers">1</strong>
+    </div>
+
+    <div class="stat">
+      Plataforma
+      <strong>WEB</strong>
+    </div>
+  </div>
+
+  <!-- NAVEGACIÓN -->
+
+  <div class="tabs">
+
+    <button class="tab active"
+      onclick="showTab('devices',this)">
+      📱 Dispositivos
+    </button>
+
+    <button class="tab hidden"
+      id="adminTab"
+      onclick="showTab('users',this)">
+      👥 Usuarios y rangos
+    </button>
+
+  </div>
+
+  <!-- DISPOSITIVOS -->
+
+  <section id="devicesSection">
+
+    <h2>📱 MORRIS OFICIAL - DISPOSITIVOS</h2>
+
+    <div class="grid" id="devices"></div>
+
+  </section>
+
+  <!-- ADMINISTRACIÓN DE CUENTAS -->
+
+  <section id="usersSection" class="hidden">
+
+    <div class="panel">
+
+      <h2>👑 Administración de rangos</h2>
+
+      <p>
+        Busca una cuenta y selecciona el rango que deseas asignarle.
+      </p>
+
+      <label>Nombre del usuario</label>
+
+      <input id="targetUser"
+        placeholder="Escribe el nombre de usuario">
+
+      <label>Nuevo rango</label>
+
+      <select id="newRole">
+        <option value="usuario">Usuario</option>
+        <option value="administrador">Administrador</option>
+        <option value="owner">Owner</option>
+      </select>
+
+      <button class="action-button"
+        onclick="changeRole()">
+        GUARDAR NUEVO RANGO
+      </button>
+
+      <div id="roleMessage"></div>
+
+    </div>
+
+    <div class="panel">
+
+      <h2>👥 Cuentas registradas</h2>
+
+      <input id="searchUser"
+        placeholder="Buscar cuenta..."
+        oninput="renderUsers()">
+
+      <div id="userList"></div>
+
+    </div>
+
+  </section>
+
+</div>
+
+<footer>
+  MORRIS OFICIAL © 2026
+</footer>
+
+</div>
+
+<script>
+
+// ==================================
+// CUENTAS Y ALMACENAMIENTO
+// ==================================
+
+const STORAGE_KEY = "morris_accounts_v1";
+
+let accounts = JSON.parse(
+  localStorage.getItem(STORAGE_KEY) || "null"
+);
+
+// Cuenta inicial del dueño
+
+if (!accounts) {
+  accounts = [
+    {
+      username: "el Morris",
+      password: "el Morris",
+      role: "owner"
+    }
+  ];
+  saveAccounts();
+}
+
+let currentUser = null;
+
+function saveAccounts() {
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(accounts)
+  );
+}
+
+function getAccount(username) {
+  return accounts.find(
+    a => a.username.toLowerCase() === username.toLowerCase()
+  );
+}
+
+// ==================================
+// INICIO Y REGISTRO
+// ==================================
+
+function showRegister() {
+  document.getElementById("loginForm").classList.add("hidden");
+  document.getElementById("registerForm").classList.remove("hidden");
+  document.getElementById("authTitle").textContent = "REGISTRAR NUEVA CUENTA";
+  clearMessage();
+}
+
+function showLogin() {
+  document.getElementById("registerForm").classList.add("hidden");
+  document.getElementById("loginForm").classList.remove("hidden");
+  document.getElementById("authTitle").textContent = "INICIAR SESIÓN";
+  clearMessage();
+}
+
+function clearMessage() {
+  document.getElementById("authMessage").textContent = "";
+  document.getElementById("authMessage").className = "";
+}
+
+function register() {
+
+  const username = document.getElementById("registerUser").value.trim();
+  const password = document.getElementById("registerPass").value;
+  const confirm = document.getElementById("registerConfirm").value;
+
+  if (username.length < 3) {
+    return authError("El usuario debe tener mínimo 3 caracteres.");
+  }
+
+  if (password.length < 4) {
+    return authError("La contraseña debe tener mínimo 4 caracteres.");
+  }
+
+  if (password !== confirm) {
+    return authError("Las contraseñas no coinciden.");
+  }
+
+  if (getAccount(username)) {
+    return authError("Ese nombre de usuario ya existe.");
+  }
+
+  accounts.push({
+    username: username,
+    password: password,
+    role: "usuario"
+  });
+
+  saveAccounts();
+
+  document.getElementById("registerUser").value = "";
+  document.getElementById("registerPass").value = "";
+  document.getElementById("registerConfirm").value = "";
+
+  showLogin();
+
+  authSuccess("¡Cuenta creada! Tu rango inicial es USUARIO.");
+  document.getElementById("loginUser").value = username;
+}
+
+function login() {
+
+  const username = document.getElementById("loginUser").value.trim();
+  const password = document.getElementById("loginPass").value;
+
+  const account = getAccount(username);
+
+  if (!account || account.password !== password) {
+    return authError("Usuario o contraseña incorrectos.");
+  }
+
+  currentUser = account;
+
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  document.getElementById("loginPass").value = "";
+
+  updateDashboard();
+
+}
+
+function logout() {
+  currentUser = null;
+
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("loginScreen").classList.remove("hidden");
+
+  showLogin();
+}
+
+function authError(message) {
+  const box = document.getElementById("authMessage");
+  box.textContent = message;
+  box.className = "error";
+}
+
+function authSuccess(message) {
+  const box = document.getElementById("authMessage");
+  box.textContent = message;
+  box.className = "message";
+}
+
+// ==================================
+// PANEL Y PERMISOS
+// ==================================
+
+function updateDashboard() {
+
+  document.getElementById("welcome").textContent =
+    "Bienvenido: " + currentUser.username +
+    " | Rango: " + currentUser.role.toUpperCase();
+
+  document.getElementById("adminTab").classList.toggle(
+    "hidden",
+    currentUser.role !== "owner"
+  );
+
+  document.getElementById("totalUsers").textContent =
+    accounts.length;
+
+  renderUsers();
+
+  showTab("devices", document.querySelector(".tab"));
+
+}
+
+function showTab(tab, button) {
+
+  if (tab === "users" &&
+      currentUser.role !== "owner") {
+    alert("No tienes permiso para administrar rangos.");
+    return;
+  }
+
+  document.getElementById("devicesSection").classList.toggle(
+    "hidden", tab !== "devices"
+  );
+
+  document.getElementById("usersSection").classList.toggle(
+    "hidden", tab !== "users"
+  );
+
+  document.querySelectorAll(".tab").forEach(b =>
+    b.classList.remove("active")
+  );
+
+  if (button) button.classList.add("active");
+
+}
+
+// ==================================
+// CAMBIAR RANGOS
+// ==================================
+
+function changeRole() {
+
+  if (!currentUser || currentUser.role !== "owner") {
+    alert("Solo el OWNER puede cambiar rangos.");
+    return;
+  }
+
+  const username =
+    document.getElementById("targetUser").value.trim();
+
+  const role =
+    document.getElementById("newRole").value;
+
+  const account = getAccount(username);
+
+  if (!account) {
+    return roleError("No encontramos esa cuenta.");
+  }
+
+  account.role = role;
+
+  saveAccounts();
+
+  renderUsers();
+
+  document.getElementById("roleMessage").textContent =
+    "Rango actualizado: " + account.username +
+    " ahora es " + role.toUpperCase();
+
+  document.getElementById("roleMessage").className = "message";
+
+  document.getElementById("targetUser").value = "";
+
+  if (account === currentUser) {
+    updateDashboard();
+  }
+
+}
+
+function roleError(message) {
+  const box = document.getElementById("roleMessage");
+  box.textContent = message;
+  box.className = "error";
+}
+
+// ==================================
+// LISTA DE CUENTAS
+// ==================================
+
+function renderUsers() {
+
+  const list = document.getElementById("userList");
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  const search =
+    document.getElementById("searchUser")?.value.toLowerCase() || "";
+
+  accounts.filter(a =>
+    a.username.toLowerCase().includes(search)
+  ).forEach(account => {
+
+    const card = document.createElement("div");
+    card.className = "user-card";
+
+    const name = document.createElement("strong");
+    name.textContent = account.username;
+
+    const role = document.createElement("p");
+    role.className = "role";
+    role.textContent = "Rango: " + account.role.toUpperCase();
+
+    card.appendChild(name);
+    card.appendChild(role);
+
+    if (currentUser && currentUser.role === "owner") {
+
+      const select = document.createElement("select");
+
+      ["usuario", "administrador", "owner"].forEach(r => {
+        const option = document.createElement("option");
+        option.value = r;
+        option.textContent = r.toUpperCase();
+        select.appendChild(option);
+      });
+
+      select.value = account.role;
+
+      const button = document.createElement("button");
+      button.className = "action-button";
+      button.textContent = "CAMBIAR RANGO";
+
+      button.onclick = () => {
+        document.getElementById("targetUser").value = account.username;
+        document.getElementById("newRole").value = select.value;
+        changeRole();
+      };
+
+      card.appendChild(select);
+      card.appendChild(button);
+
+    }
+
+    list.appendChild(card);
+
+  });
+
+}
+
+// ==================================
+// DISPOSITIVOS
+// ==================================
+
+const devices = Array.from(
+  {length: 10},
+  () => ({
+    name: "MORRIS OFICIAL",
+    brand: "MORRIS OFICIAL"
+  })
+);
+
+const image =
+"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800";
+
+const container = document.getElementById("devices");
+
+devices.forEach(device => {
+
+  const card = document.createElement("div");
+  card.className = "device";
+
+  card.innerHTML = `
+    <img src="${image}" alt="MORRIS OFICIAL">
+    <h3>MORRIS OFICIAL</h3>
+    <div class="brand">MORRIS OFICIAL</div>
+    <p class="status">● DISPOSITIVO VIRTUAL</p>
+    <button class="youtube" onclick="openYoutube()">
+      ▶ ABRIR YOUTUBE
+    </button>
+    <button class="info" onclick="showInfo()">
+      INFORMACIÓN
+    </button>
+  `;
+
+  container.appendChild(card);
+
+});
+
+function openYoutube() {
+  window.open(
+    "https://www.youtube.com/",
+    "_blank",
+    "noopener,noreferrer"
+  );
+}
+
+function showInfo() {
+  alert("Dispositivo virtual MORRIS OFICIAL");
+}
+
+// ENTER PARA INICIAR SESIÓN
+
+document.addEventListener("keydown", e => {
+  if (
+    e.key === "Enter" &&
+    !document.getElementById("loginScreen").classList.contains("hidden")
+  ) {
+    if (!document.getElementById("registerForm").classList.contains("hidden")) {
+      register();
+    } else {
+      login();
+    }
+  }
+});
+
+</script>
+</body>
+</html>
