@@ -7,356 +7,248 @@
 <title>RBN Oficial</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#101827;
- color:white;
-}
-header{
- background:#17243a;
- padding:20px;
- text-align:center;
- border-bottom:2px solid #2878ff;
-}
+body{margin:0;font-family:Arial;background:#101827;color:white}
+header{background:#17243a;padding:20px;text-align:center;border-bottom:2px solid #2878ff}
 h1{margin:0;color:#62a0ff}
 .container{max-width:1100px;margin:25px auto;padding:15px}
-.panel{
- background:#1b2a42;
- padding:22px;
- border-radius:14px;
- max-width:430px;
- margin:35px auto;
- box-shadow:0 5px 25px #0005;
-}
-input{
- width:100%;
- padding:13px;
- margin:8px 0;
- border:0;
- border-radius:8px;
- font-size:15px;
-}
-button{
- border:0;
- border-radius:8px;
- padding:12px 15px;
- margin:5px 3px;
- cursor:pointer;
- font-weight:bold;
-}
+.panel{background:#1b2a42;padding:22px;border-radius:14px;max-width:430px;margin:35px auto}
+input{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px}
+button{border:0;border-radius:8px;padding:12px 15px;margin:5px 3px;cursor:pointer;font-weight:bold}
 .primary{background:#2878ff;color:white}
 .google{background:white;color:#222}
 .youtube{background:#ed2525;color:white}
 .logout{background:#536174;color:white}
-.success{color:#65e6a0}
 .hidden{display:none!important}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:16px;
- margin-top:20px;
-}
-.device{
- background:#1b2a42;
- border:1px solid #344b6b;
- border-radius:14px;
- padding:18px;
- text-align:center;
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
+.device{background:#1b2a42;border:1px solid #344b6b;border-radius:14px;padding:18px;text-align:center}
 .device h3{color:#76aaff}
 .device p{font-size:13px;color:#c2cee0}
-.status{
- padding:8px;
- background:#101827;
- border-radius:7px;
- font-size:13px;
- margin:10px 0;
-}
-#main{display:none}
-#notice{
- background:#713b16;
- color:#fff;
- padding:14px;
- border-radius:9px;
- margin:12px 0;
- display:none;
-}
+.status{padding:8px;background:#101827;border-radius:7px;font-size:13px;margin:10px 0}
+.success{color:#65e6a0}
 .small{font-size:12px;color:#b9c6d8}
-a{color:#8ebaff}
+#main{display:none}
 </style>
 </head>
-
 <body>
 
 <header>
- <h1>RBN OFICIAL</h1>
- <p>Panel de dispositivos virtuales</p>
+<h1>RBN OFICIAL</h1>
+<p>Panel de dispositivos virtuales</p>
 </header>
 
-<!-- INICIO DE SESIÓN -->
 <section id="loginPanel" class="panel">
- <h2>Iniciar sesión</h2>
- <input id="loginUser" placeholder="Nombre de usuario">
- <input id="loginPass" type="password" placeholder="Contraseña">
+<h2>Iniciar sesión</h2>
+<input id="loginUser" placeholder="Nombre de usuario">
+<input id="loginPass" type="password" placeholder="Contraseña">
 
- <label>
-  <input type="checkbox" id="showPass" style="width:auto">
-  Mostrar contraseña
- </label>
- <br>
- <label>
-  <input type="checkbox" id="remember" style="width:auto">
-  Recordar usuario
- </label>
+<label><input type="checkbox" id="showPass" style="width:auto"> Mostrar contraseña</label>
+<br>
+<label><input type="checkbox" id="remember" style="width:auto"> Recordar usuario</label>
 
- <button class="primary" style="width:100%" onclick="login()">
-  ENTRAR
- </button>
+<button class="primary" style="width:100%" onclick="login()">ENTRAR</button>
 
- <hr>
- <h3>Crear una cuenta</h3>
- <input id="newUser" placeholder="Nuevo usuario">
- <input id="newPass" type="password" placeholder="Crear contraseña">
- <button class="google" style="width:100%" onclick="register()">
-  REGISTRARME
- </button>
- <p class="small">
-  Los registros de esta versión se guardan solamente en este navegador.
- </p>
- <p id="loginMessage"></p>
+<hr>
+
+<h3>¿No tienes cuenta?</h3>
+<p>Para crear una cuenta nueva de Google, pulsa aquí:</p>
+
+<button class="google" style="width:100%" onclick="createGoogleAccount()">
+➕ REGISTRAR UNA NUEVA CUENTA DE GOOGLE
+</button>
+
+<p class="small">
+Después de crear tu cuenta de Google, regresa a RBN Oficial para continuar.
+</p>
+
+<p id="loginMessage"></p>
 </section>
 
-<!-- PÁGINA PRINCIPAL -->
 <main id="main">
- <div class="container">
+<div class="container">
 
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
-   <div>
-    <h2>Bienvenido a RBN Oficial</h2>
-    <p id="welcome"></p>
-   </div>
-   <button class="logout" onclick="logout()">Cerrar sesión</button>
-  </div>
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+<div>
+<h2>Bienvenido a RBN Oficial</h2>
+<p id="welcome"></p>
+</div>
+<button class="logout" onclick="logout()">Cerrar sesión</button>
+</div>
 
-  <div id="ceoPanel" class="device hidden">
-   <h2>Panel principal del CEO</h2>
-   <p>Cuenta principal: Morris</p>
-   <h3>Usuarios registrados</h3>
-   <div id="usersList"></div>
-  </div>
+<div id="ceoPanel" class="device hidden">
+<h2>Panel principal del CEO</h2>
+<p>Cuenta principal: Morris</p>
+<h3>Usuarios registrados</h3>
+<div id="usersList"></div>
+</div>
 
-  <h2>Mis dispositivos virtuales</h2>
-  <p>Selecciona un dispositivo para iniciar sesión en Google y abrir YouTube.</p>
+<h2>Mis dispositivos virtuales</h2>
+<p>Selecciona un dispositivo para iniciar sesión en Google y abrir YouTube.</p>
+<div id="devices" class="grid"></div>
 
-  <div id="devices" class="grid"></div>
-
- </div>
+</div>
 </main>
 
 <script>
-const USERS_KEY = "RBN_OFICIAL_USERS_V5";
-const REMEMBER_KEY = "RBN_OFICIAL_REMEMBERED_USERNAME";
-const GOOGLE_KEY = "RBN_GOOGLE_DEVICE_STATUS";
+const USERS_KEY="RBN_OFICIAL_USERS_V5";
+const REMEMBER_KEY="RBN_OFICIAL_REMEMBERED_USERNAME";
+const GOOGLE_KEY="RBN_GOOGLE_DEVICE_STATUS";
 
-let users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+let users=JSON.parse(localStorage.getItem(USERS_KEY)||"[]");
 
 if(!users.some(u=>u.username==="Morris")){
- users.push({
-  username:"Morris",
-  password:"el Morris",
-  role:"owner"
- });
- saveUsers();
+users.push({username:"Morris",password:"el Morris",role:"owner"});
+saveUsers();
 }
 
 function saveUsers(){
- localStorage.setItem(USERS_KEY,JSON.stringify(users));
+localStorage.setItem(USERS_KEY,JSON.stringify(users));
+}
+
+/* ABRIR CREACIÓN OFICIAL DE GOOGLE */
+function createGoogleAccount(){
+window.open(
+"https://accounts.google.com/signup",
+"_blank",
+"noopener,noreferrer"
+);
 }
 
 function login(){
- const username=document.getElementById("loginUser").value.trim();
- const password=document.getElementById("loginPass").value;
- const user=users.find(u=>u.username===username && u.password===password);
+const username=document.getElementById("loginUser").value.trim();
+const password=document.getElementById("loginPass").value;
+const user=users.find(u=>u.username===username&&u.password===password);
 
- if(!user){
-  document.getElementById("loginMessage").textContent="Usuario o contraseña incorrectos.";
-  return;
- }
-
- if(document.getElementById("remember").checked){
-  localStorage.setItem(REMEMBER_KEY,username);
- }else{
-  localStorage.removeItem(REMEMBER_KEY);
- }
-
- sessionStorage.setItem("RBN_SESSION",username);
- showMain(user);
+if(!user){
+document.getElementById("loginMessage").textContent="Usuario o contraseña incorrectos.";
+return;
 }
 
-function register(){
- const username=document.getElementById("newUser").value.trim();
- const password=document.getElementById("newPass").value;
-
- if(username.length<3 || password.length<4){
-  alert("El usuario debe tener al menos 3 caracteres y la contraseña 4.");
-  return;
- }
-
- if(users.some(u=>u.username.toLowerCase()===username.toLowerCase())){
-  alert("Ese usuario ya existe.");
-  return;
- }
-
- users.push({username,password,role:"usuario"});
- saveUsers();
-
- alert("¡Cuenta creada correctamente! Ya puedes iniciar sesión.");
- document.getElementById("loginUser").value=username;
- document.getElementById("loginPass").value="";
- document.getElementById("newUser").value="";
- document.getElementById("newPass").value="";
+if(document.getElementById("remember").checked){
+localStorage.setItem(REMEMBER_KEY,username);
+}else{
+localStorage.removeItem(REMEMBER_KEY);
 }
 
-function showMain(user){
- document.getElementById("loginPanel").style.display="none";
- document.getElementById("main").style.display="block";
- document.getElementById("welcome").textContent=
-  "Usuario: "+user.username+" | Rango: "+user.role;
-
- if(user.role==="owner"){
-  document.getElementById("ceoPanel").classList.remove("hidden");
-  renderUsers();
- }
-
- renderDevices();
+sessionStorage.setItem("RBN_SESSION",username);
+showMain(user);
 }
 
 function logout(){
- sessionStorage.removeItem("RBN_SESSION");
- location.reload();
+sessionStorage.removeItem("RBN_SESSION");
+location.reload();
+}
+
+function showMain(user){
+document.getElementById("loginPanel").style.display="none";
+document.getElementById("main").style.display="block";
+document.getElementById("welcome").textContent=
+"Usuario: "+user.username+" | Rango: "+user.role;
+
+if(user.role==="owner"){
+document.getElementById("ceoPanel").classList.remove("hidden");
+renderUsers();
+}
+renderDevices();
 }
 
 function renderUsers(){
- const list=document.getElementById("usersList");
- list.innerHTML="";
-
- users.forEach(u=>{
-  const item=document.createElement("div");
-  item.className="status";
-  item.textContent=u.username+" — "+u.role;
-  list.appendChild(item);
- });
+const list=document.getElementById("usersList");
+list.innerHTML="";
+users.forEach(u=>{
+const item=document.createElement("div");
+item.className="status";
+item.textContent=u.username+" — "+u.role;
+list.appendChild(item);
+});
 }
 
 function getGoogleStatus(){
- try{
-  return JSON.parse(localStorage.getItem(GOOGLE_KEY)||"{}");
- }catch(e){return {}}
+try{return JSON.parse(localStorage.getItem(GOOGLE_KEY)||"{}")}
+catch(e){return {}}
 }
 
 function saveGoogleStatus(status){
- localStorage.setItem(GOOGLE_KEY,JSON.stringify(status));
+localStorage.setItem(GOOGLE_KEY,JSON.stringify(status));
 }
 
 function startGoogle(device){
- window.open(
-  "https://accounts.google.com/ServiceLogin?service=youtube",
-  "_blank"
- );
-
- alert(
-  "Se abrió el acceso oficial de Google. " +
-  "Inicia sesión allí y regresa a RBN Oficial. " +
-  "Esta página no puede comprobar automáticamente tu sesión."
- );
+window.open("https://accounts.google.com/ServiceLogin?service=youtube","_blank");
+alert("Inicia sesión en Google y luego regresa a RBN Oficial.");
 }
 
 function confirmGoogle(device){
- const status=getGoogleStatus();
- status[device]=true;
- saveGoogleStatus(status);
- renderDevices();
- alert("Has marcado este dispositivo como listo para abrir YouTube.");
+const status=getGoogleStatus();
+status[device]=true;
+saveGoogleStatus(status);
+renderDevices();
+alert("Estado marcado manualmente. No es una verificación real de Google.");
 }
 
 function closeGoogle(device){
- const status=getGoogleStatus();
- delete status[device];
- saveGoogleStatus(status);
- renderDevices();
+const status=getGoogleStatus();
+delete status[device];
+saveGoogleStatus(status);
+renderDevices();
 }
 
 function openVideo(device){
- const status=getGoogleStatus();
-
- if(!status[device]){
-  alert("Debes iniciar sesión en la cuenta de Google para seguir reproduciendo el video.");
-  return;
- }
-
- window.open(
-  "https://youtu.be/M9UeRm6JMJc?si=cKIl_bw6y3SoUKGa",
-  "_blank"
- );
+const status=getGoogleStatus();
+if(!status[device]){
+alert("Debes iniciar sesión en la cuenta de Google para seguir reproduciendo el video.");
+return;
+}
+window.open("https://youtu.be/M9UeRm6JMJc?si=cKIl_bw6y3SoUKGa","_blank");
 }
 
 function renderDevices(){
- const area=document.getElementById("devices");
- const status=getGoogleStatus();
- area.innerHTML="";
+const area=document.getElementById("devices");
+const status=getGoogleStatus();
+area.innerHTML="";
 
- for(let i=1;i<=10;i++){
-  const device="telefono"+i;
-  const connected=!!status[device];
+for(let i=1;i<=10;i++){
+const device="telefono"+i;
+const connected=!!status[device];
+const card=document.createElement("div");
+card.className="device";
 
-  const card=document.createElement("div");
-  card.className="device";
-
-  card.innerHTML=`
-   <h3>Teléfono ${i}</h3>
-   <div class="status">
-    ${connected
-     ? '<span class="success">Google marcado como iniciado</span>'
-     : 'Google no iniciado'}
-   </div>
-   <button class="google" onclick="startGoogle('${device}')">
-    Iniciar sesión con Google
-   </button>
-   <button class="primary" onclick="confirmGoogle('${device}')">
-    Ya inicié sesión
-   </button>
-   <button class="youtube" onclick="openVideo('${device}')">
-    ▶ Abrir YouTube
-   </button>
-   <button class="logout" onclick="closeGoogle('${device}')">
-    Cerrar estado de Google
-   </button>
-   <p class="small">
-    El estado es una confirmación manual, no una verificación de Google.
-   </p>
-  `;
-
-  area.appendChild(card);
- }
+card.innerHTML=`
+<h3>Teléfono ${i}</h3>
+<div class="status">
+${connected?'<span class="success">Google marcado como iniciado</span>':'Google no iniciado'}
+</div>
+<button class="google" onclick="startGoogle('${device}')">
+Iniciar sesión con Google
+</button>
+<button class="primary" onclick="confirmGoogle('${device}')">
+Ya inicié sesión
+</button>
+<button class="youtube" onclick="openVideo('${device}')">
+▶ Abrir YouTube
+</button>
+<button class="logout" onclick="closeGoogle('${device}')">
+Cerrar estado de Google
+</button>
+<p class="small">La confirmación es manual, no verifica la sesión real.</p>
+`;
+area.appendChild(card);
+}
 }
 
 document.getElementById("showPass").addEventListener("change",function(){
- document.getElementById("loginPass").type=this.checked?"text":"password";
+document.getElementById("loginPass").type=this.checked?"text":"password";
 });
 
 const remembered=localStorage.getItem(REMEMBER_KEY);
 if(remembered){
- document.getElementById("loginUser").value=remembered;
- document.getElementById("remember").checked=true;
+document.getElementById("loginUser").value=remembered;
+document.getElementById("remember").checked=true;
 }
 
 const activeUser=sessionStorage.getItem("RBN_SESSION");
 if(activeUser){
- const user=users.find(u=>u.username===activeUser);
- if(user)showMain(user);
+const user=users.find(u=>u.username===activeUser);
+if(user)showMain(user);
 }
 </script>
-
 </body>
 </html>
