@@ -14,8 +14,11 @@ button{border:0;border-radius:8px;padding:12px 16px;background:#2878ff;color:whi
 button:hover{filter:brightness(1.15)}
 input,select{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #39445a;border-radius:7px;background:#172033;color:white}
 label{font-size:14px}
-.show-password{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.show-password{display:flex;align-items:center;gap:8px;margin:0}
 .show-password input{width:auto;margin:0}
+.login-options{display:flex;gap:20px;flex-wrap:wrap;margin:12px 0 18px}
+.login-options label{display:flex;align-items:center;gap:7px}
+.login-options input{width:auto;margin:0}
 .screen{max-width:1100px;margin:35px auto;padding:20px}
 .panel{background:#182235;padding:25px;border-radius:14px;border:1px solid #2b3c58;margin-bottom:20px}
 .auth{max-width:430px;margin:65px auto}
@@ -47,14 +50,25 @@ th,td{padding:10px;border-bottom:1px solid #34445d;text-align:left}
 <section id="loginScreen" class="screen auth">
 <div class="panel">
 <h2>Iniciar sesión</h2>
+
 <label>Usuario</label>
-<input id="loginUser" placeholder="Escribe tu usuario">
+<input id="loginUser" placeholder="Escribe tu usuario" autocomplete="username">
+
 <label>Contraseña</label>
-<input id="loginPassword" type="password" placeholder="Escribe tu contraseña">
-<label class="show-password">
-<input type="checkbox" onchange="togglePassword('loginPassword',this.checked)">
+<input id="loginPassword" type="password" placeholder="Escribe tu contraseña" autocomplete="current-password">
+
+<div class="login-options">
+<label>
+<input type="checkbox" id="showLoginPassword" onchange="togglePassword('loginPassword',this.checked)">
 Mostrar contraseña
 </label>
+
+<label>
+<input type="checkbox" id="rememberUser" onchange="rememberUserChanged()">
+Recordar usuario
+</label>
+</div>
+
 <button style="width:100%" onclick="login()">Entrar</button>
 <p id="loginMessage" class="muted"></p>
 <hr>
@@ -97,15 +111,12 @@ Mostrar contraseñas
 <h3>Guardar usuario nuevo</h3>
 <label>Nombre de usuario</label>
 <input id="adminNewUser" placeholder="Nombre del usuario">
-
 <label>Contraseña</label>
 <input id="adminNewPassword" type="password" placeholder="Contraseña">
-
 <label class="show-password">
 <input type="checkbox" onchange="togglePassword('adminNewPassword',this.checked)">
 Mostrar contraseña
 </label>
-
 <button class="save" onclick="adminCreateUser()">💾 GUARDAR USUARIO</button>
 <p id="adminMessage" class="muted"></p>
 
@@ -113,12 +124,7 @@ Mostrar contraseña
 <div class="table-wrap">
 <table>
 <thead>
-<tr>
-<th>Usuario</th>
-<th>Rango</th>
-<th>Vencimiento</th>
-<th>Acciones</th>
-</tr>
+<tr><th>Usuario</th><th>Rango</th><th>Vencimiento</th><th>Acciones</th></tr>
 </thead>
 <tbody id="usersTable"></tbody>
 </table>
@@ -133,10 +139,32 @@ Mostrar contraseña
 const VIDEO_URL="https://youtu.be/M9UeRm6JMJc?si=cKIl_bw6y3SoUKGa";
 const STORAGE_KEY="RBN_OFICIAL_USERS_V4";
 const OLD_STORAGE_KEY="RBN_OFICIAL_USERS_V3";
+const REMEMBER_KEY="RBN_OFICIAL_REMEMBERED_USERNAME";
 
 let currentUser=null;
 
 function $(id){return document.getElementById(id)}
+
+// RECORDAR USUARIO
+function loadRememberedUser(){
+ const saved=localStorage.getItem(REMEMBER_KEY);
+ if(saved){
+  $("loginUser").value=saved;
+  $("rememberUser").checked=true;
+ }
+}
+
+function rememberUserChanged(){
+ const username=$("loginUser").value.trim();
+
+ if($("rememberUser").checked){
+  if(username){
+   localStorage.setItem(REMEMBER_KEY,username);
+  }
+ }else{
+  localStorage.removeItem(REMEMBER_KEY);
+ }
+}
 
 function loadUsers(){
  try{
@@ -160,8 +188,7 @@ function saveUsers(){
   localStorage.setItem(STORAGE_KEY,JSON.stringify(users));
   return true;
  }catch(error){
-  alert("No se pudieron guardar los usuarios en este navegador.");
-  console.error(error);
+  alert("No se pudieron guardar los usuarios.");
   return false;
  }
 }
@@ -169,12 +196,7 @@ function saveUsers(){
 function ensureOwner(){
  let owner=users.find(u=>u.username.toLowerCase()==="morris");
  if(!owner){
-  users.push({
-   username:"Morris",
-   password:"el Morris",
-   role:"owner",
-   expiresAt:null
-  });
+  users.push({username:"Morris",password:"el Morris",role:"owner",expiresAt:null});
  }else{
   owner.role="owner";
   owner.expiresAt=null;
@@ -229,6 +251,14 @@ function login(){
  const username=$("loginUser").value.trim();
  const password=$("loginPassword").value;
 
+ if($("rememberUser").checked){
+  if(username){
+   localStorage.setItem(REMEMBER_KEY,username);
+  }
+ }else{
+  localStorage.removeItem(REMEMBER_KEY);
+ }
+
  const user=users.find(u=>
   u.username.toLowerCase()===username.toLowerCase() &&
   u.password===password
@@ -275,7 +305,7 @@ function register(){
   return;
  }
 
- alert("Cuenta guardada correctamente.");
+ alert("Cuenta creada correctamente.");
  $("loginUser").value=username;
  $("loginPassword").value="";
  $("registerUser").value="";
@@ -298,7 +328,6 @@ function openApp(){
  $("registerScreen").classList.add("hidden");
  $("appScreen").classList.remove("hidden");
  $("headerActions").classList.remove("hidden");
-
  $("loggedName").textContent="Usuario: "+user.username;
  $("myRole").textContent=user.role.toUpperCase();
 
@@ -316,6 +345,7 @@ function logout(){
  $("loginPassword").value="";
  $("loginMessage").textContent="";
  showLogin();
+ loadRememberedUser();
 }
 
 function renderDevices(){
@@ -343,11 +373,7 @@ function canCreate(){
 }
 
 function adminCreateUser(){
- if(!canCreate()){
-  alert("No tienes permiso para crear usuarios.");
-  return;
- }
-
+ if(!canCreate())return;
  users=loadUsers();
 
  const username=$("adminNewUser").value.trim();
@@ -363,14 +389,7 @@ function adminCreateUser(){
   return;
  }
 
- const newUser={
-  username:username,
-  password:password,
-  role:"usuario",
-  expiresAt:null
- };
-
- users.push(newUser);
+ users.push({username,password,role:"usuario",expiresAt:null});
 
  if(!saveUsers()){
   users.pop();
@@ -380,7 +399,6 @@ function adminCreateUser(){
  $("adminNewUser").value="";
  $("adminNewPassword").value="";
  $("adminMessage").textContent="¡Usuario guardado correctamente!";
-
  renderUsers();
 }
 
@@ -393,7 +411,6 @@ function changeRole(username,role,days){
  }
 
  users=loadUsers();
-
  const user=users.find(u=>u.username===username);
 
  if(!user || user.username.toLowerCase()==="morris"){
@@ -406,8 +423,7 @@ function changeRole(username,role,days){
 
  user.role=role;
  user.expiresAt=(days>0 && role!=="usuario")
-  ?Date.now()+days*24*60*60*1000
-  :null;
+  ?Date.now()+days*24*60*60*1000:null;
 
  if(!saveUsers()){
   user.role=oldRole;
@@ -438,7 +454,6 @@ function deleteUser(username){
   users=oldUsers;
   return;
  }
-
  renderUsers();
 }
 
@@ -458,7 +473,6 @@ function renderUsers(){
 
   if(me.role==="owner" && user.username.toLowerCase()!=="morris"){
    const safe=encodeURIComponent(user.username);
-
    actions=`
     <select id="role_${safe}">
      <option value="usuario">Usuario</option>
@@ -518,6 +532,10 @@ document.addEventListener("visibilitychange",function(){
   openApp();
  }
 });
+
+// Cargar el usuario recordado al abrir la página.
+loadRememberedUser();
+
 </script>
 </body>
 </html>
