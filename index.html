@@ -7,6 +7,7 @@
 <title>RBN Oficial</title>
 
 <style>
+
 *{box-sizing:border-box}
 
 body{
@@ -23,7 +24,10 @@ header{
  border-bottom:2px solid #2878ff;
 }
 
-h1{margin:0;color:#62a0ff}
+h1{
+ margin:0;
+ color:#62a0ff;
+}
 
 .container{
  max-width:1200px;
@@ -37,6 +41,7 @@ h1{margin:0;color:#62a0ff}
  border-radius:14px;
  max-width:430px;
  margin:35px auto;
+ box-shadow:0 5px 25px #0005;
 }
 
 input,select{
@@ -58,6 +63,7 @@ button{
 }
 
 button:hover{opacity:.85}
+button:disabled{opacity:.5;cursor:not-allowed}
 
 .primary{background:#2878ff;color:white}
 .google{background:white;color:#222}
@@ -91,7 +97,7 @@ button:hover{opacity:.85}
 }
 
 .status{
- padding:10px;
+ padding:12px;
  background:#101827;
  border-radius:7px;
  margin:10px 0;
@@ -118,9 +124,7 @@ button:hover{opacity:.85}
 }
 
 #main{display:none}
-
 #ceoPanel{margin-bottom:25px}
-
 #loginMessage{color:#ff9b9b}
 
 .options{
@@ -131,6 +135,14 @@ button:hover{opacity:.85}
 }
 
 .options input{width:auto}
+
+.notice{
+ background:#16452e;
+ border:1px solid #36c77c;
+ padding:14px;
+ border-radius:8px;
+ margin:12px 0;
+}
 
 </style>
 </head>
@@ -148,10 +160,14 @@ button:hover{opacity:.85}
 
  <h2>Iniciar sesión</h2>
 
- <input id="loginUser" placeholder="Nombre de usuario">
+ <input id="loginUser"
+ placeholder="Nombre de usuario"
+ autocomplete="username">
 
- <input id="loginPass" type="password"
- placeholder="Contraseña">
+ <input id="loginPass"
+ type="password"
+ placeholder="Contraseña"
+ autocomplete="current-password">
 
  <div class="options">
 
@@ -167,7 +183,8 @@ button:hover{opacity:.85}
 
  </div>
 
- <button class="primary" style="width:100%" onclick="login()">
+ <button id="loginButton" class="primary"
+ style="width:100%" onclick="login()" disabled>
   ENTRAR
  </button>
 
@@ -177,17 +194,21 @@ button:hover{opacity:.85}
 
  <h3>Registrar nuevo usuario</h3>
 
- <input id="newUser" placeholder="Nuevo usuario">
+ <input id="newUser"
+ placeholder="Nuevo usuario">
 
- <input id="newPass" type="password"
- placeholder="Nueva contraseña">
+ <input id="newPass"
+ type="password"
+ placeholder="Nueva contraseña"
+ autocomplete="new-password">
 
- <button class="primary" style="width:100%" onclick="register()">
+ <button id="registerButton" class="primary"
+ style="width:100%" onclick="register()" disabled>
   REGISTRAR USUARIO
  </button>
 
  <p class="small">
-  Versión local de demostración.
+  RBN Oficial — Versión local de demostración.
  </p>
 
 </section>
@@ -211,13 +232,15 @@ button:hover{opacity:.85}
 
  </div>
 
- <!-- PANEL CEO -->
+ <!-- PANEL PRIVADO DEL CEO -->
 
  <section id="ceoPanel" class="device hidden">
 
   <h2>👑 Panel privado del CEO</h2>
 
   <p>Cuenta principal: Morris</p>
+
+  <div id="newNotice" class="notice hidden"></div>
 
   <h3>Usuarios registrados</h3>
 
@@ -233,7 +256,7 @@ button:hover{opacity:.85}
 
  </section>
 
- <!-- DISPOSITIVOS -->
+ <!-- ADMINISTRACION DE DISPOSITIVOS -->
 
  <div class="toolbar">
 
@@ -253,7 +276,8 @@ button:hover{opacity:.85}
     ＋ CREAR DISPOSITIVO
    </button>
 
-   <button class="danger" onclick="deleteAllDevices()">
+   <button id="deleteAllButton" class="danger"
+   onclick="deleteAllDevices()">
     🗑 BORRAR TODOS LOS DISPOSITIVOS
    </button>
 
@@ -279,15 +303,15 @@ button:hover{opacity:.85}
 
 <script>
 
-/* CONFIGURACION */
+/* CONFIGURACION GENERAL */
 
 const USERS_KEY="RBN_OFICIAL_USERS_V5";
-
 const REMEMBER_KEY="RBN_OFICIAL_REMEMBERED_USERNAME";
-
 const HISTORY_KEY="RBN_HISTORY_V1";
+const RESET_KEY="RBN_CEO_RESET_V2";
 
-const VIDEO_URL="https://youtu.be/M9UeRm6JMJc?si=cKIl_bw6y3SoUKGa";
+const VIDEO_URL=
+"https://youtu.be/M9UeRm6JMJc?si=cKIl_bw6y3SoUKGa";
 
 function read(key,fallback){
 
@@ -302,11 +326,17 @@ function read(key,fallback){
 let users=read(USERS_KEY,[]);
 let history=read(HISTORY_KEY,[]);
 let currentUser=null;
+let ready=false;
 
 /* PROTECCION LOCAL DE CONTRASEÑAS */
 
 function toHex(bytes){
- return Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+
+ return Array.from(
+  bytes,
+  b=>b.toString(16).padStart(2,"0")
+ ).join("");
+
 }
 
 async function passwordHash(password,salt){
@@ -322,10 +352,12 @@ async function passwordHash(password,salt){
  );
 
  const result=await crypto.subtle.deriveBits({
+
   name:"PBKDF2",
   salt:encoder.encode(salt),
   iterations:600000,
   hash:"SHA-256"
+
  },key,256);
 
  return toHex(new Uint8Array(result));
@@ -334,9 +366,14 @@ async function passwordHash(password,salt){
 
 async function setPassword(user,password){
 
- user.salt=toHex(crypto.getRandomValues(new Uint8Array(16)));
+ user.salt=toHex(
+  crypto.getRandomValues(new Uint8Array(16))
+ );
 
- user.passwordHash=await passwordHash(password,user.salt);
+ user.passwordHash=await passwordHash(
+  password,
+  user.salt
+ );
 
  delete user.password;
 
@@ -346,7 +383,10 @@ async function verifyPassword(user,password){
 
  if(!user.passwordHash || !user.salt)return false;
 
- return await passwordHash(password,user.salt)===user.passwordHash;
+ return await passwordHash(
+  password,
+  user.salt
+ )===user.passwordHash;
 
 }
 
@@ -365,6 +405,8 @@ function saveUsers(){
 
 function addHistory(username,action,role){
 
+ history=read(HISTORY_KEY,[]);
+
  history.unshift({
 
   username,
@@ -381,9 +423,11 @@ function addHistory(username,action,role){
 
 }
 
-/* REGISTRO */
+/* REGISTRAR USUARIO */
 
 async function register(){
+
+ if(!ready)return;
 
  const username=document.getElementById("newUser").value.trim();
 
@@ -397,6 +441,8 @@ async function register(){
 
  }
 
+ users=read(USERS_KEY,[]);
+
  if(users.some(u=>u.username.toLowerCase()===username.toLowerCase())){
 
   alert("Este usuario ya existe. Inicia sesión con tu cuenta.");
@@ -408,15 +454,24 @@ async function register(){
  }
 
  const user={
+
   username,
   role:"usuario",
   blocked:false,
   registered:new Date().toLocaleString()
+
  };
 
  try{
 
   await setPassword(user,password);
+
+  users=read(USERS_KEY,[]);
+
+  if(users.some(u=>u.username.toLowerCase()===username.toLowerCase())){
+   alert("Este usuario ya existe.");
+   return;
+  }
 
   users.push(user);
 
@@ -434,22 +489,26 @@ async function register(){
 
  }catch{
 
-  alert("No se pudo guardar la cuenta. Abre la página desde localhost o HTTPS.");
+  alert("No se pudo guardar el usuario. Comprueba el almacenamiento del navegador.");
 
  }
 
 }
 
-/* INICIO DE SESION */
+/* INICIAR SESION */
 
 async function login(){
+
+ if(!ready)return;
 
  const username=document.getElementById("loginUser").value.trim();
 
  const password=document.getElementById("loginPass").value;
 
- const user=users.find(u=>
-  u.username.toLowerCase()===username.toLowerCase()
+ users=read(USERS_KEY,[]);
+
+ const user=users.find(
+  u=>u.username.toLowerCase()===username.toLowerCase()
  );
 
  let valid=false;
@@ -460,7 +519,7 @@ async function login(){
 
  }catch{
 
-  alert("Abre RBN Oficial desde localhost o HTTPS.");
+  alert("No se pudo verificar la contraseña.");
 
   return;
 
@@ -492,6 +551,8 @@ async function login(){
   localStorage.removeItem(REMEMBER_KEY);
 
  }
+
+ document.getElementById("loginPass").value="";
 
  sessionStorage.setItem("RBN_SESSION",user.username);
 
@@ -588,7 +649,6 @@ function createDevice(){
  data.devices.push({
 
   id:data.next,
-
   name:"Teléfono "+data.next
 
  });
@@ -611,7 +671,9 @@ function deleteDevice(id){
 
  const data=getDeviceData();
 
- data.devices=data.devices.filter(d=>d.id!==id);
+ data.devices=data.devices.filter(
+  d=>d.id!==id
+ );
 
  saveDeviceData(data);
 
@@ -637,16 +699,11 @@ function deleteAllDevices(){
 
  if(!confirm(
   "¿Estás seguro de borrar todos los dispositivos? Esta acción no se puede deshacer."
- )){
-
-  return;
-
- }
+ ))return;
 
  saveDeviceData({
 
   next:1,
-
   devices:[]
 
  });
@@ -657,18 +714,14 @@ function deleteAllDevices(){
 
 }
 
-/* CREAR CUENTA DE GOOGLE */
+/* CREAR CUENTA OFICIAL DE GOOGLE */
 
 function createGoogleAccount(){
 
  window.open(
-
   "https://accounts.google.com/signup",
-
   "_blank",
-
   "noopener,noreferrer"
-
  );
 
 }
@@ -678,29 +731,21 @@ function createGoogleAccount(){
 function startGoogle(){
 
  window.open(
-
   "https://accounts.google.com/",
-
   "_blank",
-
   "noopener,noreferrer"
-
  );
 
 }
 
-/* ABRIR VIDEO */
+/* ABRIR VIDEO DE YOUTUBE */
 
 function openVideo(){
 
  window.open(
-
   VIDEO_URL,
-
   "_blank",
-
   "noopener,noreferrer"
-
  );
 
 }
@@ -725,6 +770,8 @@ function makeButton(text,style,action){
 
 function renderDevices(){
 
+ if(!currentUser)return;
+
  const data=getDeviceData();
 
  const area=document.getElementById("devices");
@@ -733,6 +780,9 @@ function renderDevices(){
 
  document.getElementById("deviceCount").textContent=
  data.devices.length;
+
+ document.getElementById("deleteAllButton").disabled=
+ data.devices.length===0;
 
  document.getElementById("emptyMessage").style.display=
  data.devices.length===0?"block":"none";
@@ -762,9 +812,7 @@ function renderDevices(){
   card.appendChild(makeButton(
 
    "Iniciar sesión con Google",
-
    "google",
-
    startGoogle
 
   ));
@@ -772,9 +820,7 @@ function renderDevices(){
   card.appendChild(makeButton(
 
    "Crear cuenta de Google",
-
    "google",
-
    createGoogleAccount
 
   ));
@@ -782,9 +828,7 @@ function renderDevices(){
   card.appendChild(makeButton(
 
    "▶ Abrir YouTube",
-
    "youtube",
-
    openVideo
 
   ));
@@ -792,9 +836,7 @@ function renderDevices(){
   card.appendChild(makeButton(
 
    "🗑 Eliminar dispositivo",
-
    "danger",
-
    ()=>deleteDevice(device.id)
 
   ));
@@ -803,7 +845,8 @@ function renderDevices(){
 
   note.className="small";
 
-  note.textContent="Acceso directo mediante la sesión de tu navegador.";
+  note.textContent=
+  "Acceso directo mediante la sesión de tu navegador.";
 
   card.appendChild(note);
 
@@ -823,7 +866,8 @@ function renderUsers(){
 
  area.innerHTML="";
 
- document.getElementById("userCount").textContent=users.length;
+ document.getElementById("userCount").textContent=
+ users.length;
 
  users.forEach(user=>{
 
@@ -865,7 +909,11 @@ function renderUsers(){
 
     saveUsers();
 
-    addHistory(user.username,"Cambio de rango",user.role);
+    addHistory(
+     user.username,
+     "Cambio de rango",
+     user.role
+    );
 
     renderUsers();
 
@@ -909,6 +957,50 @@ function renderUsers(){
 
    ));
 
+   /* RESTABLECER CONTRASEÑA */
+
+   row.appendChild(makeButton(
+
+    "Restablecer contraseña",
+
+    "primary",
+
+    async()=>{
+
+     if(!isCEO())return;
+
+     const password=prompt(
+      "Escribe una contraseña temporal de mínimo 8 caracteres:"
+     );
+
+     if(!password || password.length<8)return;
+
+     try{
+
+      await setPassword(user,password);
+
+      saveUsers();
+
+      addHistory(
+       user.username,
+       "Contraseña restablecida",
+       user.role
+      );
+
+      renderHistory();
+
+      alert("Contraseña restablecida correctamente.");
+
+     }catch{
+
+      alert("No se pudo restablecer la contraseña.");
+
+     }
+
+    }
+
+   ));
+
    /* ELIMINAR USUARIO */
 
    row.appendChild(makeButton(
@@ -923,13 +1015,21 @@ function renderUsers(){
 
      if(!confirm("¿Eliminar esta cuenta?"))return;
 
-     users=users.filter(u=>u.username!==user.username);
+     users=users.filter(
+      u=>u.username!==user.username
+     );
 
-     localStorage.removeItem("RBN_DEVICES_"+user.username);
+     localStorage.removeItem(
+      "RBN_DEVICES_"+user.username
+     );
 
      saveUsers();
 
-     addHistory(user.username,"Cuenta eliminada",user.role);
+     addHistory(
+      user.username,
+      "Cuenta eliminada",
+      user.role
+     );
 
      renderUsers();
 
@@ -947,15 +1047,39 @@ function renderUsers(){
 
 }
 
-/* MOSTRAR HISTORIAL */
+/* MOSTRAR HISTORIAL DEL CEO */
 
 function renderHistory(){
 
  if(!isCEO())return;
 
+ history=read(HISTORY_KEY,[]);
+
  const area=document.getElementById("historyList");
 
  area.innerHTML="";
+
+ const notice=document.getElementById("newNotice");
+
+ const lastRegistration=history.find(
+  item=>item.action==="Nuevo registro"
+ );
+
+ if(lastRegistration){
+
+  notice.classList.remove("hidden");
+
+  notice.textContent=
+  "🔔 Último usuario registrado: "+
+  lastRegistration.username+
+  " | Rango: "+lastRegistration.role+
+  " | "+lastRegistration.date;
+
+ }else{
+
+  notice.classList.add("hidden");
+
+ }
 
  if(history.length===0){
 
@@ -1024,6 +1148,16 @@ document.getElementById("remember").onchange=function(){
 
 };
 
+document.getElementById("loginUser").oninput=function(){
+
+ if(document.getElementById("remember").checked){
+
+  localStorage.setItem(REMEMBER_KEY,this.value);
+
+ }
+
+};
+
 /* ACTUALIZAR ENTRE PESTAÑAS */
 
 window.addEventListener("storage",event=>{
@@ -1062,7 +1196,7 @@ window.addEventListener("storage",event=>{
 
 });
 
-/* INICIALIZAR Y MIGRAR CUENTAS ANTERIORES */
+/* CONFIGURAR CUENTA PRINCIPAL MORRIS */
 
 async function initialize(){
 
@@ -1070,9 +1204,39 @@ async function initialize(){
 
   if(!window.crypto || !crypto.subtle){
 
-   throw new Error("Se requiere un contexto seguro.");
+   throw new Error("Se requiere HTTPS o localhost.");
 
   }
+
+  let owner=users.find(
+   u=>u.username.toLowerCase()==="morris"
+  );
+
+  if(!owner){
+
+   owner={
+    username:"Morris",
+    role:"owner",
+    blocked:false
+   };
+
+   await setPassword(owner,"12345678");
+
+   users.push(owner);
+
+  }else if(!localStorage.getItem(RESET_KEY)){
+
+   owner.username="Morris";
+
+   owner.role="owner";
+
+   owner.blocked=false;
+
+   await setPassword(owner,"12345678");
+
+  }
+
+  /* CONSERVAR Y MIGRAR USUARIOS ANTERIORES */
 
   for(const user of users){
 
@@ -1084,40 +1248,23 @@ async function initialize(){
 
   }
 
-  if(!users.some(u=>u.username==="Morris")){
-
-   const password=prompt(
-    "Crea una contraseña privada para Morris (mínimo 8 caracteres):"
-   );
-
-   if(!password || password.length<8){
-
-    document.getElementById("loginMessage").textContent=
-    "Recarga la página para configurar la cuenta principal.";
-
-    return;
-
-   }
-
-   const owner={
-    username:"Morris",
-    role:"owner",
-    blocked:false
-   };
-
-   await setPassword(owner,password);
-
-   users.push(owner);
-
-  }
-
   saveUsers();
+
+  localStorage.setItem(RESET_KEY,"true");
+
+  ready=true;
+
+  document.getElementById("loginButton").disabled=false;
+
+  document.getElementById("registerButton").disabled=false;
 
   const activeUser=sessionStorage.getItem("RBN_SESSION");
 
   if(activeUser){
 
-   const user=users.find(u=>u.username===activeUser);
+   const user=users.find(
+    u=>u.username===activeUser
+   );
 
    if(user && !user.blocked){
 
@@ -1127,10 +1274,12 @@ async function initialize(){
 
   }
 
- }catch{
+ }catch(error){
 
   document.getElementById("loginMessage").textContent=
-  "No se pudo inicializar. Abre la página desde localhost o HTTPS.";
+  "No se pudo iniciar RBN Oficial. Abre la página desde localhost o HTTPS.";
+
+  console.error(error);
 
  }
 
