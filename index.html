@@ -256,7 +256,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
  </section>
 
- <!-- ADMINISTRACION DE DISPOSITIVOS -->
+ <!-- DISPOSITIVOS -->
 
  <div class="toolbar">
 
@@ -469,8 +469,11 @@ async function register(){
   users=read(USERS_KEY,[]);
 
   if(users.some(u=>u.username.toLowerCase()===username.toLowerCase())){
+
    alert("Este usuario ya existe.");
+
    return;
+
   }
 
   users.push(user);
@@ -661,26 +664,6 @@ function createDevice(){
 
 }
 
-/* ELIMINAR UN DISPOSITIVO */
-
-function deleteDevice(id){
-
- if(!currentUser)return;
-
- if(!confirm("¿Quieres eliminar este dispositivo?"))return;
-
- const data=getDeviceData();
-
- data.devices=data.devices.filter(
-  d=>d.id!==id
- );
-
- saveDeviceData(data);
-
- renderDevices();
-
-}
-
 /* BORRAR TODOS LOS DISPOSITIVOS */
 
 function deleteAllDevices(){
@@ -719,9 +702,13 @@ function deleteAllDevices(){
 function createGoogleAccount(){
 
  window.open(
+
   "https://accounts.google.com/signup",
+
   "_blank",
+
   "noopener,noreferrer"
+
  );
 
 }
@@ -731,9 +718,13 @@ function createGoogleAccount(){
 function startGoogle(){
 
  window.open(
+
   "https://accounts.google.com/",
+
   "_blank",
+
   "noopener,noreferrer"
+
  );
 
 }
@@ -743,9 +734,13 @@ function startGoogle(){
 function openVideo(){
 
  window.open(
+
   VIDEO_URL,
+
   "_blank",
+
   "noopener,noreferrer"
+
  );
 
 }
@@ -812,7 +807,9 @@ function renderDevices(){
   card.appendChild(makeButton(
 
    "Iniciar sesión con Google",
+
    "google",
+
    startGoogle
 
   ));
@@ -820,7 +817,9 @@ function renderDevices(){
   card.appendChild(makeButton(
 
    "Crear cuenta de Google",
+
    "google",
+
    createGoogleAccount
 
   ));
@@ -828,16 +827,10 @@ function renderDevices(){
   card.appendChild(makeButton(
 
    "▶ Abrir YouTube",
+
    "youtube",
+
    openVideo
-
-  ));
-
-  card.appendChild(makeButton(
-
-   "🗑 Eliminar dispositivo",
-   "danger",
-   ()=>deleteDevice(device.id)
 
   ));
 
@@ -982,9 +975,13 @@ function renderUsers(){
       saveUsers();
 
       addHistory(
+
        user.username,
+
        "Contraseña restablecida",
+
        user.role
+
       );
 
       renderHistory();
@@ -1026,9 +1023,13 @@ function renderUsers(){
      saveUsers();
 
      addHistory(
+
       user.username,
+
       "Cuenta eliminada",
+
       user.role
+
      );
 
      renderUsers();
@@ -1215,9 +1216,13 @@ async function initialize(){
   if(!owner){
 
    owner={
+
     username:"Morris",
+
     role:"owner",
+
     blocked:false
+
    };
 
    await setPassword(owner,"12345678");
@@ -1236,7 +1241,7 @@ async function initialize(){
 
   }
 
-  /* CONSERVAR Y MIGRAR USUARIOS ANTERIORES */
+  /* CONSERVAR USUARIOS ANTERIORES */
 
   for(const user of users){
 
