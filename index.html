@@ -76,7 +76,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 .grid{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
  gap:16px;
  margin-top:20px;
 }
@@ -94,6 +94,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .phone{
  font-size:65px;
  margin:10px;
+}
+
+.device button{
+ width:100%;
+ margin:5px 0;
 }
 
 .status{
@@ -144,6 +149,19 @@ button:disabled{opacity:.5;cursor:not-allowed}
  margin:12px 0;
 }
 
+.account{
+ background:#101827;
+ padding:12px;
+ border-radius:10px;
+ margin:12px 0;
+ overflow-wrap:anywhere;
+}
+
+.accountText{
+ color:#8bc4ff;
+ font-size:14px;
+}
+
 </style>
 </head>
 
@@ -183,8 +201,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
  </div>
 
- <button id="loginButton" class="primary"
- style="width:100%" onclick="login()" disabled>
+ <button id="loginButton"
+ class="primary"
+ style="width:100%"
+ onclick="login()" disabled>
   ENTRAR
  </button>
 
@@ -202,13 +222,15 @@ button:disabled{opacity:.5;cursor:not-allowed}
  placeholder="Nueva contraseña"
  autocomplete="new-password">
 
- <button id="registerButton" class="primary"
- style="width:100%" onclick="register()" disabled>
+ <button id="registerButton"
+ class="primary"
+ style="width:100%"
+ onclick="register()" disabled>
   REGISTRAR USUARIO
  </button>
 
  <p class="small">
-  RBN Oficial — Versión local de demostración.
+  RBN Oficial — Versión local de demostración
  </p>
 
 </section>
@@ -232,7 +254,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
  </div>
 
- <!-- PANEL PRIVADO DEL CEO -->
+ <!-- PANEL DEL CEO -->
 
  <section id="ceoPanel" class="device hidden">
 
@@ -276,7 +298,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
     ＋ CREAR DISPOSITIVO
    </button>
 
-   <button id="deleteAllButton" class="danger"
+   <button id="deleteAllButton"
+   class="danger"
    onclick="deleteAllDevices()">
     🗑 BORRAR TODOS LOS DISPOSITIVOS
    </button>
@@ -328,7 +351,7 @@ let history=read(HISTORY_KEY,[]);
 let currentUser=null;
 let ready=false;
 
-/* PROTECCION LOCAL DE CONTRASEÑAS */
+/* CONTRASEÑAS LOCALES */
 
 function toHex(bytes){
 
@@ -429,13 +452,15 @@ async function register(){
 
  if(!ready)return;
 
- const username=document.getElementById("newUser").value.trim();
+ const username=
+ document.getElementById("newUser").value.trim();
 
- const password=document.getElementById("newPass").value;
+ const password=
+ document.getElementById("newPass").value;
 
  if(username.length<3 || password.length<8){
 
-  alert("El usuario debe tener al menos 3 caracteres y la contraseña 8.");
+  alert("El usuario debe tener mínimo 3 caracteres y la contraseña mínimo 8.");
 
   return;
 
@@ -443,11 +468,11 @@ async function register(){
 
  users=read(USERS_KEY,[]);
 
- if(users.some(u=>u.username.toLowerCase()===username.toLowerCase())){
+ if(users.some(u=>
+  u.username.toLowerCase()===username.toLowerCase()
+ )){
 
-  alert("Este usuario ya existe. Inicia sesión con tu cuenta.");
-
-  document.getElementById("loginUser").value=username;
+  alert("Este usuario ya existe.");
 
   return;
 
@@ -468,7 +493,9 @@ async function register(){
 
   users=read(USERS_KEY,[]);
 
-  if(users.some(u=>u.username.toLowerCase()===username.toLowerCase())){
+  if(users.some(u=>
+   u.username.toLowerCase()===username.toLowerCase()
+  )){
 
    alert("Este usuario ya existe.");
 
@@ -492,7 +519,7 @@ async function register(){
 
  }catch{
 
-  alert("No se pudo guardar el usuario. Comprueba el almacenamiento del navegador.");
+  alert("No se pudo registrar el usuario.");
 
  }
 
@@ -504,9 +531,11 @@ async function login(){
 
  if(!ready)return;
 
- const username=document.getElementById("loginUser").value.trim();
+ const username=
+ document.getElementById("loginUser").value.trim();
 
- const password=document.getElementById("loginPass").value;
+ const password=
+ document.getElementById("loginPass").value;
 
  users=read(USERS_KEY,[]);
 
@@ -557,13 +586,15 @@ async function login(){
 
  document.getElementById("loginPass").value="";
 
+ document.getElementById("loginMessage").textContent="";
+
  sessionStorage.setItem("RBN_SESSION",user.username);
 
  showMain(user);
 
 }
 
-/* MOSTRAR PAGINA PRINCIPAL */
+/* PAGINA PRINCIPAL */
 
 function showMain(user){
 
@@ -652,7 +683,10 @@ function createDevice(){
  data.devices.push({
 
   id:data.next,
-  name:"Teléfono "+data.next
+
+  name:"Teléfono "+data.next,
+
+  email:""
 
  });
 
@@ -681,67 +715,122 @@ function deleteAllDevices(){
  }
 
  if(!confirm(
-  "¿Estás seguro de borrar todos los dispositivos? Esta acción no se puede deshacer."
+  "¿Quieres borrar todos tus dispositivos? Esta acción no se puede deshacer."
  ))return;
 
  saveDeviceData({
 
   next:1,
+
   devices:[]
 
  });
 
  renderDevices();
 
- alert("Todos los dispositivos fueron eliminados correctamente.");
+ alert("Todos los dispositivos fueron eliminados.");
 
 }
 
-/* CREAR CUENTA OFICIAL DE GOOGLE */
+/* GUARDAR CORREO DEL DISPOSITIVO */
+
+function saveDeviceEmail(id,email){
+
+ if(!currentUser)return;
+
+ email=email.trim();
+
+ if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+
+  alert("Escribe un correo electrónico válido.");
+
+  return;
+
+ }
+
+ const data=getDeviceData();
+
+ const device=data.devices.find(d=>d.id===id);
+
+ if(!device)return;
+
+ device.email=email;
+
+ saveDeviceData(data);
+
+ renderDevices();
+
+ alert("Correo de referencia guardado correctamente.");
+
+}
+
+/* QUITAR CORREO GUARDADO */
+
+function removeDeviceEmail(id){
+
+ if(!currentUser)return;
+
+ const data=getDeviceData();
+
+ const device=data.devices.find(d=>d.id===id);
+
+ if(!device)return;
+
+ device.email="";
+
+ saveDeviceData(data);
+
+ renderDevices();
+
+}
+
+/* ABRIR PAGINAS OFICIALES */
+
+function openExternal(url){
+
+ window.open(
+  url,
+  "_blank",
+  "noopener,noreferrer"
+ );
+
+}
+
+/* CREAR CUENTA GOOGLE */
 
 function createGoogleAccount(){
 
- window.open(
-
-  "https://accounts.google.com/signup",
-
-  "_blank",
-
-  "noopener,noreferrer"
-
+ openExternal(
+  "https://accounts.google.com/signup"
  );
 
 }
 
-/* INICIAR SESION EN GOOGLE */
+/* INICIAR SESION CON OTRA CUENTA */
 
 function startGoogle(){
 
- window.open(
-
-  "https://accounts.google.com/",
-
-  "_blank",
-
-  "noopener,noreferrer"
-
+ openExternal(
+  "https://accounts.google.com/AddSession"
  );
 
 }
 
-/* ABRIR VIDEO DE YOUTUBE */
+/* SELECCIONAR CUENTA EXISTENTE */
+
+function selectGoogleAccount(){
+
+ openExternal(
+  "https://accounts.google.com/AccountChooser"
+ );
+
+}
+
+/* ABRIR YOUTUBE */
 
 function openVideo(){
 
- window.open(
-
-  VIDEO_URL,
-
-  "_blank",
-
-  "noopener,noreferrer"
-
- );
+ openExternal(VIDEO_URL);
 
 }
 
@@ -804,9 +893,68 @@ function renderDevices(){
 
   card.append(phone,title,subtitle);
 
+  /* CORREO DE REFERENCIA */
+
+  const account=document.createElement("div");
+
+  account.className="account";
+
+  const accountTitle=document.createElement("p");
+
+  accountTitle.textContent="Cuenta de referencia";
+
+  const accountText=document.createElement("p");
+
+  accountText.className="accountText";
+
+  accountText.textContent=
+  device.email || "Sin correo guardado";
+
+  const emailInput=document.createElement("input");
+
+  emailInput.type="email";
+
+  emailInput.placeholder="Escribe tu correo de Google";
+
+  emailInput.value=device.email || "";
+
+  account.append(
+   accountTitle,
+   accountText,
+   emailInput
+  );
+
+  account.appendChild(makeButton(
+
+   "💾 Guardar correo",
+
+   "primary",
+
+   ()=>saveDeviceEmail(device.id,emailInput.value)
+
+  ));
+
+  if(device.email){
+
+   account.appendChild(makeButton(
+
+    "Quitar correo guardado",
+
+    "logout",
+
+    ()=>removeDeviceEmail(device.id)
+
+   ));
+
+  }
+
+  card.appendChild(account);
+
+  /* INICIAR SESION GOOGLE */
+
   card.appendChild(makeButton(
 
-   "Iniciar sesión con Google",
+   "Iniciar sesión con otra cuenta",
 
    "google",
 
@@ -814,15 +962,31 @@ function renderDevices(){
 
   ));
 
+  /* SELECCIONAR CUENTA */
+
   card.appendChild(makeButton(
 
-   "Crear cuenta de Google",
+   "Cambiar cuenta de Google",
 
-   "google",
+   "primary",
+
+   selectGoogleAccount
+
+  ));
+
+  /* CREAR CUENTA */
+
+  card.appendChild(makeButton(
+
+   "＋ Crear cuenta de Google",
+
+   "create",
 
    createGoogleAccount
 
   ));
+
+  /* YOUTUBE */
 
   card.appendChild(makeButton(
 
@@ -839,7 +1003,7 @@ function renderDevices(){
   note.className="small";
 
   note.textContent=
-  "Acceso directo mediante la sesión de tu navegador.";
+  "El correo guardado es una referencia. Google utiliza las sesiones de tu navegador. Selecciona tu cuenta directamente en Google o YouTube.";
 
   card.appendChild(note);
 
@@ -1048,7 +1212,7 @@ function renderUsers(){
 
 }
 
-/* MOSTRAR HISTORIAL DEL CEO */
+/* HISTORIAL DEL CEO */
 
 function renderHistory(){
 
@@ -1159,6 +1323,17 @@ document.getElementById("loginUser").oninput=function(){
 
 };
 
+/* ENTRAR CON ENTER */
+
+document.getElementById("loginPass").addEventListener(
+ "keydown",
+ event=>{
+
+  if(event.key==="Enter")login();
+
+ }
+);
+
 /* ACTUALIZAR ENTRE PESTAÑAS */
 
 window.addEventListener("storage",event=>{
@@ -1197,7 +1372,7 @@ window.addEventListener("storage",event=>{
 
 });
 
-/* CONFIGURAR CUENTA PRINCIPAL MORRIS */
+/* CONFIGURAR CUENTA PRINCIPAL */
 
 async function initialize(){
 
