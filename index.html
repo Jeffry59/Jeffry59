@@ -57,12 +57,14 @@ button{
  font-weight:bold;
 }
 
+button:hover{opacity:.85}
+
 .primary{background:#2878ff;color:white}
 .google{background:white;color:#222}
 .youtube{background:#ed2525;color:white}
 .logout{background:#536174;color:white}
 .danger{background:#b91c1c;color:white}
-.create{background:#16a34a;color:white;font-size:16px}
+.create{background:#16a34a;color:white}
 
 .hidden{display:none!important}
 
@@ -93,6 +95,7 @@ button{
  background:#101827;
  border-radius:7px;
  margin:10px 0;
+ overflow-wrap:anywhere;
 }
 
 .small{
@@ -108,15 +111,27 @@ button{
  gap:10px;
 }
 
-#main{display:none}
-
 .empty{
  padding:40px;
  text-align:center;
  color:#b9c6d8;
 }
 
-a{color:#76aaff}
+#main{display:none}
+
+#ceoPanel{margin-bottom:25px}
+
+#loginMessage{color:#ff9b9b}
+
+.options{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ font-size:13px;
+}
+
+.options input{width:auto}
+
 </style>
 </head>
 
@@ -127,48 +142,64 @@ a{color:#76aaff}
  <p>Administrador de dispositivos virtuales</p>
 </header>
 
+<!-- INICIO DE SESION -->
+
 <section id="loginPanel" class="panel">
 
  <h2>Iniciar sesión</h2>
 
  <input id="loginUser" placeholder="Nombre de usuario">
- <input id="loginPass" type="password" placeholder="Contraseña">
 
- <label>
- <input type="checkbox" id="showPass" style="width:auto">
- Mostrar contraseña
- </label>
+ <input id="loginPass" type="password"
+ placeholder="Contraseña">
 
- <label>
- <input type="checkbox" id="remember" style="width:auto">
- Recordar usuario
- </label>
+ <div class="options">
+
+  <label>
+   <input type="checkbox" id="showPass">
+   Mostrar contraseña
+  </label>
+
+  <label>
+   <input type="checkbox" id="remember">
+   Recordar usuario
+  </label>
+
+ </div>
 
  <button class="primary" style="width:100%" onclick="login()">
- ENTRAR
+  ENTRAR
  </button>
 
  <p id="loginMessage"></p>
 
  <hr>
 
- <h3>Registrar usuario de RBN</h3>
+ <h3>Registrar nuevo usuario</h3>
 
  <input id="newUser" placeholder="Nuevo usuario">
- <input id="newPass" type="password" placeholder="Nueva contraseña">
+
+ <input id="newPass" type="password"
+ placeholder="Nueva contraseña">
 
  <button class="primary" style="width:100%" onclick="register()">
- REGISTRAR USUARIO
+  REGISTRAR USUARIO
  </button>
 
- <p class="small">Versión local de demostración.</p>
+ <p class="small">
+  Versión local de demostración.
+ </p>
 
 </section>
 
+<!-- PAGINA PRINCIPAL -->
+
 <main id="main">
+
 <div class="container">
 
  <div class="toolbar">
+
   <div>
    <h2>Bienvenido a RBN Oficial</h2>
    <p id="welcome"></p>
@@ -177,204 +208,376 @@ a{color:#76aaff}
   <button class="logout" onclick="logout()">
    Cerrar sesión
   </button>
+
  </div>
+
+ <!-- PANEL CEO -->
 
  <section id="ceoPanel" class="device hidden">
 
   <h2>👑 Panel privado del CEO</h2>
+
   <p>Cuenta principal: Morris</p>
 
   <h3>Usuarios registrados</h3>
+
+  <p>Total de usuarios:
+   <span id="userCount">0</span>
+  </p>
+
   <div id="usersList"></div>
 
   <h3>Historial de registros</h3>
+
   <div id="historyList"></div>
 
  </section>
 
+ <!-- DISPOSITIVOS -->
+
  <div class="toolbar">
 
   <div>
+
    <h2>Mis dispositivos</h2>
-   <p>Total: <span id="deviceCount">0</span></p>
+
+   <p>Dispositivos creados:
+    <span id="deviceCount">0</span>
+   </p>
+
   </div>
 
-  <button class="create" onclick="createDevice()">
-   ＋ CREAR DISPOSITIVO
-  </button>
+  <div>
+
+   <button class="create" onclick="createDevice()">
+    ＋ CREAR DISPOSITIVO
+   </button>
+
+   <button class="danger" onclick="deleteAllDevices()">
+    🗑 BORRAR TODOS LOS DISPOSITIVOS
+   </button>
+
+  </div>
 
  </div>
 
  <div id="emptyMessage" class="empty">
+
   <div class="phone">📱</div>
+
   <h3>No tienes dispositivos creados</h3>
+
   <p>Presiona CREAR DISPOSITIVO para comenzar.</p>
+
  </div>
 
  <div id="devices" class="grid"></div>
 
 </div>
+
 </main>
 
 <script>
 
+/* CONFIGURACION */
+
 const USERS_KEY="RBN_OFICIAL_USERS_V5";
+
 const REMEMBER_KEY="RBN_OFICIAL_REMEMBERED_USERNAME";
+
 const HISTORY_KEY="RBN_HISTORY_V1";
+
 const VIDEO_URL="https://youtu.be/M9UeRm6JMJc?si=cKIl_bw6y3SoUKGa";
 
 function read(key,fallback){
+
  try{
   return JSON.parse(localStorage.getItem(key)) ?? fallback;
  }catch{
   return fallback;
  }
+
 }
 
 let users=read(USERS_KEY,[]);
 let history=read(HISTORY_KEY,[]);
 let currentUser=null;
 
-if(!users.some(u=>u.username==="Morris")){
- users.push({
-  username:"Morris",
-  password:"el Morris",
-  role:"owner",
-  blocked:false
- });
- saveUsers();
+/* PROTECCION LOCAL DE CONTRASEÑAS */
+
+function toHex(bytes){
+ return Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
 }
+
+async function passwordHash(password,salt){
+
+ const encoder=new TextEncoder();
+
+ const key=await crypto.subtle.importKey(
+  "raw",
+  encoder.encode(password),
+  "PBKDF2",
+  false,
+  ["deriveBits"]
+ );
+
+ const result=await crypto.subtle.deriveBits({
+  name:"PBKDF2",
+  salt:encoder.encode(salt),
+  iterations:600000,
+  hash:"SHA-256"
+ },key,256);
+
+ return toHex(new Uint8Array(result));
+
+}
+
+async function setPassword(user,password){
+
+ user.salt=toHex(crypto.getRandomValues(new Uint8Array(16)));
+
+ user.passwordHash=await passwordHash(password,user.salt);
+
+ delete user.password;
+
+}
+
+async function verifyPassword(user,password){
+
+ if(!user.passwordHash || !user.salt)return false;
+
+ return await passwordHash(password,user.salt)===user.passwordHash;
+
+}
+
+/* GUARDAR USUARIOS */
 
 function saveUsers(){
- localStorage.setItem(USERS_KEY,JSON.stringify(users));
+
+ localStorage.setItem(
+  USERS_KEY,
+  JSON.stringify(users)
+ );
+
 }
 
+/* HISTORIAL */
+
 function addHistory(username,action,role){
+
  history.unshift({
+
   username,
   action,
   role,
   date:new Date().toLocaleString()
+
  });
 
- localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
+ localStorage.setItem(
+  HISTORY_KEY,
+  JSON.stringify(history)
+ );
+
 }
 
-function register(){
+/* REGISTRO */
+
+async function register(){
 
  const username=document.getElementById("newUser").value.trim();
+
  const password=document.getElementById("newPass").value;
 
  if(username.length<3 || password.length<8){
-  alert("Escribe un usuario de 3 caracteres y una contraseña de al menos 8.");
+
+  alert("El usuario debe tener al menos 3 caracteres y la contraseña 8.");
+
   return;
+
  }
 
  if(users.some(u=>u.username.toLowerCase()===username.toLowerCase())){
+
   alert("Este usuario ya existe. Inicia sesión con tu cuenta.");
+
   document.getElementById("loginUser").value=username;
+
   return;
+
  }
 
- users.push({
+ const user={
   username,
-  password,
   role:"usuario",
-  blocked:false
- });
+  blocked:false,
+  registered:new Date().toLocaleString()
+ };
 
- saveUsers();
- addHistory(username,"Nuevo registro","usuario");
+ try{
 
- document.getElementById("loginUser").value=username;
- document.getElementById("newUser").value="";
- document.getElementById("newPass").value="";
+  await setPassword(user,password);
 
- alert("Usuario registrado correctamente.");
+  users.push(user);
+
+  saveUsers();
+
+  addHistory(username,"Nuevo registro","usuario");
+
+  document.getElementById("loginUser").value=username;
+
+  document.getElementById("newUser").value="";
+
+  document.getElementById("newPass").value="";
+
+  alert("Usuario registrado correctamente.");
+
+ }catch{
+
+  alert("No se pudo guardar la cuenta. Abre la página desde localhost o HTTPS.");
+
+ }
 
 }
 
-function login(){
+/* INICIO DE SESION */
+
+async function login(){
 
  const username=document.getElementById("loginUser").value.trim();
+
  const password=document.getElementById("loginPass").value;
 
  const user=users.find(u=>
-  u.username===username && u.password===password
+  u.username.toLowerCase()===username.toLowerCase()
  );
 
- if(!user){
+ let valid=false;
+
+ try{
+
+  valid=!!user && await verifyPassword(user,password);
+
+ }catch{
+
+  alert("Abre RBN Oficial desde localhost o HTTPS.");
+
+  return;
+
+ }
+
+ if(!valid){
+
   document.getElementById("loginMessage").textContent=
   "Usuario o contraseña incorrectos.";
+
   return;
+
  }
 
  if(user.blocked){
+
   alert("Esta cuenta está bloqueada.");
+
   return;
+
  }
 
  if(document.getElementById("remember").checked){
-  localStorage.setItem(REMEMBER_KEY,username);
+
+  localStorage.setItem(REMEMBER_KEY,user.username);
+
  }else{
+
   localStorage.removeItem(REMEMBER_KEY);
+
  }
 
- sessionStorage.setItem("RBN_SESSION",username);
+ sessionStorage.setItem("RBN_SESSION",user.username);
 
  showMain(user);
+
 }
+
+/* MOSTRAR PAGINA PRINCIPAL */
 
 function showMain(user){
 
  currentUser=user;
 
  document.getElementById("loginPanel").style.display="none";
+
  document.getElementById("main").style.display="block";
 
  document.getElementById("welcome").textContent=
  "Usuario: "+user.username+" | Rango: "+user.role;
 
  document.getElementById("ceoPanel").classList.toggle(
-  "hidden",user.username!=="Morris" || user.role!=="owner"
+  "hidden",!isCEO()
  );
 
  if(isCEO()){
+
   renderUsers();
+
   renderHistory();
+
  }
 
  renderDevices();
+
 }
 
+/* COMPROBAR CEO */
+
 function isCEO(){
+
  return currentUser &&
  currentUser.username==="Morris" &&
  currentUser.role==="owner" &&
  !currentUser.blocked;
+
 }
+
+/* CERRAR SESION */
 
 function logout(){
+
  sessionStorage.removeItem("RBN_SESSION");
+
  location.reload();
+
 }
 
-/* CREACION DE DISPOSITIVOS */
+/* ALMACENAMIENTO DE DISPOSITIVOS */
 
 function deviceKey(){
+
  return "RBN_DEVICES_"+currentUser.username;
+
 }
 
 function getDeviceData(){
+
  return read(deviceKey(),{
+
   next:1,
   devices:[]
+
  });
+
 }
 
 function saveDeviceData(data){
- localStorage.setItem(deviceKey(),JSON.stringify(data));
+
+ localStorage.setItem(
+  deviceKey(),
+  JSON.stringify(data)
+ );
+
 }
+
+/* CREAR DISPOSITIVO */
 
 function createDevice(){
 
@@ -383,18 +586,26 @@ function createDevice(){
  const data=getDeviceData();
 
  data.devices.push({
+
   id:data.next,
+
   name:"Teléfono "+data.next
+
  });
 
  data.next++;
 
  saveDeviceData(data);
+
  renderDevices();
 
 }
 
+/* ELIMINAR UN DISPOSITIVO */
+
 function deleteDevice(id){
+
+ if(!currentUser)return;
 
  if(!confirm("¿Quieres eliminar este dispositivo?"))return;
 
@@ -403,56 +614,119 @@ function deleteDevice(id){
  data.devices=data.devices.filter(d=>d.id!==id);
 
  saveDeviceData(data);
+
  renderDevices();
 
 }
 
-/* ACCESOS OFICIALES */
+/* BORRAR TODOS LOS DISPOSITIVOS */
+
+function deleteAllDevices(){
+
+ if(!currentUser)return;
+
+ const data=getDeviceData();
+
+ if(data.devices.length===0){
+
+  alert("No tienes dispositivos para eliminar.");
+
+  return;
+
+ }
+
+ if(!confirm(
+  "¿Estás seguro de borrar todos los dispositivos? Esta acción no se puede deshacer."
+ )){
+
+  return;
+
+ }
+
+ saveDeviceData({
+
+  next:1,
+
+  devices:[]
+
+ });
+
+ renderDevices();
+
+ alert("Todos los dispositivos fueron eliminados correctamente.");
+
+}
+
+/* CREAR CUENTA DE GOOGLE */
 
 function createGoogleAccount(){
 
  window.open(
+
   "https://accounts.google.com/signup",
+
   "_blank",
+
   "noopener,noreferrer"
+
  );
 
 }
+
+/* INICIAR SESION EN GOOGLE */
 
 function startGoogle(){
 
  window.open(
+
   "https://accounts.google.com/",
+
   "_blank",
+
   "noopener,noreferrer"
+
  );
 
 }
+
+/* ABRIR VIDEO */
 
 function openVideo(){
 
  window.open(
+
   VIDEO_URL,
+
   "_blank",
+
   "noopener,noreferrer"
+
  );
 
 }
+
+/* CREAR BOTONES */
 
 function makeButton(text,style,action){
 
  const button=document.createElement("button");
 
  button.textContent=text;
+
  button.className=style;
+
  button.onclick=action;
 
  return button;
+
 }
+
+/* MOSTRAR DISPOSITIVOS */
 
 function renderDevices(){
 
  const data=getDeviceData();
+
  const area=document.getElementById("devices");
 
  area.innerHTML="";
@@ -466,47 +740,70 @@ function renderDevices(){
  data.devices.forEach(device=>{
 
   const card=document.createElement("div");
+
   card.className="device";
 
   const phone=document.createElement("div");
+
   phone.className="phone";
+
   phone.textContent="📱";
 
   const title=document.createElement("h3");
+
   title.textContent=device.name;
 
   const subtitle=document.createElement("p");
+
   subtitle.textContent="RBN Oficial";
 
   card.append(phone,title,subtitle);
 
   card.appendChild(makeButton(
+
    "Iniciar sesión con Google",
+
    "google",
+
    startGoogle
+
   ));
 
   card.appendChild(makeButton(
+
    "Crear cuenta de Google",
+
    "google",
+
    createGoogleAccount
+
   ));
 
   card.appendChild(makeButton(
+
    "▶ Abrir YouTube",
+
    "youtube",
+
    openVideo
+
   ));
 
   card.appendChild(makeButton(
-   "Eliminar dispositivo",
+
+   "🗑 Eliminar dispositivo",
+
    "danger",
+
    ()=>deleteDevice(device.id)
+
   ));
 
   const note=document.createElement("p");
+
   note.className="small";
-  note.textContent="Acceso directo. Utiliza la sesión de tu navegador.";
+
+  note.textContent="Acceso directo mediante la sesión de tu navegador.";
 
   card.appendChild(note);
 
@@ -516,25 +813,29 @@ function renderDevices(){
 
 }
 
-/* ADMINISTRACION DEL CEO */
+/* ADMINISTRACION DE USUARIOS */
 
 function renderUsers(){
 
  if(!isCEO())return;
 
  const area=document.getElementById("usersList");
+
  area.innerHTML="";
+
+ document.getElementById("userCount").textContent=users.length;
 
  users.forEach(user=>{
 
   const row=document.createElement("div");
+
   row.className="status";
 
   const title=document.createElement("p");
 
   title.textContent=
-   user.username+" — "+user.role+
-   (user.blocked?" — Bloqueado":"");
+  user.username+" — "+user.role+
+  (user.blocked?" — Bloqueado":"");
 
   row.appendChild(title);
 
@@ -545,8 +846,11 @@ function renderUsers(){
    ["usuario","manager","administrador","owner"].forEach(role=>{
 
     const option=document.createElement("option");
+
     option.value=role;
+
     option.textContent=role;
+
     option.selected=user.role===role;
 
     select.appendChild(option);
@@ -560,18 +864,25 @@ function renderUsers(){
     user.role=select.value;
 
     saveUsers();
+
     addHistory(user.username,"Cambio de rango",user.role);
 
     renderUsers();
+
     renderHistory();
 
    };
 
    row.appendChild(select);
 
+   /* BLOQUEAR USUARIO */
+
    row.appendChild(makeButton(
+
     user.blocked?"Desbloquear":"Bloquear",
+
     "logout",
+
     ()=>{
 
      if(!isCEO())return;
@@ -581,20 +892,31 @@ function renderUsers(){
      saveUsers();
 
      addHistory(
+
       user.username,
+
       user.blocked?"Bloqueado":"Desbloqueado",
+
       user.role
+
      );
 
      renderUsers();
+
      renderHistory();
 
     }
+
    ));
 
+   /* ELIMINAR USUARIO */
+
    row.appendChild(makeButton(
+
     "Eliminar usuario",
+
     "danger",
+
     ()=>{
 
      if(!isCEO())return;
@@ -606,12 +928,15 @@ function renderUsers(){
      localStorage.removeItem("RBN_DEVICES_"+user.username);
 
      saveUsers();
+
      addHistory(user.username,"Cuenta eliminada",user.role);
 
      renderUsers();
+
      renderHistory();
 
     }
+
    ));
 
   }
@@ -622,6 +947,8 @@ function renderUsers(){
 
 }
 
+/* MOSTRAR HISTORIAL */
+
 function renderHistory(){
 
  if(!isCEO())return;
@@ -631,18 +958,24 @@ function renderHistory(){
  area.innerHTML="";
 
  if(history.length===0){
+
   area.textContent="No hay registros nuevos.";
+
   return;
+
  }
 
  history.forEach(item=>{
 
   const row=document.createElement("div");
+
   row.className="status";
 
   row.textContent=
-   item.date+" | "+item.username+" | "+
-   item.action+" | "+item.role;
+  item.date+" | "+
+  item.username+" | "+
+  item.action+" | "+
+  item.role;
 
   area.appendChild(row);
 
@@ -666,6 +999,7 @@ const remembered=localStorage.getItem(REMEMBER_KEY);
 if(remembered){
 
  document.getElementById("loginUser").value=remembered;
+
  document.getElementById("remember").checked=true;
 
 }
@@ -673,35 +1007,31 @@ if(remembered){
 document.getElementById("remember").onchange=function(){
 
  if(this.checked){
+
   localStorage.setItem(
+
    REMEMBER_KEY,
+
    document.getElementById("loginUser").value
+
   );
+
  }else{
+
   localStorage.removeItem(REMEMBER_KEY);
+
  }
 
 };
 
-/* RECUPERAR SESION */
-
-const activeUser=sessionStorage.getItem("RBN_SESSION");
-
-if(activeUser){
-
- const user=users.find(u=>u.username===activeUser);
-
- if(user && !user.blocked){
-  showMain(user);
- }
-
-}
+/* ACTUALIZAR ENTRE PESTAÑAS */
 
 window.addEventListener("storage",event=>{
 
  if(event.key===USERS_KEY || event.key===HISTORY_KEY){
 
   users=read(USERS_KEY,[]);
+
   history=read(HISTORY_KEY,[]);
 
   if(currentUser){
@@ -711,8 +1041,11 @@ window.addEventListener("storage",event=>{
    );
 
    if(!updated || updated.blocked){
+
     logout();
+
     return;
+
    }
 
    showMain(updated);
@@ -721,8 +1054,91 @@ window.addEventListener("storage",event=>{
 
  }
 
+ if(currentUser && event.key===deviceKey()){
+
+  renderDevices();
+
+ }
+
 });
 
+/* INICIALIZAR Y MIGRAR CUENTAS ANTERIORES */
+
+async function initialize(){
+
+ try{
+
+  if(!window.crypto || !crypto.subtle){
+
+   throw new Error("Se requiere un contexto seguro.");
+
+  }
+
+  for(const user of users){
+
+   if(typeof user.password==="string"){
+
+    await setPassword(user,user.password);
+
+   }
+
+  }
+
+  if(!users.some(u=>u.username==="Morris")){
+
+   const password=prompt(
+    "Crea una contraseña privada para Morris (mínimo 8 caracteres):"
+   );
+
+   if(!password || password.length<8){
+
+    document.getElementById("loginMessage").textContent=
+    "Recarga la página para configurar la cuenta principal.";
+
+    return;
+
+   }
+
+   const owner={
+    username:"Morris",
+    role:"owner",
+    blocked:false
+   };
+
+   await setPassword(owner,password);
+
+   users.push(owner);
+
+  }
+
+  saveUsers();
+
+  const activeUser=sessionStorage.getItem("RBN_SESSION");
+
+  if(activeUser){
+
+   const user=users.find(u=>u.username===activeUser);
+
+   if(user && !user.blocked){
+
+    showMain(user);
+
+   }
+
+  }
+
+ }catch{
+
+  document.getElementById("loginMessage").textContent=
+  "No se pudo inicializar. Abre la página desde localhost o HTTPS.";
+
+ }
+
+}
+
+initialize();
+
 </script>
+
 </body>
 </html>
