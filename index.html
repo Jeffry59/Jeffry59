@@ -5,250 +5,724 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RBN Oficial</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#101827;color:white}
-header{background:#17243a;padding:20px;text-align:center;border-bottom:2px solid #2878ff}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:white;
+}
+
+header{
+ background:#17243a;
+ padding:20px;
+ text-align:center;
+ border-bottom:2px solid #2878ff;
+}
+
 h1{margin:0;color:#62a0ff}
-.container{max-width:1100px;margin:25px auto;padding:15px}
-.panel{background:#1b2a42;padding:22px;border-radius:14px;max-width:430px;margin:35px auto}
-input{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px}
-button{border:0;border-radius:8px;padding:12px 15px;margin:5px 3px;cursor:pointer;font-weight:bold}
+
+.container{
+ max-width:1200px;
+ margin:25px auto;
+ padding:15px;
+}
+
+.panel{
+ background:#1b2a42;
+ padding:25px;
+ border-radius:14px;
+ max-width:430px;
+ margin:35px auto;
+}
+
+input,select{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border:0;
+ border-radius:8px;
+ font-size:15px;
+}
+
+button{
+ border:0;
+ border-radius:8px;
+ padding:12px 15px;
+ margin:5px 3px;
+ cursor:pointer;
+ font-weight:bold;
+}
+
 .primary{background:#2878ff;color:white}
 .google{background:white;color:#222}
 .youtube{background:#ed2525;color:white}
 .logout{background:#536174;color:white}
+.danger{background:#b91c1c;color:white}
+.create{background:#16a34a;color:white;font-size:16px}
+
 .hidden{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
-.device{background:#1b2a42;border:1px solid #344b6b;border-radius:14px;padding:18px;text-align:center}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:16px;
+ margin-top:20px;
+}
+
+.device{
+ background:#1b2a42;
+ border:1px solid #344b6b;
+ border-radius:14px;
+ padding:18px;
+ text-align:center;
+}
+
 .device h3{color:#76aaff}
-.device p{font-size:13px;color:#c2cee0}
-.status{padding:8px;background:#101827;border-radius:7px;font-size:13px;margin:10px 0}
-.success{color:#65e6a0}
-.small{font-size:12px;color:#b9c6d8}
+
+.phone{
+ font-size:65px;
+ margin:10px;
+}
+
+.status{
+ padding:10px;
+ background:#101827;
+ border-radius:7px;
+ margin:10px 0;
+}
+
+.small{
+ font-size:12px;
+ color:#b9c6d8;
+}
+
+.toolbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:10px;
+}
+
 #main{display:none}
+
+.empty{
+ padding:40px;
+ text-align:center;
+ color:#b9c6d8;
+}
+
+a{color:#76aaff}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>RBN OFICIAL</h1>
-<p>Panel de dispositivos virtuales</p>
+ <h1>RBN OFICIAL</h1>
+ <p>Administrador de dispositivos virtuales</p>
 </header>
 
 <section id="loginPanel" class="panel">
-<h2>Iniciar sesión</h2>
-<input id="loginUser" placeholder="Nombre de usuario">
-<input id="loginPass" type="password" placeholder="Contraseña">
 
-<label><input type="checkbox" id="showPass" style="width:auto"> Mostrar contraseña</label>
-<br>
-<label><input type="checkbox" id="remember" style="width:auto"> Recordar usuario</label>
+ <h2>Iniciar sesión</h2>
 
-<button class="primary" style="width:100%" onclick="login()">ENTRAR</button>
+ <input id="loginUser" placeholder="Nombre de usuario">
+ <input id="loginPass" type="password" placeholder="Contraseña">
 
-<hr>
+ <label>
+ <input type="checkbox" id="showPass" style="width:auto">
+ Mostrar contraseña
+ </label>
 
-<h3>¿No tienes cuenta?</h3>
-<p>Para crear una cuenta nueva de Google, pulsa aquí:</p>
+ <label>
+ <input type="checkbox" id="remember" style="width:auto">
+ Recordar usuario
+ </label>
 
-<button class="google" style="width:100%" onclick="createGoogleAccount()">
-➕ REGISTRAR UNA NUEVA CUENTA DE GOOGLE
-</button>
+ <button class="primary" style="width:100%" onclick="login()">
+ ENTRAR
+ </button>
 
-<p class="small">
-Después de crear tu cuenta de Google, regresa a RBN Oficial para continuar.
-</p>
+ <p id="loginMessage"></p>
 
-<p id="loginMessage"></p>
+ <hr>
+
+ <h3>Registrar usuario de RBN</h3>
+
+ <input id="newUser" placeholder="Nuevo usuario">
+ <input id="newPass" type="password" placeholder="Nueva contraseña">
+
+ <button class="primary" style="width:100%" onclick="register()">
+ REGISTRAR USUARIO
+ </button>
+
+ <p class="small">Versión local de demostración.</p>
+
 </section>
 
 <main id="main">
 <div class="container">
 
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
-<div>
-<h2>Bienvenido a RBN Oficial</h2>
-<p id="welcome"></p>
-</div>
-<button class="logout" onclick="logout()">Cerrar sesión</button>
-</div>
+ <div class="toolbar">
+  <div>
+   <h2>Bienvenido a RBN Oficial</h2>
+   <p id="welcome"></p>
+  </div>
 
-<div id="ceoPanel" class="device hidden">
-<h2>Panel principal del CEO</h2>
-<p>Cuenta principal: Morris</p>
-<h3>Usuarios registrados</h3>
-<div id="usersList"></div>
-</div>
+  <button class="logout" onclick="logout()">
+   Cerrar sesión
+  </button>
+ </div>
 
-<h2>Mis dispositivos virtuales</h2>
-<p>Selecciona un dispositivo para iniciar sesión en Google y abrir YouTube.</p>
-<div id="devices" class="grid"></div>
+ <section id="ceoPanel" class="device hidden">
+
+  <h2>👑 Panel privado del CEO</h2>
+  <p>Cuenta principal: Morris</p>
+
+  <h3>Usuarios registrados</h3>
+  <div id="usersList"></div>
+
+  <h3>Historial de registros</h3>
+  <div id="historyList"></div>
+
+ </section>
+
+ <div class="toolbar">
+
+  <div>
+   <h2>Mis dispositivos</h2>
+   <p>Total: <span id="deviceCount">0</span></p>
+  </div>
+
+  <button class="create" onclick="createDevice()">
+   ＋ CREAR DISPOSITIVO
+  </button>
+
+ </div>
+
+ <div id="emptyMessage" class="empty">
+  <div class="phone">📱</div>
+  <h3>No tienes dispositivos creados</h3>
+  <p>Presiona CREAR DISPOSITIVO para comenzar.</p>
+ </div>
+
+ <div id="devices" class="grid"></div>
 
 </div>
 </main>
 
 <script>
+
 const USERS_KEY="RBN_OFICIAL_USERS_V5";
 const REMEMBER_KEY="RBN_OFICIAL_REMEMBERED_USERNAME";
-const GOOGLE_KEY="RBN_GOOGLE_DEVICE_STATUS";
+const HISTORY_KEY="RBN_HISTORY_V1";
+const VIDEO_URL="https://youtu.be/M9UeRm6JMJc?si=cKIl_bw6y3SoUKGa";
 
-let users=JSON.parse(localStorage.getItem(USERS_KEY)||"[]");
+function read(key,fallback){
+ try{
+  return JSON.parse(localStorage.getItem(key)) ?? fallback;
+ }catch{
+  return fallback;
+ }
+}
+
+let users=read(USERS_KEY,[]);
+let history=read(HISTORY_KEY,[]);
+let currentUser=null;
 
 if(!users.some(u=>u.username==="Morris")){
-users.push({username:"Morris",password:"el Morris",role:"owner"});
-saveUsers();
+ users.push({
+  username:"Morris",
+  password:"el Morris",
+  role:"owner",
+  blocked:false
+ });
+ saveUsers();
 }
 
 function saveUsers(){
-localStorage.setItem(USERS_KEY,JSON.stringify(users));
+ localStorage.setItem(USERS_KEY,JSON.stringify(users));
 }
 
-/* ABRIR CREACIÓN OFICIAL DE GOOGLE */
-function createGoogleAccount(){
-window.open(
-"https://accounts.google.com/signup",
-"_blank",
-"noopener,noreferrer"
-);
+function addHistory(username,action,role){
+ history.unshift({
+  username,
+  action,
+  role,
+  date:new Date().toLocaleString()
+ });
+
+ localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
+}
+
+function register(){
+
+ const username=document.getElementById("newUser").value.trim();
+ const password=document.getElementById("newPass").value;
+
+ if(username.length<3 || password.length<8){
+  alert("Escribe un usuario de 3 caracteres y una contraseña de al menos 8.");
+  return;
+ }
+
+ if(users.some(u=>u.username.toLowerCase()===username.toLowerCase())){
+  alert("Este usuario ya existe. Inicia sesión con tu cuenta.");
+  document.getElementById("loginUser").value=username;
+  return;
+ }
+
+ users.push({
+  username,
+  password,
+  role:"usuario",
+  blocked:false
+ });
+
+ saveUsers();
+ addHistory(username,"Nuevo registro","usuario");
+
+ document.getElementById("loginUser").value=username;
+ document.getElementById("newUser").value="";
+ document.getElementById("newPass").value="";
+
+ alert("Usuario registrado correctamente.");
+
 }
 
 function login(){
-const username=document.getElementById("loginUser").value.trim();
-const password=document.getElementById("loginPass").value;
-const user=users.find(u=>u.username===username&&u.password===password);
 
-if(!user){
-document.getElementById("loginMessage").textContent="Usuario o contraseña incorrectos.";
-return;
-}
+ const username=document.getElementById("loginUser").value.trim();
+ const password=document.getElementById("loginPass").value;
 
-if(document.getElementById("remember").checked){
-localStorage.setItem(REMEMBER_KEY,username);
-}else{
-localStorage.removeItem(REMEMBER_KEY);
-}
+ const user=users.find(u=>
+  u.username===username && u.password===password
+ );
 
-sessionStorage.setItem("RBN_SESSION",username);
-showMain(user);
-}
+ if(!user){
+  document.getElementById("loginMessage").textContent=
+  "Usuario o contraseña incorrectos.";
+  return;
+ }
 
-function logout(){
-sessionStorage.removeItem("RBN_SESSION");
-location.reload();
+ if(user.blocked){
+  alert("Esta cuenta está bloqueada.");
+  return;
+ }
+
+ if(document.getElementById("remember").checked){
+  localStorage.setItem(REMEMBER_KEY,username);
+ }else{
+  localStorage.removeItem(REMEMBER_KEY);
+ }
+
+ sessionStorage.setItem("RBN_SESSION",username);
+
+ showMain(user);
 }
 
 function showMain(user){
-document.getElementById("loginPanel").style.display="none";
-document.getElementById("main").style.display="block";
-document.getElementById("welcome").textContent=
-"Usuario: "+user.username+" | Rango: "+user.role;
 
-if(user.role==="owner"){
-document.getElementById("ceoPanel").classList.remove("hidden");
-renderUsers();
-}
-renderDevices();
-}
+ currentUser=user;
 
-function renderUsers(){
-const list=document.getElementById("usersList");
-list.innerHTML="";
-users.forEach(u=>{
-const item=document.createElement("div");
-item.className="status";
-item.textContent=u.username+" — "+u.role;
-list.appendChild(item);
-});
+ document.getElementById("loginPanel").style.display="none";
+ document.getElementById("main").style.display="block";
+
+ document.getElementById("welcome").textContent=
+ "Usuario: "+user.username+" | Rango: "+user.role;
+
+ document.getElementById("ceoPanel").classList.toggle(
+  "hidden",user.username!=="Morris" || user.role!=="owner"
+ );
+
+ if(isCEO()){
+  renderUsers();
+  renderHistory();
+ }
+
+ renderDevices();
 }
 
-function getGoogleStatus(){
-try{return JSON.parse(localStorage.getItem(GOOGLE_KEY)||"{}")}
-catch(e){return {}}
+function isCEO(){
+ return currentUser &&
+ currentUser.username==="Morris" &&
+ currentUser.role==="owner" &&
+ !currentUser.blocked;
 }
 
-function saveGoogleStatus(status){
-localStorage.setItem(GOOGLE_KEY,JSON.stringify(status));
+function logout(){
+ sessionStorage.removeItem("RBN_SESSION");
+ location.reload();
 }
 
-function startGoogle(device){
-window.open("https://accounts.google.com/ServiceLogin?service=youtube","_blank");
-alert("Inicia sesión en Google y luego regresa a RBN Oficial.");
+/* CREACION DE DISPOSITIVOS */
+
+function deviceKey(){
+ return "RBN_DEVICES_"+currentUser.username;
 }
 
-function confirmGoogle(device){
-const status=getGoogleStatus();
-status[device]=true;
-saveGoogleStatus(status);
-renderDevices();
-alert("Estado marcado manualmente. No es una verificación real de Google.");
+function getDeviceData(){
+ return read(deviceKey(),{
+  next:1,
+  devices:[]
+ });
 }
 
-function closeGoogle(device){
-const status=getGoogleStatus();
-delete status[device];
-saveGoogleStatus(status);
-renderDevices();
+function saveDeviceData(data){
+ localStorage.setItem(deviceKey(),JSON.stringify(data));
 }
 
-function openVideo(device){
-const status=getGoogleStatus();
-if(!status[device]){
-alert("Debes iniciar sesión en la cuenta de Google para seguir reproduciendo el video.");
-return;
+function createDevice(){
+
+ if(!currentUser)return;
+
+ const data=getDeviceData();
+
+ data.devices.push({
+  id:data.next,
+  name:"Teléfono "+data.next
+ });
+
+ data.next++;
+
+ saveDeviceData(data);
+ renderDevices();
+
 }
-window.open("https://youtu.be/M9UeRm6JMJc?si=cKIl_bw6y3SoUKGa","_blank");
+
+function deleteDevice(id){
+
+ if(!confirm("¿Quieres eliminar este dispositivo?"))return;
+
+ const data=getDeviceData();
+
+ data.devices=data.devices.filter(d=>d.id!==id);
+
+ saveDeviceData(data);
+ renderDevices();
+
+}
+
+/* ACCESOS OFICIALES */
+
+function createGoogleAccount(){
+
+ window.open(
+  "https://accounts.google.com/signup",
+  "_blank",
+  "noopener,noreferrer"
+ );
+
+}
+
+function startGoogle(){
+
+ window.open(
+  "https://accounts.google.com/",
+  "_blank",
+  "noopener,noreferrer"
+ );
+
+}
+
+function openVideo(){
+
+ window.open(
+  VIDEO_URL,
+  "_blank",
+  "noopener,noreferrer"
+ );
+
+}
+
+function makeButton(text,style,action){
+
+ const button=document.createElement("button");
+
+ button.textContent=text;
+ button.className=style;
+ button.onclick=action;
+
+ return button;
 }
 
 function renderDevices(){
-const area=document.getElementById("devices");
-const status=getGoogleStatus();
-area.innerHTML="";
 
-for(let i=1;i<=10;i++){
-const device="telefono"+i;
-const connected=!!status[device];
-const card=document.createElement("div");
-card.className="device";
+ const data=getDeviceData();
+ const area=document.getElementById("devices");
 
-card.innerHTML=`
-<h3>Teléfono ${i}</h3>
-<div class="status">
-${connected?'<span class="success">Google marcado como iniciado</span>':'Google no iniciado'}
-</div>
-<button class="google" onclick="startGoogle('${device}')">
-Iniciar sesión con Google
-</button>
-<button class="primary" onclick="confirmGoogle('${device}')">
-Ya inicié sesión
-</button>
-<button class="youtube" onclick="openVideo('${device}')">
-▶ Abrir YouTube
-</button>
-<button class="logout" onclick="closeGoogle('${device}')">
-Cerrar estado de Google
-</button>
-<p class="small">La confirmación es manual, no verifica la sesión real.</p>
-`;
-area.appendChild(card);
+ area.innerHTML="";
+
+ document.getElementById("deviceCount").textContent=
+ data.devices.length;
+
+ document.getElementById("emptyMessage").style.display=
+ data.devices.length===0?"block":"none";
+
+ data.devices.forEach(device=>{
+
+  const card=document.createElement("div");
+  card.className="device";
+
+  const phone=document.createElement("div");
+  phone.className="phone";
+  phone.textContent="📱";
+
+  const title=document.createElement("h3");
+  title.textContent=device.name;
+
+  const subtitle=document.createElement("p");
+  subtitle.textContent="RBN Oficial";
+
+  card.append(phone,title,subtitle);
+
+  card.appendChild(makeButton(
+   "Iniciar sesión con Google",
+   "google",
+   startGoogle
+  ));
+
+  card.appendChild(makeButton(
+   "Crear cuenta de Google",
+   "google",
+   createGoogleAccount
+  ));
+
+  card.appendChild(makeButton(
+   "▶ Abrir YouTube",
+   "youtube",
+   openVideo
+  ));
+
+  card.appendChild(makeButton(
+   "Eliminar dispositivo",
+   "danger",
+   ()=>deleteDevice(device.id)
+  ));
+
+  const note=document.createElement("p");
+  note.className="small";
+  note.textContent="Acceso directo. Utiliza la sesión de tu navegador.";
+
+  card.appendChild(note);
+
+  area.appendChild(card);
+
+ });
+
 }
+
+/* ADMINISTRACION DEL CEO */
+
+function renderUsers(){
+
+ if(!isCEO())return;
+
+ const area=document.getElementById("usersList");
+ area.innerHTML="";
+
+ users.forEach(user=>{
+
+  const row=document.createElement("div");
+  row.className="status";
+
+  const title=document.createElement("p");
+
+  title.textContent=
+   user.username+" — "+user.role+
+   (user.blocked?" — Bloqueado":"");
+
+  row.appendChild(title);
+
+  if(user.username!=="Morris"){
+
+   const select=document.createElement("select");
+
+   ["usuario","manager","administrador","owner"].forEach(role=>{
+
+    const option=document.createElement("option");
+    option.value=role;
+    option.textContent=role;
+    option.selected=user.role===role;
+
+    select.appendChild(option);
+
+   });
+
+   select.onchange=()=>{
+
+    if(!isCEO())return;
+
+    user.role=select.value;
+
+    saveUsers();
+    addHistory(user.username,"Cambio de rango",user.role);
+
+    renderUsers();
+    renderHistory();
+
+   };
+
+   row.appendChild(select);
+
+   row.appendChild(makeButton(
+    user.blocked?"Desbloquear":"Bloquear",
+    "logout",
+    ()=>{
+
+     if(!isCEO())return;
+
+     user.blocked=!user.blocked;
+
+     saveUsers();
+
+     addHistory(
+      user.username,
+      user.blocked?"Bloqueado":"Desbloqueado",
+      user.role
+     );
+
+     renderUsers();
+     renderHistory();
+
+    }
+   ));
+
+   row.appendChild(makeButton(
+    "Eliminar usuario",
+    "danger",
+    ()=>{
+
+     if(!isCEO())return;
+
+     if(!confirm("¿Eliminar esta cuenta?"))return;
+
+     users=users.filter(u=>u.username!==user.username);
+
+     localStorage.removeItem("RBN_DEVICES_"+user.username);
+
+     saveUsers();
+     addHistory(user.username,"Cuenta eliminada",user.role);
+
+     renderUsers();
+     renderHistory();
+
+    }
+   ));
+
+  }
+
+  area.appendChild(row);
+
+ });
+
 }
 
-document.getElementById("showPass").addEventListener("change",function(){
-document.getElementById("loginPass").type=this.checked?"text":"password";
-});
+function renderHistory(){
+
+ if(!isCEO())return;
+
+ const area=document.getElementById("historyList");
+
+ area.innerHTML="";
+
+ if(history.length===0){
+  area.textContent="No hay registros nuevos.";
+  return;
+ }
+
+ history.forEach(item=>{
+
+  const row=document.createElement("div");
+  row.className="status";
+
+  row.textContent=
+   item.date+" | "+item.username+" | "+
+   item.action+" | "+item.role;
+
+  area.appendChild(row);
+
+ });
+
+}
+
+/* MOSTRAR CONTRASEÑA */
+
+document.getElementById("showPass").onchange=function(){
+
+ document.getElementById("loginPass").type=
+ this.checked?"text":"password";
+
+};
+
+/* RECORDAR USUARIO */
 
 const remembered=localStorage.getItem(REMEMBER_KEY);
+
 if(remembered){
-document.getElementById("loginUser").value=remembered;
-document.getElementById("remember").checked=true;
+
+ document.getElementById("loginUser").value=remembered;
+ document.getElementById("remember").checked=true;
+
 }
 
+document.getElementById("remember").onchange=function(){
+
+ if(this.checked){
+  localStorage.setItem(
+   REMEMBER_KEY,
+   document.getElementById("loginUser").value
+  );
+ }else{
+  localStorage.removeItem(REMEMBER_KEY);
+ }
+
+};
+
+/* RECUPERAR SESION */
+
 const activeUser=sessionStorage.getItem("RBN_SESSION");
+
 if(activeUser){
-const user=users.find(u=>u.username===activeUser);
-if(user)showMain(user);
+
+ const user=users.find(u=>u.username===activeUser);
+
+ if(user && !user.blocked){
+  showMain(user);
+ }
+
 }
+
+window.addEventListener("storage",event=>{
+
+ if(event.key===USERS_KEY || event.key===HISTORY_KEY){
+
+  users=read(USERS_KEY,[]);
+  history=read(HISTORY_KEY,[]);
+
+  if(currentUser){
+
+   const updated=users.find(
+    u=>u.username===currentUser.username
+   );
+
+   if(!updated || updated.blocked){
+    logout();
+    return;
+   }
+
+   showMain(updated);
+
+  }
+
+ }
+
+});
+
 </script>
 </body>
 </html>
