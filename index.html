@@ -88,7 +88,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
  text-align:center;
 }
 
-.device h3{color:#76aaff}
+.device h3{
+ color:#76aaff;
+ margin:12px 0 18px;
+}
 
 .phone{
  font-size:65px;
@@ -799,13 +802,9 @@ function renderDevices(){
 
   title.textContent=device.name;
 
-  const subtitle=document.createElement("p");
+  card.append(phone,title);
 
-  subtitle.textContent="RBN Oficial";
-
-  card.append(phone,title,subtitle);
-
-  /* BOTON CREAR CUENTA DE GOOGLE */
+  /* CREAR CUENTA DE GOOGLE */
 
   card.appendChild(makeButton(
 
@@ -817,7 +816,7 @@ function renderDevices(){
 
   ));
 
-  /* BOTON ABRIR YOUTUBE */
+  /* ABRIR YOUTUBE */
 
   card.appendChild(makeButton(
 
@@ -828,15 +827,6 @@ function renderDevices(){
    openVideo
 
   ));
-
-  const note=document.createElement("p");
-
-  note.className="small";
-
-  note.textContent=
-  "Acceso directo mediante la sesión de tu navegador.";
-
-  card.appendChild(note);
 
   area.appendChild(card);
 
