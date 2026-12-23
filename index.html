@@ -66,7 +66,6 @@ button:hover{opacity:.85}
 button:disabled{opacity:.5;cursor:not-allowed}
 
 .primary{background:#2878ff;color:white}
-.google{background:white;color:#222}
 .youtube{background:#ed2525;color:white}
 .logout{background:#536174;color:white}
 .danger{background:#b91c1c;color:white}
@@ -76,7 +75,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 .grid{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
  gap:16px;
  margin-top:20px;
 }
@@ -147,19 +146,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
  padding:14px;
  border-radius:8px;
  margin:12px 0;
-}
-
-.account{
- background:#101827;
- padding:12px;
- border-radius:10px;
- margin:12px 0;
- overflow-wrap:anywhere;
-}
-
-.accountText{
- color:#8bc4ff;
- font-size:14px;
 }
 
 </style>
@@ -594,7 +580,7 @@ async function login(){
 
 }
 
-/* PAGINA PRINCIPAL */
+/* MOSTRAR PAGINA PRINCIPAL */
 
 function showMain(user){
 
@@ -684,9 +670,7 @@ function createDevice(){
 
   id:data.next,
 
-  name:"Teléfono "+data.next,
-
-  email:""
+  name:"Teléfono "+data.next
 
  });
 
@@ -715,7 +699,7 @@ function deleteAllDevices(){
  }
 
  if(!confirm(
-  "¿Quieres borrar todos tus dispositivos? Esta acción no se puede deshacer."
+  "¿Estás seguro de borrar todos tus dispositivos? Esta acción no se puede deshacer."
  ))return;
 
  saveDeviceData({
@@ -732,58 +716,6 @@ function deleteAllDevices(){
 
 }
 
-/* GUARDAR CORREO DEL DISPOSITIVO */
-
-function saveDeviceEmail(id,email){
-
- if(!currentUser)return;
-
- email=email.trim();
-
- if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-
-  alert("Escribe un correo electrónico válido.");
-
-  return;
-
- }
-
- const data=getDeviceData();
-
- const device=data.devices.find(d=>d.id===id);
-
- if(!device)return;
-
- device.email=email;
-
- saveDeviceData(data);
-
- renderDevices();
-
- alert("Correo de referencia guardado correctamente.");
-
-}
-
-/* QUITAR CORREO GUARDADO */
-
-function removeDeviceEmail(id){
-
- if(!currentUser)return;
-
- const data=getDeviceData();
-
- const device=data.devices.find(d=>d.id===id);
-
- if(!device)return;
-
- device.email="";
-
- saveDeviceData(data);
-
- renderDevices();
-
-}
-
 /* ABRIR PAGINAS OFICIALES */
 
 function openExternal(url){
@@ -796,32 +728,12 @@ function openExternal(url){
 
 }
 
-/* CREAR CUENTA GOOGLE */
+/* CREAR CUENTA DE GOOGLE */
 
 function createGoogleAccount(){
 
  openExternal(
   "https://accounts.google.com/signup"
- );
-
-}
-
-/* INICIAR SESION CON OTRA CUENTA */
-
-function startGoogle(){
-
- openExternal(
-  "https://accounts.google.com/AddSession"
- );
-
-}
-
-/* SELECCIONAR CUENTA EXISTENTE */
-
-function selectGoogleAccount(){
-
- openExternal(
-  "https://accounts.google.com/AccountChooser"
  );
 
 }
@@ -893,88 +805,7 @@ function renderDevices(){
 
   card.append(phone,title,subtitle);
 
-  /* CORREO DE REFERENCIA */
-
-  const account=document.createElement("div");
-
-  account.className="account";
-
-  const accountTitle=document.createElement("p");
-
-  accountTitle.textContent="Cuenta de referencia";
-
-  const accountText=document.createElement("p");
-
-  accountText.className="accountText";
-
-  accountText.textContent=
-  device.email || "Sin correo guardado";
-
-  const emailInput=document.createElement("input");
-
-  emailInput.type="email";
-
-  emailInput.placeholder="Escribe tu correo de Google";
-
-  emailInput.value=device.email || "";
-
-  account.append(
-   accountTitle,
-   accountText,
-   emailInput
-  );
-
-  account.appendChild(makeButton(
-
-   "💾 Guardar correo",
-
-   "primary",
-
-   ()=>saveDeviceEmail(device.id,emailInput.value)
-
-  ));
-
-  if(device.email){
-
-   account.appendChild(makeButton(
-
-    "Quitar correo guardado",
-
-    "logout",
-
-    ()=>removeDeviceEmail(device.id)
-
-   ));
-
-  }
-
-  card.appendChild(account);
-
-  /* INICIAR SESION GOOGLE */
-
-  card.appendChild(makeButton(
-
-   "Iniciar sesión con otra cuenta",
-
-   "google",
-
-   startGoogle
-
-  ));
-
-  /* SELECCIONAR CUENTA */
-
-  card.appendChild(makeButton(
-
-   "Cambiar cuenta de Google",
-
-   "primary",
-
-   selectGoogleAccount
-
-  ));
-
-  /* CREAR CUENTA */
+  /* BOTON CREAR CUENTA DE GOOGLE */
 
   card.appendChild(makeButton(
 
@@ -986,7 +817,7 @@ function renderDevices(){
 
   ));
 
-  /* YOUTUBE */
+  /* BOTON ABRIR YOUTUBE */
 
   card.appendChild(makeButton(
 
@@ -1003,7 +834,7 @@ function renderDevices(){
   note.className="small";
 
   note.textContent=
-  "El correo guardado es una referencia. Google utiliza las sesiones de tu navegador. Selecciona tu cuenta directamente en Google o YouTube.";
+  "Acceso directo mediante la sesión de tu navegador.";
 
   card.appendChild(note);
 
@@ -1080,7 +911,7 @@ function renderUsers(){
 
    row.appendChild(select);
 
-   /* BLOQUEAR USUARIO */
+   /* BLOQUEAR Y DESBLOQUEAR USUARIO */
 
    row.appendChild(makeButton(
 
@@ -1372,7 +1203,7 @@ window.addEventListener("storage",event=>{
 
 });
 
-/* CONFIGURAR CUENTA PRINCIPAL */
+/* CONFIGURAR CUENTA PRINCIPAL MORRIS */
 
 async function initialize(){
 
