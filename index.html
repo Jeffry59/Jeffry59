@@ -1,1288 +1,4813 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RBN Oficial</title>
 
 <style>
+:root{
+color-scheme:dark;
+--bg:#101714;
+--panel:#192720;
+--line:#33443a;
+--text:#f1f5f2;
+--muted:#aabbb1;
+--green:#8ae4af;
+--gold:#ebca78;
+--red:#e14c56
+}
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#101827;
- color:white;
+margin:0;
+background:var(--bg);
+font-family:Arial,sans-serif;
+color:var(--text);
+min-height:100vh
 }
 
-header{
- background:#17243a;
- padding:20px;
- text-align:center;
- border-bottom:2px solid #2878ff;
+button,input,select{font:inherit}
+
+button{
+cursor:pointer;
+border:0;
+border-radius:8px;
+padding:10px 14px;
+font-weight:600;
+color:#14251a;
+background:var(--green)
 }
 
-h1{
- margin:0;
- color:#62a0ff;
-}
+button:hover:not(:disabled){filter:brightness(1.1)}
+button:disabled{opacity:.5;cursor:not-allowed}
 
-.container{
- max-width:1200px;
- margin:25px auto;
- padding:15px;
-}
-
-.panel{
- background:#1b2a42;
- padding:25px;
- border-radius:14px;
- max-width:430px;
- margin:35px auto;
- box-shadow:0 5px 25px #0005;
+button:focus-visible,input:focus-visible,select:focus-visible{
+outline:2px solid var(--gold);
+outline-offset:3px
 }
 
 input,select{
- width:100%;
- padding:13px;
- margin:8px 0;
- border:0;
- border-radius:8px;
- font-size:15px;
+width:100%;
+border:1px solid var(--line);
+border-radius:8px;
+padding:11px;
+background:#101a15;
+color:var(--text)
 }
 
-button{
- border:0;
- border-radius:8px;
- padding:12px 15px;
- margin:5px 3px;
- cursor:pointer;
- font-weight:bold;
+label{
+display:block;
+margin:12px 0 6px;
+font-size:13px;
+color:var(--muted)
 }
 
-button:hover{opacity:.85}
-button:disabled{opacity:.5;cursor:not-allowed}
+.checks{display:flex;flex-wrap:wrap;gap:14px}
+.checks label{display:flex;align-items:center;gap:6px}
+.checks input{width:auto;accent-color:var(--green)}
 
-.primary{background:#2878ff;color:white}
-.youtube{background:#ed2525;color:white}
-.logout{background:#536174;color:white}
-.danger{background:#b91c1c;color:white}
-.create{background:#16a34a;color:white}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:26px}
+h2{font-size:21px}
+h3{font-size:16px}
 
-.hidden{display:none!important}
+.muted{color:var(--muted);font-size:13px}
+.danger{background:#a8323e;color:white}
+.outline{background:transparent;color:#ff9da3;border:1px solid #9c4650}
+.secondary{background:#34443b;color:white}
+.gold{background:var(--gold);color:#2a230d}
+.full{width:100%;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.between{justify-content:space-between}
+
+.panel{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:13px;
+padding:20px;
+margin-bottom:18px
+}
+
+.message{
+color:var(--gold);
+line-height:1.5;
+font-size:14px;
+min-height:20px;
+overflow-wrap:anywhere
+}
+
+/* PORTADA RBN OFICIAL */
+
+#loginPanel{
+max-width:1320px;
+width:calc(100% - 48px);
+margin:0 auto;
+padding:30px 0 34px;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center
+}
+
+body:has(#loginPanel:not([hidden])){
+background:
+radial-gradient(ellipse at 12% 5%,#203c2e 0%,transparent 38%),
+radial-gradient(ellipse at 100% 85%,#2b3524 0%,transparent 42%),
+#0b1310
+}
+
+.lobby-shell{
+border:1px solid #384c3e;
+border-radius:24px;
+background:#121d17;
+box-shadow:0 28px 100px #0006;
+overflow:hidden
+}
+
+.lobby-top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:16px;
+padding:18px 28px;
+border-bottom:1px solid #2f4135;
+background:#18261f
+}
+
+.lobby-brand{
+display:flex;
+align-items:center;
+gap:12px
+}
+
+.lobby-mark{
+background:#8ae4af;
+color:#183a27;
+font-weight:900;
+border-radius:11px;
+width:40px;
+height:40px;
+display:grid;
+place-items:center;
+font-size:16px;
+letter-spacing:-.07em
+}
+
+.lobby-brand strong{display:block;font-size:17px}
+.lobby-brand span:last-child{
+display:block;
+font-size:11px;
+color:#b2c5b8;
+margin-top:4px
+}
+
+.lobby-right{
+display:flex;
+align-items:center;
+gap:12px
+}
+
+.local-status{
+display:flex;
+align-items:center;
+gap:7px;
+font-size:11px;
+color:#b9d7c2
+}
+
+.local-dot{
+width:7px;
+height:7px;
+border-radius:50%;
+background:#8ae4af;
+box-shadow:0 0 9px #8ae4af77
+}
+
+.lobby-menu{position:relative}
+
+.lobby-menu summary{
+cursor:pointer;
+list-style:none;
+border:1px solid #455b4b;
+border-radius:9px;
+width:36px;
+height:34px;
+display:grid;
+place-items:center;
+font-weight:800;
+font-size:20px
+}
+
+.lobby-menu summary::-webkit-details-marker{display:none}
+
+.lobby-menu-options{
+position:absolute;
+right:0;
+top:43px;
+background:#1e3026;
+border:1px solid #465d4c;
+padding:6px;
+border-radius:10px;
+z-index:51;
+width:210px;
+box-shadow:0 8px 24px #0006
+}
+
+.lobby-menu-options button{
+display:block;
+width:100%;
+text-align:left;
+background:transparent;
+color:#eef4ef;
+font-size:13px;
+font-weight:500;
+padding:10px
+}
+
+.lobby-columns{
+display:grid;
+grid-template-columns:minmax(300px,380px) minmax(0,1fr);
+gap:30px;
+padding:30px
+}
+
+.lobby-access{
+display:flex;
+flex-direction:column;
+min-width:0
+}
+
+.lobby-identity{
+text-align:center;
+padding-bottom:16px
+}
+
+/* LOGOTIPO CIRCULAR PERSONALIZADO */
+
+.rbn-emblem{
+position:relative;
+isolation:isolate;
+width:116px;
+aspect-ratio:1;
+border-radius:50%;
+display:grid;
+place-items:center;
+margin:0 auto 11px;
+background:radial-gradient(circle at 36% 20%,#48815f,#18382b 58%,#102219 100%);
+border:2px solid #9ee9b4;
+box-shadow:0 0 0 6px #283e2f,0 0 0 7px #597a55,0 12px 30px #0006;
+color:#eefdf3
+}
+
+.rbn-emblem:before{
+content:"";
+position:absolute;
+inset:9px;
+border:1px solid #b0edbe55;
+border-radius:50%;
+z-index:-1
+}
+
+.rbn-emblem:after{
+content:"";
+position:absolute;
+width:23px;
+height:3px;
+border-radius:3px;
+background:#ebca78;
+top:8px;
+left:50%;
+transform:translateX(-50%)
+}
+
+.rbn-emblem strong{
+font-size:36px;
+font-weight:900;
+letter-spacing:-.09em;
+font-style:italic;
+line-height:.9;
+padding-right:4px
+}
+
+.rbn-emblem small{
+display:block;
+font-size:9px;
+letter-spacing:.18em;
+margin-top:6px;
+color:#ebca78;
+font-weight:700
+}
+
+.lobby-identity h1{
+font-size:27px;
+letter-spacing:-.04em;
+margin:7px 0 4px
+}
+
+.lobby-identity p{
+font-size:12px;
+margin:0;
+color:var(--muted)
+}
+
+.auth-tabs{
+display:grid;
+grid-template-columns:1fr 1fr;
+padding:4px;
+background:#0d1711;
+border:1px solid #2c4032;
+border-radius:10px;
+gap:4px;
+margin-bottom:16px
+}
+
+.auth-tabs button{
+background:transparent;
+color:#b0c4b6;
+font-size:13px;
+padding:9px 6px;
+border:1px solid transparent
+}
+
+.auth-tabs button.active{
+background:#294534;
+color:#d7f9e2;
+border-color:#41614a
+}
+
+.lobby-access label{
+margin:10px 0 6px;
+font-weight:600;
+color:#c4d4c8;
+font-size:12px
+}
+
+.lobby-access input{
+background:#0d1812;
+border-color:#3e5344;
+padding:12px
+}
+
+.lobby-access .checks{gap:12px}
+.lobby-access .checks label{font-weight:400;font-size:11px}
+.lobby-access .full{min-height:44px;font-size:13px}
+.lobby-access .message{font-size:12px;margin:9px 0 0;min-height:0}
+
+.lobby-hwid{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+background:#17271e;
+border:1px solid #395143;
+border-radius:11px;
+padding:11px 12px;
+margin:16px 0 10px;
+min-width:0
+}
+
+.lobby-hwid div{min-width:0}
+
+.lobby-hwid label{
+margin:0 0 3px;
+font-size:10px;
+text-transform:uppercase;
+letter-spacing:.04em
+}
+
+.lobby-hwid strong{
+font:600 12px/1.3 Consolas,monospace;
+overflow-wrap:anywhere;
+color:#d9ede0
+}
+
+.lobby-hwid button{
+font-size:11px;
+color:#d8ecdf;
+background:#2b4233;
+padding:9px 10px;
+flex-shrink:0
+}
+
+.lobby-central{
+border-left:3px solid #8ae4af;
+padding:9px 11px;
+background:#1a2a20;
+border-radius:0 8px 8px 0
+}
+
+.lobby-central strong{font-size:12px;color:#d7ebdd}
+
+.lobby-central p{
+margin:4px 0 0;
+font-size:11px;
+line-height:1.4;
+color:#a9c0b0
+}
+
+/* REPRODUCTOR DE PORTADA */
+
+.lobby-media{
+min-width:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+padding-bottom:8px
+}
+
+.lobby-media-title{margin:0 0 14px}
+
+.lobby-media-title h2{
+font-size:24px;
+letter-spacing:-.03em;
+margin:4px 0 0
+}
+
+.lobby-video-source{
+display:flex;
+gap:7px;
+align-items:center;
+color:#b5c7ba;
+font-size:11px;
+letter-spacing:.04em;
+text-transform:uppercase
+}
+
+.lobby-yt{
+background:#e93242;
+color:white;
+border-radius:5px;
+font-size:12px;
+padding:3px 7px
+}
+
+.lobby-player-card{
+background:#0b100d;
+border:1px solid #3a4e3f;
+border-radius:16px;
+overflow:hidden;
+box-shadow:0 12px 30px #0003
+}
+
+.lobby-player{
+display:grid;
+place-items:center;
+aspect-ratio:16/9;
+position:relative;
+background:#090e0c;
+overflow:hidden
+}
+
+.lobby-player iframe{
+width:100%;
+height:100%;
+border:0;
+position:absolute;
+inset:0
+}
+
+.lobby-player:fullscreen{
+aspect-ratio:auto;
+width:100%;
+height:100%;
+background:black
+}
+
+.lobby-video-placeholder{
+display:grid;
+place-items:center;
+text-align:center;
+gap:9px;
+padding:24px;
+color:#bed5c4
+}
+
+.lobby-media-controls{
+display:flex;
+gap:8px;
+align-items:center;
+flex-wrap:wrap;
+padding:12px;
+background:#15221a;
+border-top:1px solid #293c30
+}
+
+.lobby-media-controls button,
+.lobby-media-controls a{
+font-size:12px;
+text-decoration:none;
+padding:9px 11px;
+color:#e2eee6;
+border-radius:7px;
+background:#263c2e;
+display:inline-flex;
+align-items:center;
+gap:6px;
+font-weight:600
+}
+
+.lobby-media-controls a{
+margin-left:auto;
+background:transparent;
+color:#a9e6bb
+}
+
+.lobby-media-note{
+font-size:12px;
+color:#aec1b3;
+line-height:1.55;
+margin:12px 0 0
+}
+
+.lobby-bottom{
+padding:12px 28px;
+border-top:1px solid #2d4033;
+display:flex;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap;
+font-size:11px;
+color:#a9bdaf
+}
+
+/* DISEÑO ORIGINAL DEL PANEL INTERIOR */
+
+.brand{
+display:flex;
+align-items:center;
+gap:11px;
+font-size:19px;
+font-weight:800
+}
+
+.brand-icon{
+display:grid;
+place-items:center;
+width:34px;
+height:34px;
+border-radius:10px;
+background:var(--green);
+color:#123824
+}
+
+.app-shell{
+display:grid;
+grid-template-columns:236px minmax(0,1fr);
+min-height:100vh
+}
+
+.sidebar{
+position:sticky;
+top:0;
+height:100vh;
+background:#151f19;
+border-right:1px solid var(--line);
+padding:23px 15px;
+overflow:auto
+}
+
+.sidebar .brand{margin-bottom:22px}
+
+.nav-label{
+font-size:11px;
+letter-spacing:.09em;
+text-transform:uppercase;
+color:#93a89a;
+margin:19px 10px 7px
+}
+
+.nav-btn{
+display:flex;
+align-items:center;
+gap:10px;
+width:100%;
+text-align:left;
+margin:3px 0;
+background:transparent;
+color:#b7c7bd;
+font-size:14px;
+font-weight:500;
+padding:11px
+}
+
+.nav-btn.active{background:#294c36;color:#a9f0c0}
+.nav-btn .ico{width:20px;text-align:center}
+
+.workspace{min-width:0;padding:0 28px 24px}
+
+.topbar{
+border-bottom:1px solid var(--line);
+padding:17px 0;
+margin-bottom:24px
+}
+
+.topbar p,.topbar h1{margin:0}
+
+.badge{
+background:#274735;
+color:#baf2ca;
+border-radius:18px;
+padding:5px 10px;
+font-size:12px
+}
+
+.nav-btn .badge{margin-left:auto}
+
+.timer{
+background:#202e24;
+border:1px solid #5d573c;
+padding:12px 16px;
+border-radius:12px;
+margin-bottom:18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px
+}
+
+.timer strong{
+color:var(--gold);
+font-size:21px;
+font-variant-numeric:tabular-nums
+}
 
 .grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
- gap:16px;
- margin-top:20px;
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(165px,1fr));
+gap:24px;
+margin-top:24px
 }
 
-.device{
- background:#1b2a42;
- border:1px solid #344b6b;
- border-radius:14px;
- padding:18px;
- text-align:center;
-}
-
-.device h3{
- color:#76aaff;
- margin:12px 0 18px;
-}
+.device{min-width:0;text-align:center}
+.device h3{margin:12px 0 5px}
 
 .phone{
- font-size:65px;
- margin:10px;
+display:flex;
+flex-direction:column;
+width:min(100%,180px);
+margin:auto;
+aspect-ratio:9/18.8;
+padding:5px;
+border:2px solid #87928d;
+border-radius:27px;
+background:#090e0c;
+box-shadow:0 8px 22px #0006;
+color:white;
+cursor:pointer
 }
 
-.device button{
- width:100%;
- margin:5px 0;
+.screen{
+display:flex;
+flex-direction:column;
+position:relative;
+flex:1;
+width:100%;
+min-height:0;
+border-radius:21px;
+overflow:hidden;
+background:
+radial-gradient(ellipse at 90% 15%,#8eb6a5,transparent 55%),
+linear-gradient(150deg,#33695a,#263a49,#081821);
+padding:26px 6px 7px
 }
 
-.status{
- padding:12px;
- background:#101827;
- border-radius:7px;
- margin:10px 0;
- overflow-wrap:anywhere;
+.island{
+position:absolute;
+width:35%;
+height:11px;
+border-radius:20px;
+background:#111713;
+top:6px;
+left:32.5%
 }
 
-.small{
- font-size:12px;
- color:#b9c6d8;
+.phone-app-caption{
+font-size:8px;
+color:white;
+margin:0 0 5px;
+text-align:left;
+flex-shrink:0
 }
 
-.toolbar{
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
- gap:10px;
+.phone .apps{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:9px 4px;
+padding:7px 3px;
+background:#172223b8;
+border-radius:12px;
+overflow-y:auto;
+overflow-x:hidden;
+min-height:0;
+flex:1;
+align-content:start;
+scrollbar-width:thin
+}
+
+.app-link{
+border:0;
+background:transparent;
+color:white;
+padding:0;
+margin:0;
+min-width:0;
+border-radius:6px;
+font-weight:500
+}
+
+.app-icon{
+display:grid;
+place-items:center;
+width:36px;
+height:36px;
+margin:auto;
+border-radius:10px;
+font-size:18px;
+font-weight:bold;
+background:#f5faf6;
+color:#234435
+}
+
+.phone .app-icon{
+height:auto;
+width:100%;
+max-width:29px;
+aspect-ratio:1;
+font-size:15px;
+border-radius:7px
+}
+
+.phone .app-name{
+display:block;
+font-size:7px;
+line-height:1.15;
+margin:4px 0 0;
+color:white;
+overflow-wrap:anywhere
+}
+
+.ig{background:linear-gradient(135deg,#ffca51,#dd367b,#6744cc)!important;color:white}
+.tt{background:#121212;color:white;text-shadow:1px 1px #ee386d,-1px -1px #39d8d5}
+.fb{background:#246bce;color:white}
+.yt{background:#d9263c;color:white}
+
+.dock{
+display:flex;
+justify-content:center;
+gap:12px;
+margin-top:6px;
+background:#172223c9;
+padding:6px;
+border-radius:15px;
+flex-shrink:0
+}
+
+.home-bar{
+width:38%;
+height:3px;
+background:#111;
+border-radius:8px;
+margin:7px auto 0;
+flex-shrink:0
+}
+
+.device-status{color:var(--green);font-size:12px;margin:0}
+
+.device-actions{
+background:#1b2922;
+border:1px solid var(--line);
+border-radius:10px;
+margin-top:8px;
+padding:8px
+}
+
+.device-actions button{
+display:block;
+width:100%;
+margin:4px 0;
+font-size:12px;
+padding:10px 6px
+}
+
+.device-actions small{
+display:block;
+color:var(--muted);
+font-size:11px;
+line-height:1.5;
+margin:7px 2px
 }
 
 .empty{
- padding:40px;
- text-align:center;
- color:#b9c6d8;
+padding:45px 15px;
+text-align:center;
+border:1px dashed var(--line);
+border-radius:12px;
+margin-top:20px
 }
 
-#main{display:none}
-#ceoPanel{margin-bottom:25px}
-#loginMessage{color:#ff9b9b}
-
-.options{
- display:flex;
- flex-wrap:wrap;
- gap:12px;
- font-size:13px;
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(105px,1fr));
+gap:10px;
+margin:15px 0
 }
 
-.options input{width:auto}
+.stat{
+background:#101a15;
+border:1px solid var(--line);
+border-radius:9px;
+padding:13px
+}
+
+.stat strong{
+display:block;
+font-size:25px;
+color:var(--gold);
+margin-bottom:6px
+}
 
 .notice{
- background:#16452e;
- border:1px solid #36c77c;
- padding:14px;
- border-radius:8px;
- margin:12px 0;
+color:var(--gold);
+background:#342e1a;
+border:1px solid #665a34;
+padding:12px;
+border-radius:9px;
+margin:12px 0
 }
 
+.user-card{
+border:1px solid var(--line);
+background:#142019;
+border-radius:10px;
+margin:10px 0;
+padding:16px;
+overflow-wrap:anywhere
+}
+
+.user-card p{margin:7px 0}
+
+.approval{
+padding:12px;
+background:#22372a;
+border-radius:8px;
+margin:12px 0
+}
+
+.approval .row>*{flex:1;min-width:100px}
+
+.filters{
+display:grid;
+grid-template-columns:2fr 1fr 1fr auto;
+gap:8px;
+margin:14px 0
+}
+
+.history-item{
+border-bottom:1px solid var(--line);
+padding:10px 0;
+font-size:13px;
+color:var(--muted);
+overflow-wrap:anywhere
+}
+
+#historyList{max-height:320px;overflow:auto}
+
+.holiday{
+color:var(--gold);
+font-size:13px;
+text-align:center;
+padding:24px 0
+}
+
+.mobile-menu{display:none}
+
+.delete-one-panel{
+margin-top:20px;
+border-color:#647866;
+max-width:560px
+}
+
+.delete-one-panel h3{margin-bottom:12px}
+.delete-one-panel select{margin:7px 0 15px}
+
+/* CATÁLOGO DE APLICACIONES */
+
+.app-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:18px;
+margin-top:24px
+}
+
+.app-card{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:12px;
+padding:30px 15px;
+background:var(--panel);
+border:1px solid var(--line);
+color:var(--text);
+border-radius:16px;
+min-height:200px;
+text-align:center;
+transition:transform .2s,border-color .2s
+}
+
+.app-card:hover{
+transform:translateY(-3px);
+border-color:var(--green)
+}
+
+.app-card .app-icon{
+min-width:64px;
+width:64px;
+height:64px;
+border-radius:18px;
+font-size:34px;
+color:white;
+box-shadow:0 6px 17px #0003
+}
+
+.app-card strong{font-size:18px}
+.app-card small{font-weight:normal}
+.app-card span:last-child{color:var(--muted);font-size:13px}
+
+.app-toolbar{
+display:flex;
+align-items:center;
+gap:16px;
+flex-wrap:wrap;
+margin:20px 0 14px
+}
+
+.app-toolbar input{max-width:360px;flex:1;min-width:160px}
+.app-categories{display:flex;gap:8px;flex-wrap:wrap}
+
+.app-category{
+background:#26382e;
+color:#d7e7dc;
+border:1px solid var(--line);
+font-size:13px
+}
+
+.app-category.active{background:var(--green);color:#183422}
+
+/* CONFIGURAR VIDEOS */
+
+.media-form{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:18px;
+margin-top:18px
+}
+
+.media-option{
+border:1px solid var(--line);
+background:#111d16;
+border-radius:12px;
+padding:16px
+}
+
+.media-option h3{margin:0 0 6px}
+.media-option p{font-size:13px;line-height:1.5;color:var(--muted)}
+.media-option button{margin-top:12px}
+
+.media-form-actions{
+grid-column:1/-1;
+display:flex;
+gap:10px;
+align-items:center;
+flex-wrap:wrap
+}
+
+.media-form-actions .message{margin:0}
+
+/* DECORACIÓN NAVIDEÑA */
+
+.lights{
+display:flex;
+justify-content:center;
+gap:18px;
+padding:8px;
+overflow:hidden
+}
+
+.lights i{
+display:block;
+width:9px;
+height:13px;
+border-radius:50%;
+background:currentColor;
+box-shadow:0 0 12px currentColor;
+animation:glow 2s alternate infinite
+}
+
+.lights i:nth-child(even){animation-delay:1s}
+
+@keyframes glow{
+from{opacity:.55}
+to{opacity:1}
+}
+
+#snow{
+position:fixed;
+inset:0;
+pointer-events:none;
+overflow:hidden;
+z-index:30
+}
+
+.flake{
+position:absolute;
+top:-20px;
+color:#fff;
+animation:fall linear infinite;
+opacity:.48
+}
+
+@keyframes fall{
+to{transform:translateY(108vh)}
+}
+
+/* DISEÑO PARA CELULARES */
+
+@media(max-width:950px){
+.lobby-columns{
+gap:20px;
+padding:22px;
+grid-template-columns:minmax(270px,330px) minmax(0,1fr)
+}
+}
+
+@media(max-width:800px){
+.app-shell{grid-template-columns:1fr}
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:236px;
+z-index:40;
+transform:translateX(-100%);
+transition:transform .2s
+}
+.sidebar.open{transform:none}
+.mobile-menu{display:inline-block}
+.workspace{padding:0 16px 20px}
+.filters{grid-template-columns:1fr 1fr}
+.grid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:16px}
+.topbar h1{font-size:21px}
+}
+
+@media(max-width:760px){
+#loginPanel{
+width:calc(100% - 24px);
+padding:12px 0 24px;
+justify-content:flex-start
+}
+.lobby-columns{grid-template-columns:1fr;padding:18px;gap:25px}
+.lobby-access{max-width:430px;width:100%;margin:auto}
+.lobby-top,.lobby-bottom{padding:12px 18px}
+.lobby-media-title h2{font-size:22px}
+.local-status{display:none}
+.media-form{grid-template-columns:1fr}
+}
+
+@media(max-width:500px){
+.app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.app-card{min-height:170px;padding:15px 5px}
+.app-card strong{font-size:15px}
+.app-card .app-icon{min-width:52px;width:52px;height:52px;font-size:27px}
+.phone .apps{gap:8px 3px}
+.phone .app-icon{max-width:24px;font-size:13px}
+.phone .app-name{font-size:6px}
+.phone-app-caption{font-size:7px}
+}
+
+@media(prefers-reduced-motion:reduce){
+.lights i,.flake{animation:none}
+#snow{display:none}
+}
 </style>
 </head>
 
 <body>
 
-<header>
- <h1>RBN OFICIAL</h1>
- <p>Administrador de dispositivos virtuales</p>
-</header>
+<div id="snow" aria-hidden="true"></div>
 
-<!-- INICIO DE SESION -->
+<!-- PORTADA DE ACCESO -->
 
-<section id="loginPanel" class="panel">
+<section id="loginPanel">
 
- <h2>Iniciar sesión</h2>
+<div class="lobby-shell">
 
- <input id="loginUser"
- placeholder="Nombre de usuario"
- autocomplete="username">
+<header class="lobby-top">
 
- <input id="loginPass"
- type="password"
- placeholder="Contraseña"
- autocomplete="current-password">
+<div class="lobby-brand">
 
- <div class="options">
+<span class="lobby-mark">RBN</span>
 
-  <label>
-   <input type="checkbox" id="showPass">
-   Mostrar contraseña
-  </label>
-
-  <label>
-   <input type="checkbox" id="remember">
-   Recordar usuario
-  </label>
-
- </div>
-
- <button id="loginButton"
- class="primary"
- style="width:100%"
- onclick="login()" disabled>
-  ENTRAR
- </button>
-
- <p id="loginMessage"></p>
-
- <hr>
-
- <h3>Registrar nuevo usuario</h3>
-
- <input id="newUser"
- placeholder="Nuevo usuario">
-
- <input id="newPass"
- type="password"
- placeholder="Nueva contraseña"
- autocomplete="new-password">
-
- <button id="registerButton"
- class="primary"
- style="width:100%"
- onclick="register()" disabled>
-  REGISTRAR USUARIO
- </button>
-
- <p class="small">
-  RBN Oficial — Versión local de demostración
- </p>
-
-</section>
-
-<!-- PAGINA PRINCIPAL -->
-
-<main id="main">
-
-<div class="container">
-
- <div class="toolbar">
-
-  <div>
-   <h2>Bienvenido a RBN Oficial</h2>
-   <p id="welcome"></p>
-  </div>
-
-  <button class="logout" onclick="logout()">
-   Cerrar sesión
-  </button>
-
- </div>
-
- <!-- PANEL DEL CEO -->
-
- <section id="ceoPanel" class="device hidden">
-
-  <h2>👑 Panel privado del CEO</h2>
-
-  <p>Cuenta principal: Morris</p>
-
-  <div id="newNotice" class="notice hidden"></div>
-
-  <h3>Usuarios registrados</h3>
-
-  <p>Total de usuarios:
-   <span id="userCount">0</span>
-  </p>
-
-  <div id="usersList"></div>
-
-  <h3>Historial de registros</h3>
-
-  <div id="historyList"></div>
-
- </section>
-
- <!-- DISPOSITIVOS -->
-
- <div class="toolbar">
-
-  <div>
-
-   <h2>Mis dispositivos</h2>
-
-   <p>Dispositivos creados:
-    <span id="deviceCount">0</span>
-   </p>
-
-  </div>
-
-  <div>
-
-   <button class="create" onclick="createDevice()">
-    ＋ CREAR DISPOSITIVO
-   </button>
-
-   <button id="deleteAllButton"
-   class="danger"
-   onclick="deleteAllDevices()">
-    🗑 BORRAR TODOS LOS DISPOSITIVOS
-   </button>
-
-  </div>
-
- </div>
-
- <div id="emptyMessage" class="empty">
-
-  <div class="phone">📱</div>
-
-  <h3>No tienes dispositivos creados</h3>
-
-  <p>Presiona CREAR DISPOSITIVO para comenzar.</p>
-
- </div>
-
- <div id="devices" class="grid"></div>
+<div>
+<strong>RBN Oficial</strong>
+<span>Servicio central</span>
+</div>
 
 </div>
 
+<div class="lobby-right">
+
+<span class="local-status">
+<span class="local-dot"></span>
+Portal de acceso · Modo local
+</span>
+
+<details id="lobbyMenu" class="lobby-menu">
+
+<summary aria-label="Más opciones">⋯</summary>
+
+<div class="lobby-menu-options">
+
+<button id="menuLogin">Iniciar sesión</button>
+
+<button id="menuRegister">Solicitar acceso</button>
+
+<button id="menuCopyId">Copiar identificador</button>
+
+<button id="menuOpenVideo">Abrir video en YouTube</button>
+
+</div>
+
+</details>
+
+</div>
+
+</header>
+
+<div class="lobby-columns">
+
+<div class="lobby-access">
+
+<div class="lobby-identity">
+
+<div class="rbn-emblem" role="img" aria-label="Logotipo RBN Oficial">
+
+<div>
+<strong>RBN</strong>
+<small>OFICIAL</small>
+</div>
+
+</div>
+
+<h1>RBN Oficial</h1>
+
+<p>Acceso a tu espacio de trabajo</p>
+
+</div>
+
+<div class="auth-tabs">
+
+<button id="loginTab" class="active">
+Iniciar sesión
+</button>
+
+<button id="registerTab">
+Solicitar acceso
+</button>
+
+</div>
+
+<div id="loginView">
+
+<form id="loginForm">
+
+<label for="loginUser">Tu nombre o apodo personalizado</label>
+
+<input id="loginUser"
+placeholder="Tu usuario"
+autocomplete="username" required>
+
+<label for="loginPass">Contraseña</label>
+
+<input id="loginPass"
+type="password"
+placeholder="Tu contraseña"
+autocomplete="current-password" required>
+
+<div class="checks">
+
+<label>
+<input id="showPass" type="checkbox">
+Mostrar contraseña
+</label>
+
+<label>
+<input id="remember" type="checkbox">
+Recordar usuario
+</label>
+
+</div>
+
+<button id="loginButton" class="full" disabled>
+Entrar a RBN Oficial
+</button>
+
+</form>
+
+<p id="loginMessage" class="message" role="status">
+Cargando aplicación…
+</p>
+
+<button id="renewButton" class="full gold" hidden>
+Solicitar nueva aprobación
+</button>
+
+</div>
+
+<div id="registerView" hidden>
+
+<form id="registerForm">
+
+<label for="newUser">Tu nombre o apodo personalizado</label>
+
+<input id="newUser"
+minlength="3"
+maxlength="60"
+placeholder="Elige tu usuario"
+autocomplete="username" required>
+
+<label for="newPass">Nueva contraseña</label>
+
+<input id="newPass"
+type="password"
+minlength="8"
+placeholder="Mínimo 8 caracteres"
+autocomplete="new-password" required>
+
+<p class="muted" style="margin:10px 0 0">
+Tu solicitud será revisada por un CEO.
+</p>
+
+<button id="registerButton" class="full gold" disabled>
+Solicitar acceso
+</button>
+
+</form>
+
+<p id="registerMessage" class="message"></p>
+
+</div>
+
+<div class="lobby-hwid">
+
+<div>
+<label>HWID local · Identificador del navegador</label>
+<strong id="browserId">—</strong>
+</div>
+
+<button id="copyBrowserId">Copiar</button>
+
+</div>
+
+<div id="browserIdMessage" class="message"></div>
+
+<div class="lobby-central">
+
+<strong>Servicio central de RBN Oficial</strong>
+
+<p>
+Las solicitudes se guardan localmente y requieren aprobación.
+El identificador corresponde al navegador, no al hardware físico.
+</p>
+
+</div>
+
+</div>
+
+<section class="lobby-media">
+
+<div class="lobby-media-title">
+
+<div class="lobby-video-source">
+
+<span class="lobby-yt">▶</span>
+
+YouTube
+
+</div>
+
+<h2>Anuncios y medios oficiales</h2>
+
+</div>
+
+<div class="lobby-player-card">
+
+<div id="lobbyPlayer" class="lobby-player">
+
+<div id="videoPlaceholder" class="lobby-video-placeholder">
+
+<strong>Video de RBN Oficial</strong>
+
+<button id="loadCoverVideo">
+▶ Reproducir video
+</button>
+
+</div>
+
+<iframe
+id="lobbyVideo"
+title="Video de portada de RBN Oficial"
+hidden
+referrerpolicy="strict-origin-when-cross-origin"
+allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+allowfullscreen>
+</iframe>
+
+</div>
+
+<div class="lobby-media-controls">
+
+<button id="fullVideo">
+⛶ Pantalla completa
+</button>
+
+<button id="popupVideo">
+▣ Ventana emergente
+</button>
+
+<a id="openYoutube"
+href="https://www.youtube.com/"
+target="_blank"
+rel="noopener noreferrer">
+Abrir en YouTube ↗
+</a>
+
+</div>
+
+</div>
+
+<p id="playerMessage" class="lobby-media-note">
+Reproduce el video oficial de RBN Oficial.
+</p>
+
+</section>
+
+</div>
+
+<footer class="lobby-bottom">
+
+<span>RBN Oficial · Panel de acceso</span>
+
+<span>🎄 Feliz Navidad y próspero Año Nuevo 2027</span>
+
+</footer>
+
+</div>
+
+</section>
+
+<!-- PANEL INTERIOR -->
+
+<div id="main" class="app-shell" hidden>
+
+<aside id="sidebar" class="sidebar">
+
+<div class="brand">
+
+<span class="brand-icon">R</span>
+
+RBN Oficial
+
+</div>
+
+<nav id="navigation"></nav>
+
+<div class="holiday">🎄 Feliz Navidad</div>
+
+</aside>
+
+<main class="workspace">
+
+<div class="lights"></div>
+
+<header class="topbar row between">
+
+<div class="row">
+
+<button class="mobile-menu secondary" id="menuButton">
+☰
+</button>
+
+<div>
+
+<h1 id="pageTitle">Mis dispositivos</h1>
+
+<p class="muted" id="welcome"></p>
+
+</div>
+
+</div>
+
+<button class="secondary" id="logoutButton">
+Cerrar sesión
+</button>
+
+</header>
+
+<div class="timer">
+
+<div>
+
+<span class="muted">Tiempo de acceso</span>
+
+<p id="expirationDate" class="muted" style="margin:5px 0 0"></p>
+
+</div>
+
+<strong id="countdown">—</strong>
+
+</div>
+
+<div id="ceoAlert" class="notice" hidden></div>
+
+<!-- DISPOSITIVOS -->
+
+<section id="devicePage">
+
+<div class="row between">
+
+<div>
+
+<h2 style="margin-bottom:5px">Mis dispositivos</h2>
+
+<span class="muted">
+
+Dispositivos creados:
+<b id="deviceCount">0</b>
+
+</span>
+
+</div>
+
+<div class="row">
+
+<button id="createButton">
+
+＋ Crear dispositivo
+
+</button>
+
+<button id="deleteOneButton" class="secondary">
+
+🗑 Eliminar dispositivo
+
+</button>
+
+<button id="deleteAllButton" class="danger">
+
+Borrar todos los dispositivos
+
+</button>
+
+</div>
+
+</div>
+
+<div id="deleteOnePanel" class="panel delete-one-panel" hidden>
+
+<h3>Eliminar un dispositivo</h3>
+
+<form id="deleteOneForm">
+
+<label for="deleteOneSelect">
+Selecciona el teléfono que deseas eliminar
+</label>
+
+<select id="deleteOneSelect" required>
+
+<option value="">Selecciona un teléfono</option>
+
+</select>
+
+<div class="row">
+
+<button id="deleteOneConfirm" class="danger" type="submit" disabled>
+
+Eliminar seleccionado
+
+</button>
+
+<button id="deleteOneCancel" class="secondary" type="button">
+
+Cancelar
+
+</button>
+
+</div>
+
+</form>
+
+<p id="deleteOneStatus" class="message"></p>
+
+</div>
+
+<div id="emptyMessage" class="empty">
+
+<h3>No tienes dispositivos creados</h3>
+
+<p class="muted">
+
+Presiona Crear dispositivo para comenzar.
+
+</p>
+
+</div>
+
+<p id="deviceActionStatus" class="message"></p>
+
+<div id="devices" class="grid"></div>
+
+</section>
+
+<!-- APLICACIONES -->
+
+<section id="appsPage" hidden>
+
+<h2>Aplicaciones</h2>
+
+<p class="muted">
+Selecciona una aplicación para abrir su página oficial.
+</p>
+
+<div class="app-toolbar">
+
+<input id="appSearch"
+type="search"
+placeholder="Buscar aplicación…">
+
+<span id="appCount" class="muted"></span>
+
+</div>
+
+<div id="appCategories" class="app-categories"></div>
+
+<div id="appsList" class="app-grid"></div>
+
+<div id="noApps" class="empty" hidden>
+
+No se encontraron aplicaciones.
+
+</div>
+
+<p class="muted">
+Cada plataforma administra su propio inicio de sesión.
+</p>
+
+</section>
+
+<!-- PANEL CEO -->
+
+<section id="adminPage" hidden>
+
+<div class="panel">
+
+<h2 id="adminTitle">Panel de control CEO</h2>
+
+<div id="stats" class="stats"></div>
+
+<div id="newNotice" class="notice" hidden></div>
+
+<div id="requestsSection" hidden>
+
+<h3>Solicitudes de acceso</h3>
+
+<div id="requestsList"></div>
+
+</div>
+
+<h3 style="margin-top:24px">
+
+Usuarios registrados
+
+</h3>
+
+<div class="filters">
+
+<input id="searchUser" placeholder="Buscar usuario">
+
+<select id="filterRole">
+
+<option value="all">Todos los rangos</option>
+
+</select>
+
+<select id="filterStatus">
+
+<option value="all">Todos los estados</option>
+<option value="pending">Pendientes</option>
+<option value="approved">Aprobados</option>
+<option value="expired">Vencidos</option>
+<option value="rejected">Rechazados</option>
+
+</select>
+
+<button id="refreshButton">
+
+Actualizar registros
+
+</button>
+
+</div>
+
+<p id="refreshMessage" class="muted"></p>
+
+<div id="usersList"></div>
+
+<div id="historySection" hidden>
+
+<h3>Historial de actividades</h3>
+
+<div id="historyList"></div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONFIGURACIÓN DE VIDEOS CEO -->
+
+<section id="mediaPage" class="panel" hidden>
+
+<h2>Configurar videos de YouTube</h2>
+
+<p class="muted">
+
+Elige independientemente el video de portada y el video de los teléfonos.
+
+</p>
+
+<form id="mediaForm" class="media-form">
+
+<div class="media-option">
+
+<h3>Video de portada</h3>
+
+<p>
+Este video aparecerá antes de iniciar sesión.
+</p>
+
+<label for="coverUrl">Enlace del video</label>
+
+<input id="coverUrl"
+placeholder="https://youtu.be/..."
+required>
+
+<div class="checks">
+
+<label>
+
+<input id="coverAutoplay" type="checkbox">
+
+Reproducción automática sin sonido
+
+</label>
+
+</div>
+
+<button type="button" id="previewCover" class="secondary">
+
+Probar video de portada ↗
+
+</button>
+
+</div>
+
+<div class="media-option">
+
+<h3>YouTube en los dispositivos</h3>
+
+<p>
+
+Este video se abrirá al presionar YouTube dentro de cualquier teléfono.
+
+</p>
+
+<label for="phoneUrl">Enlace del video</label>
+
+<input id="phoneUrl"
+placeholder="https://youtu.be/..."
+required>
+
+<button type="button" id="previewPhone" class="secondary">
+
+Probar video de dispositivos ↗
+
+</button>
+
+</div>
+
+<div class="media-form-actions">
+
+<button type="submit">
+
+Guardar cambios
+
+</button>
+
+<p id="mediaStatus" class="message"></p>
+
+</div>
+
+</form>
+
+<p class="muted">
+
+La configuración se guarda localmente en este navegador.
+
+</p>
+
+</section>
+
+<!-- MI CUENTA -->
+
+<section id="accountPage" class="panel" hidden>
+
+<h2>Mi cuenta</h2>
+
+<p id="accountDetails"></p>
+
+<p class="muted">
+
+Los teléfonos de RBN son accesos directos a aplicaciones.
+Las sesiones de Google se administran desde el navegador.
+
+</p>
+
+<button id="changeOwnPassword" class="gold">
+
+Cambiar mi contraseña
+
+</button>
+
+</section>
+
+<footer class="holiday">
+
+🎁 Feliz Navidad y próspero Año Nuevo 2027
+
+</footer>
+
 </main>
+
+</div>
 
 <script>
 
-/* CONFIGURACION GENERAL */
+"use strict";
+
+const $=id=>document.getElementById(id);
 
 const USERS_KEY="RBN_OFICIAL_USERS_V5";
-const REMEMBER_KEY="RBN_OFICIAL_REMEMBERED_USERNAME";
 const HISTORY_KEY="RBN_HISTORY_V1";
-const RESET_KEY="RBN_CEO_RESET_V2";
+const REMEMBER_KEY="RBN_OFICIAL_REMEMBERED_USERNAME";
+const RESET_KEY="RBN_CEO_RESET_V3_RESTAURADO";
 
-const VIDEO_URL=
-"https://youtu.be/M9UeRm6JMJc?si=cKIl_bw6y3SoUKGa";
+const MEDIA_KEY="RBN_OFICIAL_MEDIA_V1";
+const BROWSER_ID_KEY="RBN_OFICIAL_BROWSER_ID_V1";
+
+const DEFAULT_VIDEO_ID="M9UeRm6JMJc";
+
+const VIDEO_URL="https://youtu.be/M9UeRm6JMJc?si=cKIl_bw6y3SoUKGa";
+
+const ROLES=[
+"usuario",
+"manager",
+"administrador",
+"owner",
+"ceo"
+];
+
+const LEVELS={
+usuario:0,
+manager:1,
+administrador:2,
+owner:3,
+ceo:4
+};
+
+const STATES={
+pending:"Pendiente",
+approved:"Aprobado",
+expired:"Vencido",
+rejected:"Rechazado"
+};
+
+/* LAS 24 APLICACIONES */
+
+const APPS=[
+
+["TikTok","♪","tt","https://www.tiktok.com/","Redes sociales","#151515"],
+
+["Facebook","f","fb","https://www.facebook.com/","Redes sociales","#1877f2"],
+
+["Instagram","◎","ig","https://www.instagram.com/","Redes sociales","#c13584"],
+
+["YouTube","▶","yt",VIDEO_URL,"Video y contenido","#ed182f"],
+
+["Threads","@","threads","https://www.threads.com/","Redes sociales","#181818"],
+
+["X","𝕏","x","https://x.com/","Redes sociales","#151515"],
+
+["Snapchat","👻","snap","https://web.snapchat.com/","Redes sociales","#ffdf00"],
+
+["Pinterest","P","pin","https://www.pinterest.com/","Redes sociales","#bd081c"],
+
+["Reddit","◉","reddit","https://www.reddit.com/","Redes sociales","#d93e00"],
+
+["LinkedIn","in","linkedin","https://www.linkedin.com/","Redes sociales","#0a66c2"],
+
+["Bluesky","🦋","bluesky","https://bsky.app/","Redes sociales","#1688ff"],
+
+["WhatsApp","☎","wa","https://web.whatsapp.com/","Mensajería","#128c5e"],
+
+["Messenger","ϟ","messenger","https://www.facebook.com/messages/","Mensajería","#166bff"],
+
+["Telegram","➤","telegram","https://web.telegram.org/","Mensajería","#229ed9"],
+
+["Discord","◈","discord","https://discord.com/app","Mensajería","#5865f2"],
+
+["Google Chat","▣","chat","https://chat.google.com/","Mensajería","#168849"],
+
+["Twitch","◧","twitch","https://www.twitch.tv/","Video y contenido","#9146ff"],
+
+["Vimeo","v","vimeo","https://vimeo.com/","Video y contenido","#167fa3"],
+
+["Dailymotion","d","dailymotion","https://www.dailymotion.com/","Video y contenido","#161616"],
+
+["Spotify","≋","spotify","https://open.spotify.com/","Video y contenido","#169943"],
+
+["Canva","C","canva","https://www.canva.com/","Creación y productividad","#087fba"],
+
+["CapCut","✂","capcut","https://www.capcut.com/","Creación y productividad","#161616"],
+
+["Gmail","M","gmail","https://mail.google.com/","Creación y productividad","#c83e32"],
+
+["Google Drive","△","drive","https://drive.google.com/","Creación y productividad","#18864b"]
+
+];
+
+const APP_CATEGORIES=[
+"Todas",
+"Redes sociales",
+"Mensajería",
+"Video y contenido",
+"Creación y productividad"
+];
+
+let appCategory="Todas";
+let users=[];
+let currentUser=null;
+let ready=false;
+let page="devices";
+let expanded=new Set();
+let busy=false;
+let coverState="";
+
+/* FUNCIONES GENERALES */
 
 function read(key,fallback){
 
- try{
-  return JSON.parse(localStorage.getItem(key)) ?? fallback;
- }catch{
-  return fallback;
- }
+const raw=localStorage.getItem(key);
+
+return raw===null?fallback:JSON.parse(raw);
 
 }
 
-let users=read(USERS_KEY,[]);
-let history=read(HISTORY_KEY,[]);
-let currentUser=null;
-let ready=false;
+function write(key,data){
 
-/* CONTRASEÑAS LOCALES */
-
-function toHex(bytes){
-
- return Array.from(
-  bytes,
-  b=>b.toString(16).padStart(2,"0")
- ).join("");
+localStorage.setItem(key,JSON.stringify(data));
 
 }
 
-async function passwordHash(password,salt){
+function norm(x){
 
- const encoder=new TextEncoder();
-
- const key=await crypto.subtle.importKey(
-  "raw",
-  encoder.encode(password),
-  "PBKDF2",
-  false,
-  ["deriveBits"]
- );
-
- const result=await crypto.subtle.deriveBits({
-
-  name:"PBKDF2",
-  salt:encoder.encode(salt),
-  iterations:600000,
-  hash:"SHA-256"
-
- },key,256);
-
- return toHex(new Uint8Array(result));
+return String(x).trim().toLowerCase();
 
 }
 
-async function setPassword(user,password){
+function principal(u){
 
- user.salt=toHex(
-  crypto.getRandomValues(new Uint8Array(16))
- );
-
- user.passwordHash=await passwordHash(
-  password,
-  user.salt
- );
-
- delete user.password;
+return u&&norm(u.username)==="morris";
 
 }
 
-async function verifyPassword(user,password){
+function hasExpired(u){
 
- if(!user.passwordHash || !user.salt)return false;
-
- return await passwordHash(
-  password,
-  user.salt
- )===user.passwordHash;
+return u&&u.expiresAt!=null&&Number(u.expiresAt)<=Date.now();
 
 }
 
-/* GUARDAR USUARIOS */
+function hasAccess(u){
 
-function saveUsers(){
-
- localStorage.setItem(
-  USERS_KEY,
-  JSON.stringify(users)
- );
+return !!u&&!u.blocked&&u.approval==="approved"&&!hasExpired(u);
 
 }
-
-/* HISTORIAL */
-
-function addHistory(username,action,role){
-
- history=read(HISTORY_KEY,[]);
-
- history.unshift({
-
-  username,
-  action,
-  role,
-  date:new Date().toLocaleString()
-
- });
-
- localStorage.setItem(
-  HISTORY_KEY,
-  JSON.stringify(history)
- );
-
-}
-
-/* REGISTRAR USUARIO */
-
-async function register(){
-
- if(!ready)return;
-
- const username=
- document.getElementById("newUser").value.trim();
-
- const password=
- document.getElementById("newPass").value;
-
- if(username.length<3 || password.length<8){
-
-  alert("El usuario debe tener mínimo 3 caracteres y la contraseña mínimo 8.");
-
-  return;
-
- }
-
- users=read(USERS_KEY,[]);
-
- if(users.some(u=>
-  u.username.toLowerCase()===username.toLowerCase()
- )){
-
-  alert("Este usuario ya existe.");
-
-  return;
-
- }
-
- const user={
-
-  username,
-  role:"usuario",
-  blocked:false,
-  registered:new Date().toLocaleString()
-
- };
-
- try{
-
-  await setPassword(user,password);
-
-  users=read(USERS_KEY,[]);
-
-  if(users.some(u=>
-   u.username.toLowerCase()===username.toLowerCase()
-  )){
-
-   alert("Este usuario ya existe.");
-
-   return;
-
-  }
-
-  users.push(user);
-
-  saveUsers();
-
-  addHistory(username,"Nuevo registro","usuario");
-
-  document.getElementById("loginUser").value=username;
-
-  document.getElementById("newUser").value="";
-
-  document.getElementById("newPass").value="";
-
-  alert("Usuario registrado correctamente.");
-
- }catch{
-
-  alert("No se pudo registrar el usuario.");
-
- }
-
-}
-
-/* INICIAR SESION */
-
-async function login(){
-
- if(!ready)return;
-
- const username=
- document.getElementById("loginUser").value.trim();
-
- const password=
- document.getElementById("loginPass").value;
-
- users=read(USERS_KEY,[]);
-
- const user=users.find(
-  u=>u.username.toLowerCase()===username.toLowerCase()
- );
-
- let valid=false;
-
- try{
-
-  valid=!!user && await verifyPassword(user,password);
-
- }catch{
-
-  alert("No se pudo verificar la contraseña.");
-
-  return;
-
- }
-
- if(!valid){
-
-  document.getElementById("loginMessage").textContent=
-  "Usuario o contraseña incorrectos.";
-
-  return;
-
- }
-
- if(user.blocked){
-
-  alert("Esta cuenta está bloqueada.");
-
-  return;
-
- }
-
- if(document.getElementById("remember").checked){
-
-  localStorage.setItem(REMEMBER_KEY,user.username);
-
- }else{
-
-  localStorage.removeItem(REMEMBER_KEY);
-
- }
-
- document.getElementById("loginPass").value="";
-
- document.getElementById("loginMessage").textContent="";
-
- sessionStorage.setItem("RBN_SESSION",user.username);
-
- showMain(user);
-
-}
-
-/* MOSTRAR PAGINA PRINCIPAL */
-
-function showMain(user){
-
- currentUser=user;
-
- document.getElementById("loginPanel").style.display="none";
-
- document.getElementById("main").style.display="block";
-
- document.getElementById("welcome").textContent=
- "Usuario: "+user.username+" | Rango: "+user.role;
-
- document.getElementById("ceoPanel").classList.toggle(
-  "hidden",!isCEO()
- );
-
- if(isCEO()){
-
-  renderUsers();
-
-  renderHistory();
-
- }
-
- renderDevices();
-
-}
-
-/* COMPROBAR CEO */
 
 function isCEO(){
 
- return currentUser &&
- currentUser.username==="Morris" &&
- currentUser.role==="owner" &&
- !currentUser.blocked;
+return hasAccess(currentUser)&&currentUser.role==="ceo";
 
 }
 
-/* CERRAR SESION */
+function canView(){
 
-function logout(){
-
- sessionStorage.removeItem("RBN_SESSION");
-
- location.reload();
+return hasAccess(currentUser)&&LEVELS[currentUser.role]>=1;
 
 }
 
-/* ALMACENAMIENTO DE DISPOSITIVOS */
+function canManage(u){
 
-function deviceKey(){
-
- return "RBN_DEVICES_"+currentUser.username;
-
-}
-
-function getDeviceData(){
-
- return read(deviceKey(),{
-
-  next:1,
-  devices:[]
-
- });
+return canView()
+&&u
+&&!principal(u)
+&&u.username!==currentUser.username
+&&(isCEO()||
+(u.approval==="approved"
+&&LEVELS[currentUser.role]>=2
+&&LEVELS[u.role]<LEVELS[currentUser.role]));
 
 }
 
-function saveDeviceData(data){
+function allowedRoles(){
 
- localStorage.setItem(
-  deviceKey(),
-  JSON.stringify(data)
- );
-
-}
-
-/* CREAR DISPOSITIVO */
-
-function createDevice(){
-
- if(!currentUser)return;
-
- const data=getDeviceData();
-
- data.devices.push({
-
-  id:data.next,
-
-  name:"Teléfono "+data.next
-
- });
-
- data.next++;
-
- saveDeviceData(data);
-
- renderDevices();
+return isCEO()
+?ROLES
+:ROLES.filter(r=>LEVELS[r]<LEVELS[currentUser.role]);
 
 }
 
-/* BORRAR TODOS LOS DISPOSITIVOS */
+function make(tag,text,cls){
 
-function deleteAllDevices(){
+const e=document.createElement(tag);
 
- if(!currentUser)return;
+if(text!==undefined)e.textContent=text;
 
- const data=getDeviceData();
+if(cls)e.className=cls;
 
- if(data.devices.length===0){
-
-  alert("No tienes dispositivos para eliminar.");
-
-  return;
-
- }
-
- if(!confirm(
-  "¿Estás seguro de borrar todos tus dispositivos? Esta acción no se puede deshacer."
- ))return;
-
- saveDeviceData({
-
-  next:1,
-
-  devices:[]
-
- });
-
- renderDevices();
-
- alert("Todos los dispositivos fueron eliminados.");
+return e;
 
 }
 
-/* ABRIR PAGINAS OFICIALES */
+function button(text,fn,cls=""){
 
-function openExternal(url){
+const e=make("button",text,cls);
 
- window.open(
-  url,
-  "_blank",
-  "noopener,noreferrer"
- );
+e.type="button";
 
-}
+e.onclick=fn;
 
-/* CREAR CUENTA DE GOOGLE */
-
-function createGoogleAccount(){
-
- openExternal(
-  "https://accounts.google.com/signup"
- );
+return e;
 
 }
 
-/* ABRIR YOUTUBE */
+function msg(text){
 
-function openVideo(){
-
- openExternal(VIDEO_URL);
+$("loginMessage").textContent=text;
 
 }
 
-/* CREAR BOTONES */
+function show(id,visible){
 
-function makeButton(text,style,action){
-
- const button=document.createElement("button");
-
- button.textContent=text;
-
- button.className=style;
-
- button.onclick=action;
-
- return button;
+$(id).hidden=!visible;
 
 }
 
-/* MOSTRAR DISPOSITIVOS */
+function date(ms){
 
-function renderDevices(){
-
- if(!currentUser)return;
-
- const data=getDeviceData();
-
- const area=document.getElementById("devices");
-
- area.innerHTML="";
-
- document.getElementById("deviceCount").textContent=
- data.devices.length;
-
- document.getElementById("deleteAllButton").disabled=
- data.devices.length===0;
-
- document.getElementById("emptyMessage").style.display=
- data.devices.length===0?"block":"none";
-
- data.devices.forEach(device=>{
-
-  const card=document.createElement("div");
-
-  card.className="device";
-
-  const phone=document.createElement("div");
-
-  phone.className="phone";
-
-  phone.textContent="📱";
-
-  const title=document.createElement("h3");
-
-  title.textContent=device.name;
-
-  card.append(phone,title);
-
-  /* CREAR CUENTA DE GOOGLE */
-
-  card.appendChild(makeButton(
-
-   "＋ Crear cuenta de Google",
-
-   "create",
-
-   createGoogleAccount
-
-  ));
-
-  /* ABRIR YOUTUBE */
-
-  card.appendChild(makeButton(
-
-   "▶ Abrir YouTube",
-
-   "youtube",
-
-   openVideo
-
-  ));
-
-  area.appendChild(card);
-
- });
+return new Date(ms).toLocaleString("es-DO");
 
 }
 
-/* ADMINISTRACION DE USUARIOS */
+function formatTime(ms){
 
-function renderUsers(){
+let s=Math.max(0,Math.ceil(ms/1000));
 
- if(!isCEO())return;
+const d=Math.floor(s/86400);
 
- const area=document.getElementById("usersList");
+return (d?d+"d ":"")+[
 
- area.innerHTML="";
+Math.floor(s%86400/3600),
 
- document.getElementById("userCount").textContent=
- users.length;
+Math.floor(s%3600/60),
 
- users.forEach(user=>{
+s%60
 
-  const row=document.createElement("div");
-
-  row.className="status";
-
-  const title=document.createElement("p");
-
-  title.textContent=
-  user.username+" — "+user.role+
-  (user.blocked?" — Bloqueado":"");
-
-  row.appendChild(title);
-
-  if(user.username!=="Morris"){
-
-   const select=document.createElement("select");
-
-   ["usuario","manager","administrador","owner"].forEach(role=>{
-
-    const option=document.createElement("option");
-
-    option.value=role;
-
-    option.textContent=role;
-
-    option.selected=user.role===role;
-
-    select.appendChild(option);
-
-   });
-
-   select.onchange=()=>{
-
-    if(!isCEO())return;
-
-    user.role=select.value;
-
-    saveUsers();
-
-    addHistory(
-     user.username,
-     "Cambio de rango",
-     user.role
-    );
-
-    renderUsers();
-
-    renderHistory();
-
-   };
-
-   row.appendChild(select);
-
-   /* BLOQUEAR Y DESBLOQUEAR USUARIO */
-
-   row.appendChild(makeButton(
-
-    user.blocked?"Desbloquear":"Bloquear",
-
-    "logout",
-
-    ()=>{
-
-     if(!isCEO())return;
-
-     user.blocked=!user.blocked;
-
-     saveUsers();
-
-     addHistory(
-
-      user.username,
-
-      user.blocked?"Bloqueado":"Desbloqueado",
-
-      user.role
-
-     );
-
-     renderUsers();
-
-     renderHistory();
-
-    }
-
-   ));
-
-   /* RESTABLECER CONTRASEÑA */
-
-   row.appendChild(makeButton(
-
-    "Restablecer contraseña",
-
-    "primary",
-
-    async()=>{
-
-     if(!isCEO())return;
-
-     const password=prompt(
-      "Escribe una contraseña temporal de mínimo 8 caracteres:"
-     );
-
-     if(!password || password.length<8)return;
-
-     try{
-
-      await setPassword(user,password);
-
-      saveUsers();
-
-      addHistory(
-
-       user.username,
-
-       "Contraseña restablecida",
-
-       user.role
-
-      );
-
-      renderHistory();
-
-      alert("Contraseña restablecida correctamente.");
-
-     }catch{
-
-      alert("No se pudo restablecer la contraseña.");
-
-     }
-
-    }
-
-   ));
-
-   /* ELIMINAR USUARIO */
-
-   row.appendChild(makeButton(
-
-    "Eliminar usuario",
-
-    "danger",
-
-    ()=>{
-
-     if(!isCEO())return;
-
-     if(!confirm("¿Eliminar esta cuenta?"))return;
-
-     users=users.filter(
-      u=>u.username!==user.username
-     );
-
-     localStorage.removeItem(
-      "RBN_DEVICES_"+user.username
-     );
-
-     saveUsers();
-
-     addHistory(
-
-      user.username,
-
-      "Cuenta eliminada",
-
-      user.role
-
-     );
-
-     renderUsers();
-
-     renderHistory();
-
-    }
-
-   ));
-
-  }
-
-  area.appendChild(row);
-
- });
+].map(x=>String(x).padStart(2,"0")).join(":");
 
 }
 
-/* HISTORIAL DEL CEO */
+function hex(bytes){
 
-function renderHistory(){
-
- if(!isCEO())return;
-
- history=read(HISTORY_KEY,[]);
-
- const area=document.getElementById("historyList");
-
- area.innerHTML="";
-
- const notice=document.getElementById("newNotice");
-
- const lastRegistration=history.find(
-  item=>item.action==="Nuevo registro"
- );
-
- if(lastRegistration){
-
-  notice.classList.remove("hidden");
-
-  notice.textContent=
-  "🔔 Último usuario registrado: "+
-  lastRegistration.username+
-  " | Rango: "+lastRegistration.role+
-  " | "+lastRegistration.date;
-
- }else{
-
-  notice.classList.add("hidden");
-
- }
-
- if(history.length===0){
-
-  area.textContent="No hay registros nuevos.";
-
-  return;
-
- }
-
- history.forEach(item=>{
-
-  const row=document.createElement("div");
-
-  row.className="status";
-
-  row.textContent=
-  item.date+" | "+
-  item.username+" | "+
-  item.action+" | "+
-  item.role;
-
-  area.appendChild(row);
-
- });
+return Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
 
 }
 
-/* MOSTRAR CONTRASEÑA */
+/* SEGURIDAD LOCAL DE CONTRASEÑAS */
 
-document.getElementById("showPass").onchange=function(){
+async function hash(password,salt,iterations=600000){
 
- document.getElementById("loginPass").type=
- this.checked?"text":"password";
+const enc=new TextEncoder();
 
-};
+const k=await crypto.subtle.importKey(
 
-/* RECORDAR USUARIO */
+"raw",
 
-const remembered=localStorage.getItem(REMEMBER_KEY);
+enc.encode(password),
 
-if(remembered){
+"PBKDF2",
 
- document.getElementById("loginUser").value=remembered;
+false,
 
- document.getElementById("remember").checked=true;
+["deriveBits"]
 
-}
-
-document.getElementById("remember").onchange=function(){
-
- if(this.checked){
-
-  localStorage.setItem(
-
-   REMEMBER_KEY,
-
-   document.getElementById("loginUser").value
-
-  );
-
- }else{
-
-  localStorage.removeItem(REMEMBER_KEY);
-
- }
-
-};
-
-document.getElementById("loginUser").oninput=function(){
-
- if(document.getElementById("remember").checked){
-
-  localStorage.setItem(REMEMBER_KEY,this.value);
-
- }
-
-};
-
-/* ENTRAR CON ENTER */
-
-document.getElementById("loginPass").addEventListener(
- "keydown",
- event=>{
-
-  if(event.key==="Enter")login();
-
- }
 );
 
-/* ACTUALIZAR ENTRE PESTAÑAS */
+return hex(new Uint8Array(await crypto.subtle.deriveBits({
 
-window.addEventListener("storage",event=>{
+name:"PBKDF2",
 
- if(event.key===USERS_KEY || event.key===HISTORY_KEY){
+salt:enc.encode(salt),
 
-  users=read(USERS_KEY,[]);
+iterations,
 
-  history=read(HISTORY_KEY,[]);
+hash:"SHA-256"
 
-  if(currentUser){
+},k,256)));
 
-   const updated=users.find(
-    u=>u.username===currentUser.username
-   );
+}
 
-   if(!updated || updated.blocked){
+async function setPassword(u,p){
 
-    logout();
+const salt=hex(crypto.getRandomValues(new Uint8Array(16)));
 
-    return;
+u.passwordHash=await hash(p,salt);
 
-   }
+u.salt=salt;
 
-   showMain(updated);
+u.passwordIterations=600000;
 
-  }
+delete u.password;
 
- }
+}
 
- if(currentUser && event.key===deviceKey()){
+function hasHash(u){
 
-  renderDevices();
+return typeof u?.salt==="string"
+&&u.salt.length>0
+&&typeof u.passwordHash==="string"
+&&u.passwordHash.length>0;
 
- }
+}
+
+async function verify(u,p){
+
+if(!u)return false;
+
+if(hasHash(u)){
+
+if(await hash(p,u.salt)===u.passwordHash)return true;
+
+if(!u.passwordIterations){
+
+return await hash(p,u.salt,100000)===u.passwordHash;
+
+}
+
+return false;
+
+}
+
+return typeof u.password==="string"&&u.password===p;
+
+}
+
+function sameCredential(a,b){
+
+return !!a&&!!b&&(
+
+hasHash(a)
+
+?hasHash(b)&&a.passwordHash===b.passwordHash&&a.salt===b.salt
+
+:!hasHash(b)&&a.password===b.password
+
+);
+
+}
+
+async function migrateLegacyPasswords(){
+
+try{
+
+reloadUsers();
+
+const names=users.filter(u=>typeof u.password==="string").map(u=>u.username);
+
+for(const name of names){
+
+while(busy){
+
+await new Promise(resolve=>setTimeout(resolve,250));
+
+}
+
+reloadUsers();
+
+const original=users.find(u=>u.username===name);
+
+if(!original||typeof original.password!=="string")continue;
+
+const updates={};
+
+if(!hasHash(original))await setPassword(updates,original.password);
+
+reloadUsers();
+
+const latest=users.find(u=>u.username===name);
+
+if(sameCredential(original,latest)&&latest.password===original.password){
+
+Object.assign(latest,updates);
+
+delete latest.password;
+
+saveUsers();
+
+}
+
+}
+
+}catch(e){
+
+console.warn("Migración pendiente:",e.message);
+
+}
+
+}
+
+function saveUsers(){
+
+write(USERS_KEY,users);
+
+}
+
+function history(username,action,role,actor=currentUser?.username||"Sistema"){
+
+const h=read(HISTORY_KEY,[]);
+
+h.unshift({
+
+username,
+
+action,
+
+role,
+
+actor,
+
+date:date(Date.now())
 
 });
 
-/* CONFIGURAR CUENTA PRINCIPAL MORRIS */
+write(HISTORY_KEY,h);
+
+}
+
+function reloadUsers(){
+
+users=read(USERS_KEY,[]);
+
+if(!Array.isArray(users))throw Error("Formato de usuarios inválido");
+
+const expired=[];
+
+for(const u of users){
+
+if(!principal(u)&&u.approval==="approved"&&hasExpired(u)){
+
+u.approval="expired";
+
+expired.push(u);
+
+}
+
+}
+
+if(expired.length){
+
+saveUsers();
+
+for(const u of expired){
+
+history(u.username,"Tiempo de acceso vencido",u.role,"Sistema");
+
+}
+
+}
+
+return expired.length;
+
+}
+
+/* CONFIGURACIÓN DE VIDEOS */
+
+function videoId(value){
+
+const v=String(value??"").trim();
+
+const valid=/^[A-Za-z0-9_-]{11}$/;
+
+if(valid.test(v))return v;
+
+try{
+
+const u=new URL(v);
+
+if(!["https:","http:"].includes(u.protocol)||u.username||u.password||u.port)return null;
+
+const host=u.hostname.toLowerCase();
+
+const parts=u.pathname.split("/").filter(Boolean);
+
+let id=null;
+
+if(host==="youtu.be"){
+
+id=parts[0];
+
+}else if([
+
+"youtube.com",
+
+"www.youtube.com",
+
+"m.youtube.com",
+
+"music.youtube.com",
+
+"youtube-nocookie.com",
+
+"www.youtube-nocookie.com"
+
+].includes(host)){
+
+if(parts[0]==="watch"){
+
+id=u.searchParams.get("v");
+
+}else if(["embed","shorts","live","v"].includes(parts[0])){
+
+id=parts[1];
+
+}
+
+}
+
+return typeof id==="string"&&valid.test(id)?id:null;
+
+}catch{
+
+return null;
+
+}
+
+}
+
+function watchUrl(id){
+
+return "https://www.youtube.com/watch?v="+id;
+
+}
+
+function mediaConfig(){
+
+let stored={};
+
+try{
+
+stored=read(MEDIA_KEY,{})||{};
+
+}catch(e){
+
+console.warn(e);
+
+}
+
+return {
+
+cover:videoId(stored.cover)||DEFAULT_VIDEO_ID,
+
+device:videoId(stored.device)||DEFAULT_VIDEO_ID,
+
+autoplay:stored.autoplay===true
+
+};
+
+}
+
+/* IDENTIFICADOR DEL NAVEGADOR */
+
+function browserIdentifier(){
+
+try{
+
+let id=localStorage.getItem(BROWSER_ID_KEY);
+
+if(!id){
+
+const code=hex(crypto.getRandomValues(new Uint8Array(8))).toUpperCase();
+
+id="RBN-"+code.match(/.{4}/g).join("-");
+
+localStorage.setItem(BROWSER_ID_KEY,id);
+
+}
+
+return id;
+
+}catch{
+
+return "No disponible";
+
+}
+
+}
+
+async function copyBrowserId(){
+
+const value=$("browserId").textContent;
+
+if(value==="No disponible")return;
+
+try{
+
+await navigator.clipboard.writeText(value);
+
+$("browserIdMessage").textContent="Identificador copiado.";
+
+}catch{
+
+const field=make("textarea");
+
+field.value=value;
+
+field.style.position="fixed";
+
+field.style.opacity="0";
+
+document.body.append(field);
+
+field.select();
+
+let copied=false;
+
+try{
+
+copied=document.execCommand("copy");
+
+}catch{}
+
+field.remove();
+
+$("browserIdMessage").textContent=copied
+
+?"Identificador copiado."
+
+:"Selecciona y copia el identificador manualmente.";
+
+}
+
+}
+
+/* CONTROLES DEL REPRODUCTOR */
+
+function stopCoverVideo(){
+
+$("lobbyVideo").removeAttribute("src");
+
+show("lobbyVideo",false);
+
+show("videoPlaceholder",true);
+
+coverState="";
+
+}
+
+function showCoverVideo(play=false){
+
+const config=mediaConfig();
+
+const frame=$("lobbyVideo");
+
+$("openYoutube").href=watchUrl(config.cover);
+
+if($("loginPanel").hidden){
+
+stopCoverVideo();
+
+return;
+
+}
+
+const auto=play||config.autoplay;
+
+const next=config.cover+"|"+auto+"|"+play;
+
+if(next===coverState)return;
+
+coverState=next;
+
+const muted=config.autoplay&&!play?1:0;
+
+frame.src=
+
+"https://www.youtube-nocookie.com/embed/"
+
++config.cover
+
++"?autoplay="+(auto?1:0)
+
++"&mute="+muted
+
++"&playsinline=1&rel=0";
+
+show("lobbyVideo",true);
+
+show("videoPlaceholder",false);
+
+$("playerMessage").textContent=
+
+location.protocol==="file:"
+
+?"Si YouTube no reproduce desde el archivo local, utiliza Live Server o Abrir en YouTube."
+
+:"Si el video no permite reproducción insertada, utiliza Abrir en YouTube.";
+
+}
+
+function popupCover(){
+
+$("lobbyMenu").open=false;
+
+window.open(
+
+watchUrl(mediaConfig().cover),
+
+"_blank",
+
+"popup,width=960,height=600,noopener,noreferrer"
+
+);
+
+}
+
+async function fullscreenCover(){
+
+try{
+
+if(document.fullscreenElement){
+
+await document.exitFullscreen();
+
+}else if($("lobbyPlayer").requestFullscreen){
+
+await $("lobbyPlayer").requestFullscreen();
+
+}else{
+
+$("playerMessage").textContent="Usa el botón de pantalla completa del reproductor.";
+
+}
+
+}catch{
+
+$("playerMessage").textContent="Usa el botón de pantalla completa del reproductor de YouTube.";
+
+}
+
+}
+
+function fillMediaForm(){
+
+if(!isCEO())return;
+
+const config=mediaConfig();
+
+$("coverUrl").value=watchUrl(config.cover);
+
+$("phoneUrl").value=watchUrl(config.device);
+
+$("coverAutoplay").checked=config.autoplay;
+
+$("mediaStatus").textContent="";
+
+}
+
+function previewMedia(field){
+
+if(!refreshSession()||!isCEO())return;
+
+const id=videoId($(field).value);
+
+if(!id){
+
+$("mediaStatus").textContent="Introduce un enlace válido de YouTube.";
+
+return;
+
+}
+
+window.open(watchUrl(id),"_blank","noopener,noreferrer");
+
+}
+
+function saveMedia(event){
+
+event.preventDefault();
+
+if(!refreshSession()||!isCEO())return;
+
+const cover=videoId($("coverUrl").value);
+
+const device=videoId($("phoneUrl").value);
+
+if(!cover||!device){
+
+$("mediaStatus").textContent="Los dos enlaces deben ser válidos.";
+
+return;
+
+}
+
+try{
+
+write(MEDIA_KEY,{
+
+cover,
+
+device,
+
+autoplay:$("coverAutoplay").checked
+
+});
+
+$("coverUrl").value=watchUrl(cover);
+
+$("phoneUrl").value=watchUrl(device);
+
+$("mediaStatus").textContent="Videos actualizados y guardados correctamente.";
+
+history(currentUser.username,"Configuración de videos actualizada",currentUser.role);
+
+}catch(e){
+
+$("mediaStatus").textContent="No se pudo guardar: "+e.message;
+
+}
+
+}
+
+/* CAMBIAR ENTRE INICIO Y REGISTRO */
+
+function switchAuth(view){
+
+const loginMode=view!=="register";
+
+show("loginView",loginMode);
+
+show("registerView",!loginMode);
+
+$("loginTab").classList.toggle("active",loginMode);
+
+$("registerTab").classList.toggle("active",!loginMode);
+
+$("lobbyMenu").open=false;
+
+}
+
+function remember(){
+
+if($("remember").checked){
+
+localStorage.setItem(REMEMBER_KEY,$("loginUser").value.trim());
+
+}else{
+
+localStorage.removeItem(REMEMBER_KEY);
+
+localStorage.removeItem("RBN_REMEMBER_USER");
+
+}
+
+}
+
+/* INICIO DE SESIÓN */
+
+async function authenticate(){
+
+const name=norm($("loginUser").value);
+
+const p=$("loginPass").value;
+
+reloadUsers();
+
+const u=users.find(x=>norm(x.username)===name);
+
+if(!await verify(u,p))return null;
+
+reloadUsers();
+
+let latest=users.find(x=>x.username===u.username);
+
+if(!sameCredential(u,latest)){
+
+if(!latest||!await verify(latest,p))return null;
+
+const checked=latest;
+
+reloadUsers();
+
+latest=users.find(x=>x.username===checked.username);
+
+if(!sameCredential(checked,latest))return null;
+
+}
+
+if(!hasHash(latest)||!latest.passwordIterations){
+
+const checked=latest;
+
+const updates={};
+
+await setPassword(updates,p);
+
+reloadUsers();
+
+latest=users.find(x=>x.username===checked.username);
+
+if(!sameCredential(checked,latest))return null;
+
+Object.assign(latest,updates);
+
+delete latest.password;
+
+saveUsers();
+
+}
+
+return latest;
+
+}
+
+async function login(e){
+
+e.preventDefault();
+
+if(!ready||busy)return;
+
+busy=true;
+
+$("loginButton").disabled=true;
+
+show("renewButton",false);
+
+msg("Verificando usuario y contraseña…");
+
+try{
+
+const u=await authenticate();
+
+if(!u){
+
+msg("Usuario o contraseña incorrectos.");
+
+return;
+
+}
+
+remember();
+
+if(u.blocked){
+
+msg("Tu cuenta está bloqueada.");
+
+return;
+
+}
+
+if(u.approval==="pending"){
+
+msg("Tu solicitud está pendiente de aprobación.");
+
+return;
+
+}
+
+if(!hasAccess(u)){
+
+msg("Tu acceso no está autorizado.");
+
+show("renewButton",["expired","rejected"].includes(u.approval));
+
+return;
+
+}
+
+sessionStorage.setItem("RBN_SESSION",u.username);
+
+$("loginPass").value="";
+
+msg("");
+
+showMain(u);
+
+}catch(err){
+
+console.error(err);
+
+recoverLogin("No se pudo iniciar sesión: "+err.message);
+
+}finally{
+
+busy=false;
+
+$("loginButton").disabled=!ready;
+
+}
+
+}
+
+/* REGISTRO DE NUEVOS USUARIOS */
+
+async function register(e){
+
+e.preventDefault();
+
+if(!ready||busy)return;
+
+const n=$("newUser").value.trim();
+
+const p=$("newPass").value;
+
+const out=$("registerMessage");
+
+if(n.length<3||p.length<8){
+
+out.textContent="Usuario mínimo 3 caracteres y contraseña mínimo 8.";
+
+return;
+
+}
+
+busy=true;
+
+$("registerButton").disabled=true;
+
+try{
+
+reloadUsers();
+
+if(users.some(u=>norm(u.username)===norm(n))){
+
+out.textContent="Este usuario ya existe.";
+
+return;
+
+}
+
+const u={
+
+username:n,
+
+role:"usuario",
+
+blocked:false,
+
+approval:"pending",
+
+expiresAt:null,
+
+registered:date(Date.now()),
+
+registrationId:hex(crypto.getRandomValues(new Uint8Array(16)))
+
+};
+
+await setPassword(u,p);
+
+reloadUsers();
+
+if(users.some(x=>norm(x.username)===norm(n))){
+
+out.textContent="Este usuario ya existe.";
+
+return;
+
+}
+
+users.push(u);
+
+saveUsers();
+
+history(n,"Nueva solicitud de acceso","usuario");
+
+$("registerForm").reset();
+
+$("loginUser").value=n;
+
+$("loginPass").value="";
+
+remember();
+
+show("renewButton",false);
+
+switchAuth("login");
+
+msg("Solicitud enviada. Espera la aprobación de un CEO.");
+
+out.textContent="Usuario registrado correctamente.";
+
+}catch(err){
+
+out.textContent="No se pudo completar el registro: "+err.message;
+
+}finally{
+
+busy=false;
+
+$("registerButton").disabled=!ready;
+
+}
+
+}
+
+/* SOLICITAR NUEVA APROBACIÓN */
+
+async function renew(){
+
+if(busy||!ready)return;
+
+busy=true;
+
+$("renewButton").disabled=true;
+
+try{
+
+const u=await authenticate();
+
+if(!u||u.blocked){
+
+msg("Verifica tu usuario y contraseña.");
+
+return;
+
+}
+
+if(!["expired","rejected"].includes(u.approval)){
+
+msg("Tu cuenta no necesita una nueva solicitud.");
+
+show("renewButton",false);
+
+return;
+
+}
+
+u.approval="pending";
+
+u.expiresAt=null;
+
+u.requestedAt=date(Date.now());
+
+saveUsers();
+
+history(u.username,"Nueva solicitud de renovación",u.role,u.username);
+
+$("loginPass").value="";
+
+show("renewButton",false);
+
+msg("Solicitud de renovación enviada.");
+
+}catch(err){
+
+msg("No se pudo enviar la solicitud: "+err.message);
+
+}finally{
+
+busy=false;
+
+$("renewButton").disabled=false;
+
+}
+
+}
+
+function refreshSession(){
+
+reloadUsers();
+
+if(!currentUser)return false;
+
+const u=users.find(x=>x.username===currentUser.username);
+
+if(!hasAccess(u)){
+
+logout(
+
+u?.approval==="expired"
+
+?"Tu tiempo de acceso terminó. Solicita otra aprobación."
+
+:"Tu acceso ya no está autorizado.",
+
+currentUser.username
+
+);
+
+return false;
+
+}
+
+currentUser=u;
+
+return true;
+
+}
+
+function logout(message="",username=""){
+
+sessionStorage.removeItem("RBN_SESSION");
+
+currentUser=null;
+
+expanded.clear();
+
+closeDeleteOne();
+
+show("main",false);
+
+show("loginPanel",true);
+
+$("sidebar").classList.remove("open");
+
+$("loginPass").value="";
+
+$("showPass").checked=false;
+
+$("loginPass").type="password";
+
+show("renewButton",false);
+
+$("usersList").replaceChildren();
+
+$("requestsList").replaceChildren();
+
+$("historyList").replaceChildren();
+
+if(username)$("loginUser").value=username;
+
+switchAuth("login");
+
+msg(message);
+
+showCoverVideo();
+
+}
+
+function recoverLogin(message){
+
+currentUser=null;
+
+try{
+
+sessionStorage.removeItem("RBN_SESSION");
+
+}catch{}
+
+show("main",false);
+
+show("loginPanel",true);
+
+switchAuth("login");
+
+msg(message);
+
+showCoverVideo();
+
+}
+
+function showMain(u){
+
+currentUser=u;
+
+expanded.clear();
+
+closeDeleteOne();
+
+$("deviceActionStatus").textContent="";
+
+navigate("devices");
+
+if(!currentUser)return;
+
+updateCountdown();
+
+show("main",true);
+
+show("loginPanel",false);
+
+stopCoverVideo();
+
+}
+
+/* MENÚ LATERAL */
+
+function navigate(dest){
+
+if(!refreshSession())return;
+
+if(["admin","requests","stats","history","ceo"].includes(dest)&&!canView()){
+
+dest="devices";
+
+}
+
+if(["requests","history","ceo","media"].includes(dest)&&!isCEO()){
+
+dest="devices";
+
+}
+
+page=dest;
+
+if(dest!=="devices")closeDeleteOne();
+
+$("sidebar").classList.remove("open");
+
+show("devicePage",dest==="devices");
+
+show("appsPage",dest==="apps");
+
+show("accountPage",dest==="account");
+
+show("mediaPage",dest==="media");
+
+show("adminPage",["admin","requests","stats","history","ceo"].includes(dest));
+
+$("pageTitle").textContent=({
+
+devices:"Mis dispositivos",
+
+apps:"Aplicaciones",
+
+admin:"Usuarios registrados",
+
+requests:"Solicitudes de acceso",
+
+stats:"Estadísticas",
+
+history:"Historial",
+
+ceo:"Panel CEO",
+
+media:"Configurar videos",
+
+account:"Mi cuenta"
+
+})[dest]||"Mis dispositivos";
+
+updateHeader();
+
+if(dest==="devices")renderDevices();
+
+if(dest==="apps")renderApps();
+
+if(dest==="media")fillMediaForm();
+
+if(canView()&&!$("adminPage").hidden){
+
+renderAdmin();
+
+if(dest==="requests")$("requestsSection").scrollIntoView({block:"start"});
+
+if(dest==="history")$("historySection").scrollIntoView({block:"start"});
+
+}
+
+if(dest==="account"){
+
+$("accountDetails").textContent=currentUser.username+" · "+currentUser.role.toUpperCase();
+
+}
+
+}
+
+function updateHeader(){
+
+const pending=users.filter(u=>u.approval==="pending");
+
+show("ceoAlert",isCEO()&&pending.length>0);
+
+$("ceoAlert").textContent=pending.length
+
+?"🔔 Nuevas solicitudes de acceso: "+pending.length+" — entra en Solicitudes de acceso para revisarlas."
+
+:"";
+
+$("welcome").textContent=currentUser.username+" · "+currentUser.role.toUpperCase();
+
+const nav=$("navigation");
+
+nav.replaceChildren();
+
+let items=[
+
+["▣","Mis dispositivos","devices"],
+
+["◷","Tiempo de acceso","timer"],
+
+["＠","Cuentas","accounts"],
+
+["▦","Aplicaciones","apps"],
+
+["👤","Mi cuenta","account"]
+
+];
+
+if(canView()){
+
+items.splice(1,0,
+
+["▥","Estadísticas","stats"],
+
+["♙","Usuarios registrados","admin"]
+
+);
+
+}
+
+if(isCEO()){
+
+items.splice(3,0,
+
+["🔔","Solicitudes de acceso","requests"],
+
+["♛","Panel CEO","ceo"],
+
+["▶","Configurar videos","media"],
+
+["▤","Historial","history"]
+
+);
+
+}
+
+for(const [icon,label,dest] of items){
+
+const b=button("",()=>{
+
+if(dest==="timer"){
+
+$("countdown").scrollIntoView({block:"center",behavior:"smooth"});
+
+$("sidebar").classList.remove("open");
+
+}else if(dest==="accounts"){
+
+openExternal("https://accounts.google.com/");
+
+$("sidebar").classList.remove("open");
+
+}else{
+
+navigate(dest);
+
+}
+
+},"nav-btn"+(dest===page?" active":""));
+
+b.append(
+
+make("span",icon,"ico"),
+
+make("span",label)
+
+);
+
+if(dest==="requests"&&pending.length){
+
+b.append(make("span",String(pending.length),"badge"));
+
+}
+
+nav.append(b);
+
+}
+
+nav.append(make("div","Próximas funciones","nav-label"));
+
+for(const name of [
+
+"Publicaciones",
+
+"Automatización",
+
+"Scripts",
+
+"Proxies",
+
+"Biblioteca",
+
+"Recursos",
+
+"Soporte",
+
+"Referidos",
+
+"Facturación",
+
+"Conectar teléfonos"
+
+]){
+
+const b=button(name,()=>{},"nav-btn");
+
+b.disabled=true;
+
+b.title="No implementado";
+
+nav.append(b);
+
+}
+
+nav.append(button("↪ Cerrar sesión",()=>logout(),"nav-btn"));
+
+}
+
+/* TIEMPO DE ACCESO */
+
+function updateCountdown(){
+
+if(!currentUser)return;
+
+$("countdown").textContent=
+
+currentUser.expiresAt==null
+
+?"Permanente"
+
+:formatTime(Number(currentUser.expiresAt)-Date.now());
+
+$("expirationDate").textContent=
+
+currentUser.expiresAt==null
+
+?"Sin vencimiento"
+
+:"Vence: "+date(currentUser.expiresAt);
+
+}
+
+/* ADMINISTRACIÓN DE DISPOSITIVOS */
+
+function deviceKey(){
+
+return "RBN_DEVICES_"+currentUser.username;
+
+}
+
+function deviceData(){
+
+let d=read(deviceKey(),{next:1,devices:[]});
+
+if(Array.isArray(d)){
+
+d={
+
+next:Math.max(0,...d.map((x,i)=>Number(x.number)||i+1))+1,
+
+devices:d
+
+};
+
+write(deviceKey(),d);
+
+}
+
+if(!Array.isArray(d.devices)){
+
+throw Error("Datos de dispositivos inválidos");
+
+}
+
+d.next=Math.max(
+
+Number(d.next)||1,
+
+1,
+
+...d.devices.map(x=>Number(x.id)+1||1)
+
+);
+
+return d;
+
+}
+
+function createDevice(){
+
+if(!refreshSession())return;
+
+const d=deviceData();
+
+d.devices.push({
+
+id:d.next,
+
+name:"Teléfono "+d.next
+
+});
+
+d.next++;
+
+write(deviceKey(),d);
+
+renderDevices();
+
+}
+
+function deleteDevice(id){
+
+if(!refreshSession())return;
+
+const d=deviceData();
+
+const x=d.devices.find(v=>v.id===id);
+
+if(!x||!confirm("¿Borrar "+x.name+"?"))return;
+
+if(!refreshSession())return;
+
+const fresh=deviceData();
+
+fresh.devices=fresh.devices.filter(v=>v.id!==id);
+
+write(deviceKey(),fresh);
+
+expanded.delete(id);
+
+renderDevices();
+
+}
+
+function deleteAll(){
+
+if(!refreshSession()||!deviceData().devices.length)return;
+
+if(!confirm("¿Borrar todos tus dispositivos?"))return;
+
+if(!refreshSession())return;
+
+write(deviceKey(),{next:1,devices:[]});
+
+expanded.clear();
+
+renderDevices();
+
+}
+
+/* ABRIR APLICACIONES */
+
+function openExternal(url){
+
+if(!refreshSession())return;
+
+const destination=url===VIDEO_URL
+
+?watchUrl(mediaConfig().device)
+
+:url;
+
+window.open(destination,"_blank","noopener,noreferrer");
+
+}
+
+function renderApps(){
+
+if(!currentUser)return;
+
+const area=$("appsList");
+
+const categoryArea=$("appCategories");
+
+const term=norm($("appSearch").value)
+
+.normalize("NFD")
+
+.replace(/[\u0300-\u036f]/g,"");
+
+area.replaceChildren();
+
+categoryArea.replaceChildren();
+
+for(const category of APP_CATEGORIES){
+
+const tab=button(category,()=>{
+
+if(!refreshSession())return;
+
+appCategory=category;
+
+renderApps();
+
+},"app-category"+(category===appCategory?" active":""));
+
+categoryArea.append(tab);
+
+}
+
+const filtered=APPS.filter(
+
+([name,,,,category])=>
+
+(appCategory==="Todas"||appCategory===category)
+
+&&norm(name+" "+category)
+
+.normalize("NFD")
+
+.replace(/[\u0300-\u036f]/g,"")
+
+.includes(term)
+
+);
+
+$("appCount").textContent=
+
+filtered.length+" de "+APPS.length+" aplicaciones";
+
+show("noApps",filtered.length===0);
+
+for(const [name,icon,cls,url,category,color] of filtered){
+
+const tile=button("",()=>openExternal(url),"app-card");
+
+const logo=make("span",icon,"app-icon "+cls);
+
+logo.style.backgroundColor=color;
+
+if(cls==="snap")logo.style.color="#151515";
+
+tile.append(
+
+logo,
+
+make("strong",name),
+
+make("small",category,"muted"),
+
+make("span","Abrir aplicación ↗")
+
+);
+
+area.append(tile);
+
+}
+
+}
+
+/* ELIMINAR UN SOLO DISPOSITIVO */
+
+function closeDeleteOne(){
+
+show("deleteOnePanel",false);
+
+$("deleteOneSelect").value="";
+
+$("deleteOneConfirm").disabled=true;
+
+$("deleteOneStatus").textContent="";
+
+}
+
+function updateDeleteOne(d){
+
+$("deleteOneButton").disabled=d.devices.length===0;
+
+if(!d.devices.length){
+
+closeDeleteOne();
+
+return;
+
+}
+
+if($("deleteOnePanel").hidden)return;
+
+const select=$("deleteOneSelect");
+
+const previous=select.value;
+
+select.replaceChildren();
+
+const placeholder=make("option","Selecciona un teléfono");
+
+placeholder.value="";
+
+placeholder.disabled=true;
+
+select.append(placeholder);
+
+for(const item of d.devices){
+
+const option=make("option",item.name);
+
+option.value=String(item.id);
+
+select.append(option);
+
+}
+
+select.value=d.devices.some(item=>String(item.id)===previous)?previous:"";
+
+$("deleteOneConfirm").disabled=!select.value;
+
+}
+
+function openDeleteOne(){
+
+if(!refreshSession())return;
+
+const d=deviceData();
+
+if(!d.devices.length)return;
+
+show("deleteOnePanel",true);
+
+$("deleteOneStatus").textContent="";
+
+updateDeleteOne(d);
+
+$("deleteOneSelect").focus();
+
+}
+
+function submitDeleteOne(event){
+
+event.preventDefault();
+
+if(!refreshSession())return;
+
+const id=$("deleteOneSelect").value;
+
+const item=deviceData().devices.find(x=>String(x.id)===id);
+
+if(!item){
+
+$("deleteOneStatus").textContent="Selecciona un teléfono válido.";
+
+return;
+
+}
+
+if(!confirm("¿Eliminar únicamente "+item.name+"?"))return;
+
+if(!refreshSession())return;
+
+const fresh=deviceData();
+
+if(!fresh.devices.some(x=>String(x.id)===id)){
+
+updateDeleteOne(fresh);
+
+return;
+
+}
+
+fresh.devices=fresh.devices.filter(x=>String(x.id)!==id);
+
+write(deviceKey(),fresh);
+
+expanded.delete(item.id);
+
+closeDeleteOne();
+
+renderDevices();
+
+$("deviceActionStatus").textContent=item.name+" eliminado correctamente.";
+
+}
+
+/* DISEÑO Y FUNCIONES DE LOS TELÉFONOS */
+
+function renderDevices(){
+
+if(!currentUser)return;
+
+const d=deviceData();
+
+const area=$("devices");
+
+$("deviceCount").textContent=d.devices.length;
+
+updateDeleteOne(d);
+
+$("deleteAllButton").disabled=!d.devices.length;
+
+show("emptyMessage",!d.devices.length);
+
+area.replaceChildren();
+
+for(const x of d.devices){
+
+const card=make("article",undefined,"device");
+
+const phone=make("div",undefined,"phone");
+
+phone.tabIndex=0;
+
+phone.setAttribute("role","group");
+
+phone.setAttribute("aria-label","Teléfono virtual: "+x.name);
+
+const screen=make("div",undefined,"screen");
+
+screen.append(make("span",undefined,"island"));
+
+const apps=make("div",undefined,"apps");
+
+apps.tabIndex=0;
+
+for(const [name,icon,cls,url,category,color] of APPS){
+
+const b=button("",()=>openExternal(url),"app-link");
+
+b.setAttribute("aria-label",name+" de "+x.name);
+
+const logo=make("span",icon,"app-icon "+cls);
+
+logo.style.backgroundColor=color;
+
+logo.style.color=cls==="snap"?"#151515":"white";
+
+b.append(
+
+logo,
+
+make("span",name,"app-name")
+
+);
+
+b.addEventListener("click",e=>e.stopPropagation());
+
+apps.append(b);
+
+}
+
+const dock=make("div",undefined,"dock");
+
+const g=button("",()=>openExternal("https://accounts.google.com/"),"app-link");
+
+g.append(make("span","G","app-icon"));
+
+g.addEventListener("click",e=>e.stopPropagation());
+
+const menu=button("",()=>toggle(),"app-link");
+
+menu.append(make("span","⋯","app-icon"));
+
+menu.addEventListener("click",e=>e.stopPropagation());
+
+dock.append(g,menu);
+
+screen.append(
+
+make("div","24 aplicaciones · Desliza ↓","phone-app-caption"),
+
+apps,
+
+dock,
+
+make("span",undefined,"home-bar")
+
+);
+
+phone.append(screen);
+
+const actions=make("div",undefined,"device-actions");
+
+actions.hidden=!expanded.has(x.id);
+
+function toggle(){
+
+if(!refreshSession())return;
+
+expanded.has(x.id)
+
+?expanded.delete(x.id)
+
+:expanded.add(x.id);
+
+actions.hidden=!expanded.has(x.id);
+
+}
+
+phone.onclick=toggle;
+
+phone.onkeydown=e=>{
+
+if(e.target===phone&&["Enter"," "].includes(e.key)){
+
+e.preventDefault();
+
+toggle();
+
+}
+
+};
+
+actions.append(
+
+button("＋ Crear cuenta de Google",()=>openExternal("https://accounts.google.com/signup")),
+
+button("Iniciar sesión en Google",()=>openExternal("https://accounts.google.com/"),"secondary"),
+
+button("▶ Abrir YouTube",()=>openExternal(VIDEO_URL),"danger"),
+
+make("small","Si YouTube requiere una cuenta, inicia sesión en Google en la pestaña que se abre."),
+
+button("Borrar dispositivo",()=>deleteDevice(x.id),"outline")
+
+);
+
+card.append(
+
+phone,
+
+make("h3",x.name),
+
+make("p","● Disponible","device-status"),
+
+actions
+
+);
+
+area.append(card);
+
+}
+
+}
+
+/* ADMINISTRAR RANGOS */
+
+function roleSelect(selected,roles=ROLES){
+
+const s=make("select");
+
+for(const r of roles){
+
+const o=make("option",r.toUpperCase());
+
+o.value=r;
+
+s.append(o);
+
+}
+
+s.value=roles.includes(selected)?selected:roles[0];
+
+return s;
+
+}
+
+function target(username){
+
+if(!refreshSession())return null;
+
+const u=users.find(x=>x.username===username);
+
+return canManage(u)?u:null;
+
+}
+
+function changeRole(name,role){
+
+const u=target(name);
+
+if(!u||!allowedRoles().includes(role))return;
+
+u.role=role;
+
+saveUsers();
+
+history(name,"Cambio de rango",role);
+
+renderAdmin();
+
+}
+
+function approve(name,role,ms){
+
+if(!refreshSession()||!isCEO()||!ROLES.includes(role))return;
+
+let u=target(name);
+
+if(!u||u.blocked){
+
+alert("Desbloquea la cuenta primero.");
+
+return;
+
+}
+
+if(ms!==null&&(!Number.isFinite(ms)||ms<=0||!Number.isFinite(new Date(Date.now()+ms).getTime()))){
+
+alert("Duración inválida.");
+
+return;
+
+}
+
+if(!confirm(
+
+"¿Autorizar a "+name+" como "+role+" durante "
+
++(ms===null?"tiempo permanente":formatTime(ms))+"?"
+
+))return;
+
+u=target(name);
+
+if(!u||!isCEO()||u.blocked)return;
+
+u.role=role;
+
+u.approval="approved";
+
+u.approvedAt=Date.now();
+
+u.expiresAt=ms===null?null:Date.now()+ms;
+
+saveUsers();
+
+history(name,"Acceso autorizado: "+(ms===null?"Permanente":formatTime(ms)),role);
+
+renderAdmin();
+
+}
+
+function reject(name){
+
+let u=target(name);
+
+if(!u||!isCEO()||!confirm("¿Revocar el acceso de "+name+"?"))return;
+
+u=target(name);
+
+if(!u||!isCEO())return;
+
+u.approval="rejected";
+
+u.expiresAt=null;
+
+saveUsers();
+
+history(name,"Acceso revocado o rechazado",u.role);
+
+renderAdmin();
+
+}
+
+function toggleBlock(name){
+
+const u=target(name);
+
+if(!u)return;
+
+u.blocked=!u.blocked;
+
+saveUsers();
+
+history(name,u.blocked?"Bloqueado":"Desbloqueado",u.role);
+
+renderAdmin();
+
+}
+
+async function resetPassword(name){
+
+const u=target(name);
+
+if(!u)return;
+
+const p=prompt("Nueva contraseña de mínimo 8 caracteres:");
+
+if(!p||p.length<8)return;
+
+try{
+
+const c={};
+
+await setPassword(c,p);
+
+const fresh=target(name);
+
+if(!fresh)return;
+
+Object.assign(fresh,c);
+
+delete fresh.password;
+
+saveUsers();
+
+history(name,"Contraseña restablecida",fresh.role);
+
+renderAdmin();
+
+alert("Contraseña restablecida.");
+
+}catch(e){
+
+alert(e.message);
+
+}
+
+}
+
+function deleteUser(name){
+
+let u=target(name);
+
+if(!u||!isCEO()||!confirm("¿Eliminar definitivamente a "+name+" y sus dispositivos?"))return;
+
+u=target(name);
+
+if(!u||!isCEO())return;
+
+users=users.filter(x=>x.username!==name);
+
+saveUsers();
+
+localStorage.removeItem("RBN_DEVICES_"+name);
+
+history(name,"Usuario eliminado",u.role);
+
+renderAdmin();
+
+}
+
+/* AUTORIZAR TIEMPO DE ACCESO */
+
+function approvalControls(u){
+
+const box=make("div",undefined,"approval");
+
+const role=roleSelect(u.role);
+
+const amount=make("input");
+
+const unit=make("select");
+
+amount.type="number";
+
+amount.min="0.01";
+
+amount.step="any";
+
+amount.value="30";
+
+for(const [label,val] of [
+
+["Minutos",60000],
+
+["Horas",3600000],
+
+["Días",86400000],
+
+["Permanente",0]
+
+]){
+
+const o=make("option",label);
+
+o.value=val;
+
+unit.append(o);
+
+}
+
+unit.onchange=()=>amount.disabled=unit.value==="0";
+
+const presets=make("div",undefined,"row");
+
+for(const [label,a,m] of [
+
+["5 min",5,60000],
+
+["30 min",30,60000],
+
+["1 hora",1,3600000],
+
+["24 horas",24,3600000],
+
+["Permanente",1,0]
+
+]){
+
+presets.append(button(label,()=>{
+
+amount.value=a;
+
+unit.value=m;
+
+amount.disabled=m===0;
+
+},"secondary"));
+
+}
+
+const time=make("div",undefined,"row");
+
+time.append(amount,unit);
+
+box.append(
+
+make("h3","Configurar tiempo de acceso"),
+
+make("label","Rango"),
+
+role,
+
+presets,
+
+make("label","Duración personalizada"),
+
+time,
+
+button("Aprobar / renovar acceso",()=>approve(
+
+u.username,
+
+role.value,
+
+unit.value==="0"?null:Number(amount.value)*Number(unit.value)
+
+))
+
+);
+
+return box;
+
+}
+
+/* PANEL DE USUARIOS */
+
+function userCard(u,request=false){
+
+const card=make("article",undefined,"user-card");
+
+card.append(
+
+make("h3",u.username+(principal(u)?" · CEO principal":"")),
+
+make("p","Rango: "+u.role.toUpperCase()),
+
+make("p","Estado: "+(STATES[u.approval]||"No autorizado")+(u.blocked?" · Bloqueado":"")),
+
+make("p","Registro: "+(u.requestedAt||u.registered||"No disponible"),"muted")
+
+);
+
+if(u.approval==="approved"){
+
+const t=make("p",
+
+u.expiresAt==null
+
+?"Acceso permanente"
+
+:"Tiempo restante: "+formatTime(Number(u.expiresAt)-Date.now()),
+
+"muted"
+
+);
+
+if(u.expiresAt!=null)t.dataset.expires=u.expiresAt;
+
+card.append(t);
+
+}
+
+if(canManage(u)){
+
+if(isCEO()){
+
+card.append(
+
+approvalControls(u),
+
+button(
+
+u.approval==="pending"?"Rechazar solicitud":"Revocar acceso",
+
+()=>reject(u.username),
+
+"outline"
+
+)
+
+);
+
+}
+
+if(!request){
+
+const role=roleSelect(u.role,allowedRoles());
+
+card.append(
+
+role,
+
+button("Guardar rango",()=>changeRole(u.username,role.value),"gold"),
+
+button(u.blocked?"Desbloquear":"Bloquear",()=>toggleBlock(u.username),"secondary"),
+
+button("Restablecer contraseña",()=>resetPassword(u.username),"secondary")
+
+);
+
+if(isCEO()){
+
+card.append(button("Eliminar usuario",()=>deleteUser(u.username),"danger"));
+
+}
+
+}
+
+}
+
+return card;
+
+}
+
+function renderUserList(){
+
+if(!canView())return;
+
+const list=$("usersList");
+
+const search=norm($("searchUser").value);
+
+const r=$("filterRole").value;
+
+const s=$("filterStatus").value;
+
+list.replaceChildren();
+
+const filtered=users.filter(u=>
+
+norm(u.username).includes(search)
+
+&&(r==="all"||u.role===r)
+
+&&(s==="all"||u.approval===s)
+
+);
+
+if(!filtered.length){
+
+list.append(make("p","No se encontraron usuarios.","muted"));
+
+}
+
+for(const u of filtered){
+
+list.append(userCard(u));
+
+}
+
+}
+
+function renderAdmin(){
+
+if(!refreshSession()||!canView())return;
+
+updateHeader();
+
+$("adminTitle").textContent=
+
+isCEO()?"Panel de control CEO":"Panel de administración";
+
+const pending=users.filter(u=>u.approval==="pending");
+
+const stats=$("stats");
+
+stats.replaceChildren();
+
+for(const [label,n] of [
+
+["Registrados",users.length],
+
+["Pendientes",pending.length],
+
+["Aprobados",users.filter(hasAccess).length],
+
+["Vencidos",users.filter(u=>u.approval==="expired").length],
+
+["Rechazados",users.filter(u=>u.approval==="rejected").length],
+
+["Bloqueados",users.filter(u=>u.blocked).length]
+
+]){
+
+const card=make("div",undefined,"stat");
+
+card.append(
+
+make("strong",String(n)),
+
+make("span",label,"muted")
+
+);
+
+stats.append(card);
+
+}
+
+show("newNotice",isCEO()&&pending.length>0);
+
+$("newNotice").textContent=
+
+"🔔 Solicitudes pendientes: "+pending.map(u=>u.username).join(", ");
+
+show("requestsSection",isCEO());
+
+show("historySection",isCEO());
+
+$("requestsList").replaceChildren();
+
+$("historyList").replaceChildren();
+
+if(isCEO()){
+
+if(!pending.length){
+
+$("requestsList").append(make("p","No tienes solicitudes pendientes.","muted"));
+
+}
+
+for(const u of pending){
+
+$("requestsList").append(userCard(u,true));
+
+}
+
+const h=read(HISTORY_KEY,[]);
+
+if(!h.length){
+
+$("historyList").append(make("p","No hay actividades registradas.","muted"));
+
+}
+
+for(const x of h){
+
+$("historyList").append(make("div",
+
+[x.date,x.username,x.action,x.role,x.actor]
+
+.filter(Boolean)
+
+.join(" · "),
+
+"history-item"
+
+));
+
+}
+
+}
+
+renderUserList();
+
+}
+
+/* CAMBIAR MI CONTRASEÑA */
+
+async function changeOwnPassword(){
+
+if(!refreshSession()||busy)return;
+
+const user=currentUser.username;
+
+const old=prompt("Contraseña actual:");
+
+if(old===null)return;
+
+const next=prompt("Nueva contraseña (mínimo 8 caracteres):");
+
+if(next===null||next.length<8){
+
+if(next!==null)alert("La contraseña debe tener al menos 8 caracteres.");
+
+return;
+
+}
+
+busy=true;
+
+try{
+
+const original=users.find(u=>u.username===user);
+
+if(!await verify(original,old)){
+
+alert("Contraseña actual incorrecta.");
+
+return;
+
+}
+
+const updates={};
+
+await setPassword(updates,next);
+
+if(!refreshSession()||currentUser.username!==user||!sameCredential(original,currentUser))return;
+
+Object.assign(currentUser,updates);
+
+delete currentUser.password;
+
+saveUsers();
+
+history(user,"Cambio de contraseña",currentUser.role);
+
+alert("Contraseña actualizada.");
+
+}catch(e){
+
+alert("No se pudo cambiar la contraseña: "+e.message);
+
+}finally{
+
+busy=false;
+
+}
+
+}
+
+/* ACTUALIZAR AUTOMÁTICAMENTE */
+
+function sync(){
+
+if(!ready||!currentUser)return;
+
+try{
+
+if(!refreshSession())return;
+
+if(
+
+(!canView()&&!$("adminPage").hidden)
+
+||(["requests","history","ceo","media"].includes(page)&&!isCEO())
+
+){
+
+navigate("devices");
+
+return;
+
+}
+
+updateHeader();
+
+updateCountdown();
+
+if(!$("adminPage").hidden)renderAdmin();
+
+if(!$("devicePage").hidden)renderDevices();
+
+}catch(e){
+
+console.error(e);
+
+}
+
+}
+
+/* BOTONES Y EVENTOS */
+
+$("loginForm").addEventListener("submit",login);
+
+$("registerForm").addEventListener("submit",register);
+
+$("renewButton").onclick=renew;
+
+$("logoutButton").onclick=()=>logout();
+
+$("menuButton").onclick=()=>$("sidebar").classList.toggle("open");
+
+$("showPass").onchange=()=>{
+
+$("loginPass").type=$("showPass").checked?"text":"password";
+
+};
+
+$("remember").onchange=remember;
+
+$("loginUser").oninput=()=>{
+
+remember();
+
+show("renewButton",false);
+
+};
+
+$("createButton").onclick=()=>{
+
+$("deviceActionStatus").textContent="";
+
+createDevice();
+
+};
+
+$("deleteOneButton").onclick=openDeleteOne;
+
+$("deleteOneCancel").onclick=closeDeleteOne;
+
+$("deleteOneSelect").onchange=()=>{
+
+$("deleteOneConfirm").disabled=!$("deleteOneSelect").value;
+
+$("deleteOneStatus").textContent="";
+
+};
+
+$("deleteOneForm").addEventListener("submit",submitDeleteOne);
+
+$("deleteAllButton").onclick=deleteAll;
+
+$("searchUser").oninput=renderUserList;
+
+$("filterRole").onchange=renderUserList;
+
+$("filterStatus").onchange=renderUserList;
+
+$("appSearch").oninput=renderApps;
+
+$("changeOwnPassword").onclick=changeOwnPassword;
+
+$("refreshButton").onclick=()=>{
+
+if(!refreshSession()||!canView())return;
+
+$("searchUser").value="";
+
+$("filterRole").value="all";
+
+$("filterStatus").value="all";
+
+renderAdmin();
+
+$("refreshMessage").textContent="Registros actualizados: "+date(Date.now());
+
+};
+
+for(const r of ROLES){
+
+const o=make("option",r.toUpperCase());
+
+o.value=r;
+
+$("filterRole").append(o);
+
+}
+
+/* BOTONES DE LA PORTADA */
+
+$("loginTab").onclick=()=>switchAuth("login");
+
+$("registerTab").onclick=()=>switchAuth("register");
+
+$("menuLogin").onclick=()=>switchAuth("login");
+
+$("menuRegister").onclick=()=>switchAuth("register");
+
+$("menuCopyId").onclick=()=>{
+
+$("lobbyMenu").open=false;
+
+copyBrowserId();
+
+};
+
+$("copyBrowserId").onclick=copyBrowserId;
+
+$("loadCoverVideo").onclick=()=>showCoverVideo(true);
+
+$("fullVideo").onclick=fullscreenCover;
+
+$("popupVideo").onclick=popupCover;
+
+$("menuOpenVideo").onclick=popupCover;
+
+$("previewCover").onclick=()=>previewMedia("coverUrl");
+
+$("previewPhone").onclick=()=>previewMedia("phoneUrl");
+
+$("mediaForm").addEventListener("submit",saveMedia);
+
+window.addEventListener("storage",e=>{
+
+if(e.key===MEDIA_KEY||e.key===null){
+
+coverState="";
+
+if(!$("loginPanel").hidden)showCoverVideo();
+
+}
+
+if([USERS_KEY,HISTORY_KEY].includes(e.key)||e.key===null){
+
+sync();
+
+}else if(currentUser&&e.key===deviceKey()){
+
+renderDevices();
+
+}
+
+});
+
+window.addEventListener("focus",sync);
+
+setInterval(()=>{
+
+if(!ready)return;
+
+try{
+
+const changes=reloadUsers();
+
+if(currentUser){
+
+const previousRole=currentUser.role;
+
+const previousCEO=isCEO();
+
+if(!refreshSession())return;
+
+updateCountdown();
+
+if(changes||previousRole!==currentUser.role||previousCEO!==isCEO()){
+
+sync();
+
+}
+
+}
+
+document.querySelectorAll("[data-expires]").forEach(el=>{
+
+el.textContent="Tiempo restante: "+formatTime(Number(el.dataset.expires)-Date.now());
+
+});
+
+}catch(e){
+
+console.error(e);
+
+}
+
+},1000);
+
+/* LUCES Y NIEVE NAVIDEÑA */
+
+for(const strip of document.querySelectorAll(".lights")){
+
+for(const color of [
+
+"#ed505c",
+
+"#eac977",
+
+"#8be4ab",
+
+"#a5d2ff",
+
+"#ed505c",
+
+"#eac977",
+
+"#8be4ab",
+
+"#a5d2ff"
+
+]){
+
+const bulb=make("i");
+
+bulb.style.color=color;
+
+strip.append(bulb);
+
+}
+
+}
+
+for(let i=0;i<20;i++){
+
+const f=make("span","❄","flake");
+
+f.style.left=Math.random()*100+"%";
+
+f.style.fontSize=8+Math.random()*10+"px";
+
+f.style.animationDuration=10+Math.random()*13+"s";
+
+f.style.animationDelay=-Math.random()*23+"s";
+
+$("snow").append(f);
+
+}
+
+/* INICIALIZACIÓN Y CUENTA CEO */
 
 async function initialize(){
 
- try{
+try{
 
-  if(!window.crypto || !crypto.subtle){
+$("browserId").textContent=browserIdentifier();
 
-   throw new Error("Se requiere HTTPS o localhost.");
+showCoverVideo();
 
-  }
+if(!globalThis.crypto?.subtle){
 
-  let owner=users.find(
-   u=>u.username.toLowerCase()==="morris"
-  );
+throw Error("Abre el archivo en Chrome directamente o utiliza Live Server.");
 
-  if(!owner){
+}
 
-   owner={
+const existing=read(USERS_KEY,null);
 
-    username:"Morris",
+users=existing
 
-    role:"owner",
+??read("RBN_OFICIAL_USERS_V4",null)
 
-    blocked:false
+??read("RBN_OFICIAL_USERS_V3",null)
 
-   };
+??read("rbn_users",[]);
 
-   await setPassword(owner,"12345678");
+if(!Array.isArray(users)||users.some(u=>!u||typeof u.username!=="string")){
 
-   users.push(owner);
+throw Error("Los datos anteriores no tienen un formato válido.");
 
-  }else if(!localStorage.getItem(RESET_KEY)){
+}
 
-   owner.username="Morris";
+let owner=users.find(principal);
 
-   owner.role="owner";
+const repair=!localStorage.getItem(RESET_KEY)||!owner;
 
-   owner.blocked=false;
+if(!owner){
 
-   await setPassword(owner,"12345678");
+owner={
 
-  }
+username:"Morris",
 
-  /* CONSERVAR USUARIOS ANTERIORES */
+registered:date(Date.now())
 
-  for(const user of users){
+};
 
-   if(typeof user.password==="string"){
+users.push(owner);
 
-    await setPassword(user,user.password);
+}
 
-   }
+if(repair||(!owner.passwordHash&&!owner.password)){
 
-  }
+await setPassword(owner,"12345678");
 
-  saveUsers();
+sessionStorage.removeItem("RBN_SESSION");
 
-  localStorage.setItem(RESET_KEY,"true");
+}
 
-  ready=true;
+Object.assign(owner,{
 
-  document.getElementById("loginButton").disabled=false;
+role:"ceo",
 
-  document.getElementById("registerButton").disabled=false;
+blocked:false,
 
-  const activeUser=sessionStorage.getItem("RBN_SESSION");
+approval:"approved",
 
-  if(activeUser){
+expiresAt:null
 
-   const user=users.find(
-    u=>u.username===activeUser
-   );
+});
 
-   if(user && !user.blocked){
+if(owner.username!=="Morris"){
 
-    showMain(user);
+const oldKey="RBN_DEVICES_"+owner.username;
 
-   }
+const newKey="RBN_DEVICES_Morris";
 
-  }
+if(localStorage.getItem(oldKey)&&!localStorage.getItem(newKey)){
 
- }catch(error){
+localStorage.setItem(newKey,localStorage.getItem(oldKey));
 
-  document.getElementById("loginMessage").textContent=
-  "No se pudo iniciar RBN Oficial. Abre la página desde localhost o HTTPS.";
+}
 
-  console.error(error);
+owner.username="Morris";
 
- }
+}
+
+for(const u of users){
+
+if(!ROLES.includes(u.role))u.role="usuario";
+
+if(!u.approval)u.approval=principal(u)?"approved":"pending";
+
+if(u.expiresAt===undefined)u.expiresAt=null;
+
+}
+
+saveUsers();
+
+localStorage.setItem(RESET_KEY,"true");
+
+reloadUsers();
+
+const remembered=localStorage.getItem(REMEMBER_KEY)||localStorage.getItem("RBN_REMEMBER_USER");
+
+if(remembered){
+
+$("loginUser").value=remembered;
+
+$("remember").checked=true;
+
+}
+
+ready=true;
+
+$("loginButton").disabled=false;
+
+$("registerButton").disabled=false;
+
+if(repair){
+
+$("loginUser").value="Morris";
+
+msg("Cuenta CEO restaurada. Usa tu contraseña temporal.");
+
+}else{
+
+msg("");
+
+}
+
+const active=sessionStorage.getItem("RBN_SESSION");
+
+if(active){
+
+const u=users.find(x=>x.username===active);
+
+if(hasAccess(u)){
+
+showMain(u);
+
+}else{
+
+logout("Tu acceso ya no está autorizado.",active);
+
+}
+
+}
+
+setTimeout(migrateLegacyPasswords,350);
+
+}catch(err){
+
+console.error(err);
+
+recoverLogin("No se pudo iniciar RBN Oficial: "+err.message);
+
+$("loginButton").disabled=!ready;
+
+$("registerButton").disabled=!ready;
+
+}
 
 }
 
