@@ -4,856 +4,663 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RBN Oficial</title>
+
 <style>
-:root{color-scheme:dark;--bg:#101714;--panel:#192720;--line:#33443a;--text:#f1f5f2;--muted:#aabbb1;--green:#8ae4af;--gold:#ebca78;--red:#e14c56}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;font-weight:600;color:#14251a;background:var(--green)}button:hover:not(:disabled){filter:brightness(1.1)}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}input,select{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px;background:#101a15;color:var(--text)}label{display:block;margin:12px 0 6px;font-size:13px;color:var(--muted)}.checks{display:flex;flex-wrap:wrap;gap:14px}.checks label{display:flex;align-items:center;gap:6px}.checks input{width:auto;accent-color:var(--green)}.hidden,[hidden]{display:none!important}h1,h2,h3,p{margin-top:0}h1{font-size:26px}h2{font-size:21px}h3{font-size:16px}.muted{color:var(--muted);font-size:13px}.danger{background:#a8323e;color:white}.outline{background:transparent;color:#ff9da3;border:1px solid #9c4650}.secondary{background:#34443b;color:white}.gold{background:var(--gold);color:#2a230d}.full{width:100%;margin-top:12px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.between{justify-content:space-between}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px;margin-bottom:18px}.message{color:var(--gold);line-height:1.5;font-size:14px;min-height:20px;overflow-wrap:anywhere}.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800}.brand-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--green);color:#123824}.lights{display:flex;justify-content:center;gap:18px;padding:8px;overflow:hidden}.lights i{display:block;width:9px;height:13px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor;animation:glow 2s alternate infinite}.lights i:nth-child(even){animation-delay:1s}@keyframes glow{from{opacity:.55}to{opacity:1}}#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}.flake{position:absolute;top:-20px;color:#fff;animation:fall linear infinite;opacity:.48}@keyframes fall{to{transform:translateY(108vh)}}.login-shell{max-width:420px;margin:30px auto;padding:0 18px}.login-head{text-align:center;margin:24px 0}.login-head .brand{justify-content:center;color:var(--gold)}.login-head p{color:var(--muted);margin:8px 0}.login-shell hr{border:0;border-top:1px solid var(--line);margin:23px 0}.app-shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;height:100dvh;background:#151f19;border-right:1px solid var(--line);padding:23px 15px;overflow:auto}.sidebar .brand{margin-bottom:22px}.nav-label{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#93a89a;margin:19px 10px 7px}.nav-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:3px 0;background:transparent;color:#b7c7bd;font-size:14px;font-weight:500;padding:11px}.nav-btn.active{background:#294c36;color:#a9f0c0}.nav-btn .ico{width:20px;text-align:center}.workspace{min-width:0;padding:0 28px 24px}.topbar{border-bottom:1px solid var(--line);padding:17px 0;margin-bottom:24px}.topbar p{margin:0}.topbar h1{margin:0}.badge{background:#274735;color:#baf2ca;border-radius:18px;padding:5px 10px;font-size:12px}.nav-btn .badge{margin-left:auto}.timer{background:#202e24;border:1px solid #5d573c;padding:12px 16px;border-radius:12px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:10px}.timer strong{color:var(--gold);font-size:21px;font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:24px;margin-top:24px}.device{min-width:0;text-align:center}.device h3{margin:12px 0 5px}.phone{display:block;width:min(100%,180px);margin:auto;aspect-ratio:9/18.8;padding:5px;border:2px solid #87928d;border-radius:27px;background:#090e0c;box-shadow:0 8px 22px #0006;color:white}.screen{display:flex;flex-direction:column;position:relative;height:100%;border-radius:21px;overflow:hidden;background:radial-gradient(ellipse at 90% 15%,#608f78 0%,transparent 48%),linear-gradient(160deg,#244e40,#23333c 65%,#0b1c25);padding:31px 9px 9px}.island{position:absolute;width:35%;height:11px;border-radius:20px;background:#111713;top:6px;left:32.5%}.apps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 6px}.app-icon{display:grid;place-items:center;width:36px;height:36px;margin:auto;border-radius:10px;font-size:18px;font-weight:bold;background:#f5faf6;color:#234435}.app-icon.yt{background:#e93542;color:white}.app-name{display:block;font-size:9px;margin:5px 0 0;color:white}.dock{display:flex;justify-content:center;gap:12px;margin-top:auto;background:#ffffff19;padding:8px;border-radius:15px}.home-bar{width:38%;height:3px;background:#dce5e0;border-radius:8px;margin:7px auto 0}.device-actions{background:#1b2922;border:1px solid var(--line);border-radius:10px;margin-top:8px;padding:8px}.device-actions button{display:block;width:100%;margin:4px 0;font-size:12px;padding:10px 6px}.empty{padding:45px 15px;text-align:center;border:1px dashed var(--line);border-radius:12px;margin-top:20px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin:15px 0}.stat{background:#101a15;border:1px solid var(--line);border-radius:9px;padding:13px}.stat strong{display:block;font-size:25px;color:var(--gold);margin-bottom:6px}.notice{color:var(--gold);background:#342e1a;border:1px solid #665a34;padding:12px;border-radius:9px;margin:12px 0}.user-card{border:1px solid var(--line);background:#142019;border-radius:10px;margin:10px 0;padding:16px;overflow-wrap:anywhere}.user-card p{margin:7px 0}.approval{padding:12px;background:#22372a;border-radius:8px;margin:12px 0}.approval .row>*{flex:1;min-width:100px}.filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin:14px 0}.history-item{border-bottom:1px solid var(--line);padding:10px 0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}#historyList{max-height:320px;overflow:auto}.holiday{color:var(--gold);font-size:13px;text-align:center;padding:24px 0}.mobile-menu{display:none}.error{color:#ffb0b3} 
-@media(max-width:800px){.app-shell{grid-template-columns:1fr}.sidebar{position:fixed;left:0;top:0;width:236px;z-index:40;transform:translateX(-100%);transition:transform .2s}.sidebar.open{transform:none}.mobile-menu{display:inline-block}.workspace{padding:0 16px 20px}.filters{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:16px}.topbar h1{font-size:21px}}@media(prefers-reduced-motion:reduce){.lights i,.flake{animation:none}#snow{display:none}}
+:root{
+--bg:#101714;
+--panel:#192720;
+--line:#33443a;
+--text:#f1f5f2;
+--muted:#aabbb1;
+--green:#8ae4af;
+--gold:#ebca78;
+--red:#e14c56;
+color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+min-height:100vh;
+}
+[hidden]{display:none!important}
+button,input,select{font:inherit}
+button{
+border:0;
+border-radius:8px;
+padding:11px 14px;
+background:var(--green);
+color:#14251a;
+font-weight:600;
+cursor:pointer;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:hover:not(:disabled){filter:brightness(1.1)}
+input,select{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid var(--line);
+background:#101a15;
+color:white;
+}
+label{
+display:block;
+margin:12px 0 6px;
+font-size:13px;
+color:var(--muted);
+}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:26px}
+h2{font-size:21px}
+h3{font-size:16px}
+.muted{font-size:13px;color:var(--muted)}
+.gold{background:var(--gold);color:#2a230d}
+.secondary{background:#34443b;color:white}
+.danger{background:#a8323e;color:white}
+.outline{background:transparent;border:1px solid #9c4650;color:#ff9da3}
+.full{width:100%;margin-top:12px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.checks{display:flex;gap:14px;flex-wrap:wrap}
+.checks label{display:flex;align-items:center;gap:6px}
+.checks input{width:auto;accent-color:var(--green)}
+.message{color:var(--gold);font-size:13px;line-height:1.6}
+.panel{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:13px;
+padding:20px;
+margin-bottom:18px;
+}
+#snow{
+position:fixed;
+inset:0;
+overflow:hidden;
+pointer-events:none;
+z-index:90;
+}
+.flake{
+position:absolute;
+top:-30px;
+color:white;
+opacity:.45;
+animation:fall linear infinite;
+}
+@keyframes fall{
+to{transform:translateY(110vh)}
+}
+.lights{
+display:flex;
+justify-content:center;
+gap:18px;
+padding:10px;
+overflow:hidden;
+}
+.lights i{
+width:9px;
+height:13px;
+border-radius:50%;
+background:currentColor;
+box-shadow:0 0 12px currentColor;
+animation:glow 2s alternate infinite;
+}
+.lights i:nth-child(even){animation-delay:1s}
+@keyframes glow{from{opacity:.5}to{opacity:1}}
 
-/* Fotografía incorporada en el archivo: no requiere Internet ni archivos extra. */
-.phone { display:flex; flex-direction:column; padding:5px; text-align:center; cursor:pointer; }
-.phone .screen { flex:1; width:100%; min-height:0; background:radial-gradient(ellipse at 90% 15%,#8eb6a5,transparent 55%),linear-gradient(150deg,#33695a,#263a49,#081821); padding:26px 6px 7px; }
-.phone .apps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px; padding:7px 3px 5px; background:#172223b8; border-radius:12px; }
-.phone .app-link { border:0; background:transparent; color:white; padding:0; margin:0; min-width:0; border-radius:6px; font-weight:500; }
-.phone .app-icon { height:auto; width:100%; max-width:29px; aspect-ratio:1; font-size:15px; border-radius:7px; }
-.phone .app-name { font-size:7px; line-height:1.1; margin:4px 0 0; }
-.phone .ig { background:linear-gradient(135deg,#ffca51,#dd367b,#6744cc);color:white; }
-.phone .tt { background:#121212;color:white;text-shadow:1px 1px #ee386d,-1px -1px #39d8d5; }
-.phone .fb { background:#246bce;color:white; }
-.phone .yt { background:#d9263c;color:white; }
-.phone .dock { padding:6px; margin-top:auto; background:#172223c9; gap:12px; }
-.phone .home-bar { background:#111; }
-.phone:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
-.device-status { color:var(--green);font-size:12px;margin:0; }
-.device-actions small { display:block;color:var(--muted);font-size:11px;line-height:1.5;margin:7px 2px; }
-.setup-message { background:#332d19;color:#f1d28a;border:1px solid #665a34;padding:12px;border-radius:9px;margin-bottom:15px;font-size:13px;line-height:1.5; }
-#startupFallback { padding:14px;margin:12px auto;max-width:420px;color:#f1d28a; }
-@media(max-width:420px){.phone .app-name{font-size:6px}.phone .app-icon{max-width:25px}.grid{gap:12px}}
-/* Aplicaciones */
-.app-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin-top:24px}
-.app-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px 15px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:16px;min-height:175px;text-align:center;transition:transform .2s,border-color .2s}
-.app-card:hover{transform:translateY(-3px);border-color:var(--green)}
-.app-card .app-icon{width:68px;height:68px;border-radius:18px;font-size:36px}
-.app-card strong{font-size:18px}
-.app-card span:last-child{color:var(--muted);font-size:13px}
-.app-card .ig{background:linear-gradient(135deg,#ffca51,#dd367b,#6744cc);color:white}
-.app-card .tt{background:#121212;color:white;text-shadow:2px 2px #ee386d,-2px -2px #39d8d5}
-.app-card .fb{background:#246bce;color:white}
-.app-card .yt{background:#d9263c;color:white}
-/* Catálogo ampliado */
-.app-toolbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:20px 0 14px}
-.app-toolbar input{max-width:360px;flex:1;min-width:160px}
-.app-categories{display:flex;gap:8px;flex-wrap:wrap}
-.app-category{background:#26382e;color:#d7e7dc;border:1px solid var(--line);font-size:13px}
-.app-category.active{background:var(--green);color:#183422}
-.app-card{min-height:200px}
-.app-card .app-icon{min-width:64px;width:64px;height:64px;font-size:34px;color:white;box-shadow:0 6px 17px #0003}
-.app-card small{font-weight:normal}
-.app-card .linkedin{font-size:26px}
-.app-card .ig{background:linear-gradient(135deg,#ffc755,#e34483,#6652c8)!important}
-@media(max-width:500px){.app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.app-card{min-height:170px;padding:15px 5px}.app-card strong{font-size:15px}.app-card span:last-child{font-size:11px}.app-card .app-icon{width:52px;height:52px;min-width:52px;font-size:27px}}
-/* Las 24 aplicaciones dentro de cada teléfono */
-.phone .screen{display:flex;flex-direction:column;min-height:0}
-.phone .phone-app-caption{flex:0 0 auto;font-size:8px;line-height:1.2;color:white;margin:0 0 5px;text-align:left}
-.phone .apps{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;align-content:start;gap:9px 4px;scrollbar-width:thin;scrollbar-color:#a9bdb0 transparent;overscroll-behavior:contain;touch-action:pan-y;padding:7px 3px}
-.phone .app-link{min-width:0;align-self:start}
-.phone .app-name{font-size:7px;line-height:1.15;white-space:normal;overflow-wrap:anywhere;word-break:normal}
-.phone .app-icon{max-width:29px;min-height:0;font-size:15px}
-.phone .dock{flex:0 0 auto;margin-top:6px}
-.phone .home-bar{flex-shrink:0}
-@media(max-width:500px){.phone .apps{gap:8px 3px}.phone .app-icon{max-width:24px;font-size:13px}.phone .app-name{font-size:6px}.phone .phone-app-caption{font-size:7px}}
-.delete-one-panel{margin-top:20px;border-color:#647866;max-width:560px}.delete-one-panel h3{margin-bottom:12px}.delete-one-panel select{margin:7px 0 15px}.delete-one-panel .message{margin-bottom:0}
-
-/* Portada original de RBN Oficial: identidad gráfica propia. */
-#loginPanel.login-shell{max-width:1320px;width:calc(100% - 48px);margin:0 auto;padding:30px 0 34px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
-body:has(#loginPanel:not([hidden])){background:radial-gradient(ellipse at 12% 5%,#203c2e 0%,transparent 38%),radial-gradient(ellipse at 100% 85%,#2b3524 0%,transparent 42%),#0b1310}
-.lobby-shell{border:1px solid #384c3e;border-radius:24px;background:#121d17f5;box-shadow:0 28px 100px #0006;overflow:hidden}
-.lobby-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;border-bottom:1px solid #2f4135;background:#18261f}
-.lobby-brand{display:flex;align-items:center;gap:12px}
-.lobby-mark{background:#8ae4af;color:#183a27;font-weight:900;border-radius:11px;width:40px;height:40px;display:grid;place-items:center;font-size:16px;letter-spacing:-.07em;flex-shrink:0}
-.lobby-brand strong{display:block;font-size:17px}.lobby-brand span:last-child{display:block;font-size:11px;color:#b2c5b8;margin-top:4px}
-.lobby-right{display:flex;align-items:center;gap:12px}
-.local-status{display:flex;align-items:center;gap:7px;font-size:11px;color:#b9d7c2}.local-dot{width:7px;height:7px;border-radius:50%;background:#8ae4af;box-shadow:0 0 9px #8ae4af77}
-.lobby-menu{position:relative}.lobby-menu summary{cursor:pointer;list-style:none;border:1px solid #455b4b;border-radius:9px;width:36px;height:34px;display:grid;place-items:center;font-weight:800;font-size:20px}.lobby-menu summary::-webkit-details-marker{display:none}
-.lobby-menu-options{position:absolute;right:0;top:43px;background:#1e3026;border:1px solid #465d4c;padding:6px;border-radius:10px;z-index:51;width:210px;box-shadow:0 8px 24px #0006}.lobby-menu-options button{display:block;width:100%;text-align:left;background:transparent;color:#eef4ef;font-size:13px;font-weight:500;padding:10px}
-.lobby-columns{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:30px;padding:30px}
-.lobby-access{display:flex;flex-direction:column;min-width:0}
-.lobby-identity{text-align:center;padding:0 0 16px}
-.rbn-emblem{position:relative;isolation:isolate;width:116px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:0 auto 11px;background:radial-gradient(circle at 36% 20%,#48815f,#18382b 58%,#102219 100%);border:2px solid #9ee9b4;box-shadow:0 0 0 6px #283e2f,0 0 0 7px #597a55,0 12px 30px #0006;color:#eefdf3}
-.rbn-emblem:before{content:"";position:absolute;inset:9px;border:1px solid #b0edbe55;border-radius:50%;z-index:-1}
-.rbn-emblem:after{content:"";position:absolute;width:23px;height:3px;border-radius:3px;background:#ebca78;top:8px;left:50%;transform:translateX(-50%)}
-.rbn-emblem strong{font-size:36px;font-weight:900;letter-spacing:-.09em;font-style:italic;line-height:.9;padding-right:4px}
-.rbn-emblem small{display:block;font-size:9px;letter-spacing:.18em;margin-top:6px;color:#ebca78;font-weight:700}
-.lobby-identity h1{font-size:27px;letter-spacing:-.04em;margin:7px 0 4px}.lobby-identity p{font-size:12px;margin:0;color:var(--muted)}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#0d1711;border:1px solid #2c4032;border-radius:10px;gap:4px;margin-bottom:16px}
-.auth-tabs button{background:transparent;color:#b0c4b6;font-size:13px;padding:9px 6px;border:1px solid transparent}
-.auth-tabs button.active{background:#294534;color:#d7f9e2;border-color:#41614a}
-.lobby-access label{margin:10px 0 6px;font-weight:600;color:#c4d4c8;font-size:12px}
-.lobby-access input{background:#0d1812;border-color:#3e5344;padding:12px}
-.lobby-access .checks{gap:12px}.lobby-access .checks label{font-weight:400;font-size:11px}
-.lobby-access .full{min-height:44px;font-size:13px}
-.lobby-access .message{font-size:12px;margin:9px 0 0;min-height:0}
-.lobby-hwid{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#17271e;border:1px solid #395143;border-radius:11px;padding:11px 12px;margin:16px 0 10px;min-width:0}
-.lobby-hwid div{min-width:0}.lobby-hwid label{margin:0 0 3px;font-size:10px;text-transform:uppercase;letter-spacing:.04em}.lobby-hwid strong{font:600 12px/1.3 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:#d9ede0}
-.lobby-hwid button{font-size:11px;color:#d8ecdf;background:#2b4233;padding:9px 10px;flex-shrink:0}
-.lobby-central{border-left:3px solid #8ae4af;padding:9px 11px;background:#1a2a20;border-radius:0 8px 8px 0}
-.lobby-central strong{font-size:12px;color:#d7ebdd}.lobby-central p{margin:4px 0 0;font-size:11px;line-height:1.4;color:#a9c0b0}
-.lobby-media{min-width:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:8px}
-.lobby-media-title{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-.lobby-media-title h2{font-size:24px;letter-spacing:-.03em;margin:4px 0 0}
-.lobby-video-source{display:flex;gap:7px;align-items:center;color:#b5c7ba;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
-.lobby-yt{background:#e93242;color:white;border-radius:5px;font-size:12px;padding:3px 7px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
-.lobby-player-card{background:#0b100d;border:1px solid #3a4e3f;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px #0003}
-.lobby-player{display:grid;place-items:center;aspect-ratio:16/9;position:relative;background:radial-gradient(ellipse at center,#203b2d,#0b100d 65%);overflow:hidden}
-.lobby-player iframe{width:100%;height:100%;border:0;position:absolute;inset:0;background:#090e0c}
-.lobby-player:fullscreen{aspect-ratio:auto;width:100%;height:100%;background:#000}
-.lobby-player:fullscreen iframe{width:100%;height:100%}
-.lobby-video-placeholder{display:grid;place-items:center;text-align:center;gap:9px;padding:24px;color:#bed5c4}
-.lobby-video-placeholder .play-icon{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#365d45;color:white;font-size:24px}
-.lobby-media-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px;background:#15221a;border-top:1px solid #293c30}
-.lobby-media-controls button,.lobby-media-controls a{font-size:12px;text-decoration:none;padding:9px 11px;color:#e2eee6;border-radius:7px;background:#263c2e;display:inline-flex;align-items:center;gap:6px;font-weight:600}
-.lobby-media-controls button:hover,.lobby-media-controls a:hover{background:#36533f}
-.lobby-media-controls a{margin-left:auto;background:transparent;color:#a9e6bb}
-.lobby-media-note{font-size:12px;color:#aec1b3;line-height:1.55;margin:12px 0 0}
-.lobby-bottom{padding:12px 28px;border-top:1px solid #2d4033;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;color:#a9bdaf}
-.media-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
-.media-option{border:1px solid var(--line);background:#111d16;border-radius:12px;padding:16px}
-.media-option h3{margin:0 0 6px}.media-option p{font-size:13px;line-height:1.5;margin:0 0 14px;color:var(--muted)}
-.media-option label{margin-top:10px}
+#loginPanel{
+max-width:1320px;
+width:calc(100% - 48px);
+margin:auto;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+padding:30px 0;
+}
+body:has(#loginPanel:not([hidden])){
+background:
+radial-gradient(ellipse at 12% 5%,#203c2e,transparent 38%),
+radial-gradient(ellipse at 100% 85%,#2b3524,transparent 42%),
+#0b1310;
+}
+.lobby-shell{
+border:1px solid #384c3e;
+border-radius:24px;
+background:#121d17;
+box-shadow:0 28px 100px #0006;
+overflow:hidden;
+}
+.lobby-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 28px;
+border-bottom:1px solid #2f4135;
+background:#18261f;
+}
+.lobby-brand{
+display:flex;
+gap:12px;
+align-items:center;
+}
+.lobby-mark{
+display:grid;
+place-items:center;
+width:40px;
+height:40px;
+border-radius:11px;
+background:var(--green);
+color:#183a27;
+font-weight:900;
+}
+.lobby-brand small{
+display:block;
+margin-top:4px;
+color:var(--muted);
+}
+.local-status{
+font-size:11px;
+color:#b9d7c2;
+}
+.lobby-menu{position:relative}
+.lobby-menu summary{
+cursor:pointer;
+list-style:none;
+border:1px solid #455b4b;
+border-radius:9px;
+padding:5px 12px;
+font-size:20px;
+}
+.lobby-menu-options{
+position:absolute;
+right:0;
+top:44px;
+width:210px;
+padding:8px;
+border:1px solid var(--line);
+background:#1e3026;
+border-radius:10px;
+z-index:100;
+}
+.lobby-menu-options button{
+display:block;
+width:100%;
+text-align:left;
+background:transparent;
+color:white;
+}
+.lobby-columns{
+display:grid;
+grid-template-columns:minmax(300px,380px) minmax(0,1fr);
+gap:30px;
+padding:30px;
+}
+.lobby-identity{
+text-align:center;
+padding-bottom:16px;
+}
+.rbn-emblem{
+position:relative;
+width:116px;
+height:116px;
+border-radius:50%;
+display:grid;
+place-items:center;
+margin:0 auto 12px;
+background:radial-gradient(circle at 36% 20%,#48815f,#18382b 58%,#102219);
+border:2px solid #9ee9b4;
+box-shadow:0 0 0 6px #283e2f,0 0 0 7px #597a55,0 12px 30px #0006;
+}
+.rbn-emblem strong{
+font-size:36px;
+font-weight:900;
+letter-spacing:-3px;
+font-style:italic;
+}
+.rbn-emblem small{
+display:block;
+font-size:9px;
+letter-spacing:3px;
+color:var(--gold);
+}
+.lobby-identity h1{margin:8px 0}
+.auth-tabs{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:4px;
+padding:4px;
+background:#0d1711;
+border:1px solid #2c4032;
+border-radius:10px;
+margin-bottom:16px;
+}
+.auth-tabs button{
+background:transparent;
+color:var(--muted);
+font-size:13px;
+}
+.auth-tabs button.active{
+background:#294534;
+color:#d7f9e2;
+}
+.lobby-hwid{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+background:#17271e;
+border:1px solid #395143;
+border-radius:11px;
+padding:12px;
+margin:16px 0 10px;
+}
+.lobby-hwid label{font-size:10px;margin:0 0 5px}
+.lobby-hwid strong{
+font:600 12px Consolas,monospace;
+overflow-wrap:anywhere;
+}
+.lobby-hwid button{
+font-size:11px;
+background:#2b4233;
+color:white;
+}
+.lobby-central{
+border-left:3px solid var(--green);
+padding:12px;
+background:#1a2a20;
+border-radius:0 8px 8px 0;
+font-size:12px;
+}
+.lobby-central p{
+margin:5px 0 0;
+font-size:11px;
+line-height:1.6;
+color:var(--muted);
+}
+.lobby-media{
+min-width:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+.lobby-video-source{
+display:flex;
+align-items:center;
+gap:8px;
+font-size:12px;
+color:var(--muted);
+}
+.lobby-yt{
+background:#e93242;
+color:white;
+border-radius:5px;
+padding:4px 8px;
+}
+.lobby-media h2{font-size:24px;margin:10px 0 16px}
+.lobby-player-card{
+border:1px solid #3a4e3f;
+border-radius:16px;
+overflow:hidden;
+background:#0b100d;
+}
+.lobby-player{
+position:relative;
+aspect-ratio:16/9;
+display:grid;
+place-items:center;
+background:radial-gradient(ellipse,#203b2d,#0b100d);
+}
+.lobby-player iframe{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+border:0;
+}
+.lobby-player:fullscreen{
+width:100%;
+height:100%;
+background:black;
+}
+.video-placeholder{text-align:center;padding:24px}
+.play-icon{
+display:grid;
+place-items:center;
+width:56px;
+height:56px;
+border-radius:50%;
+background:#365d45;
+margin:0 auto 15px;
+font-size:24px;
+}
+.lobby-media-controls{
+display:flex;
+align-items:center;
+gap:8px;
+padding:12px;
+flex-wrap:wrap;
+background:#15221a;
+}
+.lobby-media-controls button,
+.lobby-media-controls a{
+font-size:12px;
+text-decoration:none;
+background:#263c2e;
+color:white;
+border-radius:7px;
+padding:9px 11px;
+}
+.lobby-media-controls a{margin-left:auto}
+.lobby-bottom{
+display:flex;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap;
+padding:12px 28px;
+border-top:1px solid #2d4033;
+font-size:11px;
+color:var(--muted);
+}
+.app-shell{
+display:grid;
+grid-template-columns:236px minmax(0,1fr);
+min-height:100vh;
+}
+.sidebar{
+position:sticky;
+top:0;
+height:100vh;
+background:#151f19;
+padding:23px 15px;
+border-right:1px solid var(--line);
+overflow:auto;
+}
+.brand{
+display:flex;
+align-items:center;
+gap:11px;
+font-size:19px;
+font-weight:800;
+margin-bottom:22px;
+}
+.brand-icon{
+display:grid;
+place-items:center;
+width:34px;
+height:34px;
+border-radius:10px;
+background:var(--green);
+color:#123824;
+}
+.nav-btn{
+display:flex;
+align-items:center;
+gap:10px;
+width:100%;
+padding:11px;
+margin:3px 0;
+text-align:left;
+background:transparent;
+color:#b7c7bd;
+font-size:14px;
+}
+.nav-btn.active{
+background:#294c36;
+color:#a9f0c0;
+}
+.nav-label{
+color:#93a89a;
+font-size:11px;
+margin:20px 10px 7px;
+text-transform:uppercase;
+}
+.badge{
+background:#274735;
+color:#baf2ca;
+border-radius:20px;
+padding:5px 9px;
+font-size:12px;
+margin-left:auto;
+}
+.workspace{min-width:0;padding:0 28px 24px}
+.topbar{
+padding:17px 0;
+margin-bottom:24px;
+border-bottom:1px solid var(--line);
+}
+.topbar h1,.topbar p{margin:0}
+.timer{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 16px;
+border-radius:12px;
+background:#202e24;
+border:1px solid #5d573c;
+margin-bottom:18px;
+}
+.timer strong{color:var(--gold);font-size:21px}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(165px,1fr));
+gap:24px;
+margin-top:24px;
+}
+.device{text-align:center;min-width:0}
+.device h3{margin:12px 0 5px}
+.phone{
+display:flex;
+flex-direction:column;
+width:min(100%,180px);
+margin:auto;
+aspect-ratio:9/18.8;
+padding:5px;
+border:2px solid #87928d;
+border-radius:27px;
+background:#090e0c;
+box-shadow:0 8px 22px #0006;
+cursor:pointer;
+}
+.screen{
+position:relative;
+display:flex;
+flex-direction:column;
+flex:1;
+min-height:0;
+border-radius:21px;
+overflow:hidden;
+background:radial-gradient(ellipse at 90% 15%,#8eb6a5,transparent 55%),linear-gradient(150deg,#33695a,#263a49,#081821);
+padding:26px 6px 7px;
+}
+.island{
+position:absolute;
+width:35%;
+height:11px;
+border-radius:20px;
+background:#111713;
+top:6px;
+left:32.5%;
+}
+.phone-app-caption{
+font-size:8px;
+text-align:left;
+margin-bottom:5px;
+}
+.apps{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:9px 4px;
+align-content:start;
+flex:1;
+min-height:0;
+overflow-y:auto;
+scrollbar-width:thin;
+padding:7px 3px;
+background:#172223b8;
+border-radius:12px;
+}
+.app-link{
+background:transparent;
+color:white;
+padding:0;
+min-width:0;
+}
+.app-icon{
+display:grid;
+place-items:center;
+width:29px;
+height:29px;
+max-width:100%;
+margin:auto;
+border-radius:7px;
+font-size:15px;
+font-weight:800;
+color:white;
+background:#34443b;
+}
+.app-name{
+display:block;
+font-size:7px;
+margin-top:5px;
+line-height:1.1;
+overflow-wrap:anywhere;
+}
+.dock{
+display:flex;
+justify-content:center;
+gap:12px;
+padding:7px;
+margin-top:6px;
+background:#172223c9;
+border-radius:12px;
+}
+.home-bar{
+width:38%;
+height:3px;
+background:#dce5e0;
+border-radius:8px;
+margin:7px auto 0;
+flex-shrink:0;
+}
+.device-status{font-size:12px;color:var(--green)}
+.device-actions{
+background:#1b2922;
+border:1px solid var(--line);
+border-radius:10px;
+margin-top:8px;
+padding:8px;
+}
+.device-actions button{
+width:100%;
+display:block;
+font-size:12px;
+margin:4px 0;
+}
+.empty{
+padding:45px 15px;
+text-align:center;
+border:1px dashed var(--line);
+border-radius:12px;
+margin-top:20px;
+}
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(105px,1fr));
+gap:10px;
+margin:15px 0;
+}
+.stat{
+background:#101a15;
+border:1px solid var(--line);
+border-radius:9px;
+padding:13px;
+}
+.stat strong{
+display:block;
+font-size:25px;
+color:var(--gold);
+margin-bottom:6px;
+}
+.notice{
+color:var(--gold);
+background:#342e1a;
+border:1px solid #665a34;
+padding:12px;
+border-radius:9px;
+margin:12px 0;
+}
+.user-card{
+border:1px solid var(--line);
+background:#142019;
+border-radius:10px;
+padding:16px;
+margin:10px 0;
+overflow-wrap:anywhere;
+}
+.user-card p{margin:7px 0}
+.user-card button{margin:5px 5px 0 0}
+.approval{
+padding:12px;
+background:#22372a;
+border-radius:8px;
+margin:12px 0;
+}
+.approval .row>*{flex:1;min-width:100px}
+.filters{
+display:grid;
+grid-template-columns:2fr 1fr 1fr auto;
+gap:8px;
+margin:14px 0;
+}
+.history-item{
+padding:10px 0;
+border-bottom:1px solid var(--line);
+font-size:13px;
+color:var(--muted);
+}
+#historyList{max-height:320px;overflow:auto}
+.app-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:18px;
+margin-top:24px;
+}
+.app-card{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:12px;
+padding:25px 12px;
+min-height:175px;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:16px;
+color:var(--text);
+}
+.app-card .app-icon{
+width:64px;
+height:64px;
+font-size:32px;
+border-radius:18px;
+}
+.app-categories{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.app-categories button{background:#26382e;color:white;font-size:13px}
+.app-categories button.active{background:var(--green);color:#183422}
+.media-form{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:18px;
+margin-top:18px;
+}
+.media-option{
+background:#111d16;
+border:1px solid var(--line);
+padding:16px;
+border-radius:12px;
+}
 .media-option button{margin-top:12px}
-.media-form-actions{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.media-form-actions .message{margin:0}
-@media(max-width:950px){.lobby-columns{gap:20px;padding:22px;grid-template-columns:minmax(270px,330px) minmax(0,1fr)}.lobby-top,.lobby-bottom{padding-left:22px;padding-right:22px}}
-@media(max-width:760px){#loginPanel.login-shell{width:calc(100% - 24px);padding:12px 0 24px;justify-content:flex-start}.lobby-columns{grid-template-columns:1fr;padding:18px;gap:25px}.lobby-access{max-width:430px;width:100%;margin:auto}.lobby-top,.lobby-bottom{padding-left:18px;padding-right:18px}.lobby-media-title h2{font-size:22px}.lobby-right .local-status{display:none}.media-form{grid-template-columns:1fr}}
-@media(max-width:360px){.lobby-columns{padding:12px}.lobby-media-controls a{margin-left:0}.lobby-media-controls button{font-size:11px}}
-</style>
-</head>
-<body>
-<div id="snow" aria-hidden="true"></div>
-<section id="loginPanel" class="login-shell">
- <div class="lobby-shell">
-  <header class="lobby-top">
-   <div class="lobby-brand"><span class="lobby-mark" aria-hidden="true">RBN</span><div><strong>RBN Oficial</strong><span>Servicio central</span></div></div>
-   <div class="lobby-right">
-    <span class="local-status"><span class="local-dot"></span> Portal de acceso · Supabase</span>
-    <details id="lobbyMenu" class="lobby-menu"><summary aria-label="Más opciones" title="Más opciones">⋯</summary><div class="lobby-menu-options">
-     <button type="button" id="menuLogin">Iniciar sesión</button>
-     <button type="button" id="menuRegister">Solicitar acceso</button>
-     <button type="button" id="menuCopyId">Copiar identificador</button>
-     <button type="button" id="menuOpenVideo">Abrir video en YouTube</button>
-    </div></details>
-   </div>
-  </header>
-  <div class="lobby-columns">
-   <div class="lobby-access">
-    <div class="lobby-identity">
-     <div class="rbn-emblem" role="img" aria-label="Emblema circular original de RBN Oficial"><div><strong>RBN</strong><small>OFICIAL</small></div></div>
-     <h1>RBN Oficial</h1><p>Acceso a tu espacio de trabajo</p>
-    </div>
-    <div class="auth-tabs" role="group" aria-label="Tipo de acceso">
-     <button type="button" id="loginTab" class="active" aria-pressed="true">Iniciar sesión</button>
-     <button type="button" id="registerTab" aria-pressed="false">Solicitar acceso</button>
-    </div>
-    <div id="loginView">
-     <form id="loginForm">
-      <label for="loginUser">Nombre de usuario</label>
-      <input id="loginUser" type="text" placeholder="Tu usuario (ej. Morris)" autocomplete="username" maxlength="60" required>
-      <label for="loginPass">Contraseña</label>
-      <input id="loginPass" type="password" placeholder="Tu contraseña" autocomplete="current-password" required>
-      <div class="checks"><label><input id="showPass" type="checkbox">Mostrar contraseña</label><label><input id="remember" type="checkbox">Recordar usuario</label></div>
-      <button id="loginButton" class="full" disabled>Entrar a RBN Oficial</button>
-     </form>
-     <p id="loginMessage" class="message" role="status">Cargando aplicación…</p>
-     <button id="renewButton" class="full gold" hidden>Solicitar nueva aprobación</button>
-     <button id="pendingLogout" class="full secondary" hidden>Cerrar sesión</button>
-    </div>
-    <div id="registerView" hidden>
-     <form id="registerForm">
-      <label for="newUser">Nombre de usuario (sin espacios)</label><input id="newUser" minlength="3" maxlength="60" placeholder="Elige tu usuario" autocomplete="username" required>
-      <label for="newEmail">Correo electrónico</label><input id="newEmail" type="email" autocomplete="email" placeholder="correo@ejemplo.com" required>
-      <label for="newPass">Nueva contraseña</label><input id="newPass" type="password" minlength="8" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required>
-      <p class="muted" style="margin:10px 0 0">Tu solicitud será revisada por un CEO.</p>
-      <button id="registerButton" class="full gold" disabled>Solicitar acceso</button>
-     </form>
-     <p id="registerMessage" class="message" role="status"></p>
-    </div>
-    <div class="lobby-hwid"><div><label>HWID local · Identificador del navegador</label><strong id="browserId">—</strong></div><button type="button" id="copyBrowserId">Copiar</button></div>
-    <div id="browserIdMessage" class="message" role="status"></div>
-    <div class="lobby-central"><strong>Servicio central de RBN Oficial</strong><p>Las solicitudes se guardan en Supabase y requieren aprobación de Morris, CEO. Este identificador no es un número de hardware del PC.</p></div>
-   </div>
-   <section class="lobby-media" aria-label="Anuncios oficiales">
-    <div class="lobby-media-title"><div><div class="lobby-video-source"><span class="lobby-yt" aria-hidden="true">▶</span> YouTube</div><h2>Anuncios y medios oficiales</h2></div></div>
-    <div class="lobby-player-card">
-     <div id="lobbyPlayer" class="lobby-player">
-      <div id="videoPlaceholder" class="lobby-video-placeholder"><span class="play-icon" aria-hidden="true">▶</span><strong>Video de RBN Oficial</strong><button type="button" id="loadCoverVideo">Reproducir video</button></div>
-      <iframe id="lobbyVideo" title="Video de portada de RBN Oficial" hidden referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
-     </div>
-     <div class="lobby-media-controls">
-      <button type="button" id="fullVideo">⛶ Pantalla completa</button>
-      <button type="button" id="popupVideo">▣ Ventana emergente</button>
-      <a id="openYoutube" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Abrir en YouTube ↗</a>
-     </div>
-    </div>
-    <p id="playerMessage" class="lobby-media-note" role="status">Selecciona reproducir para abrir el video oficial.</p>
-   </section>
-  </div>
-  <footer class="lobby-bottom"><span>RBN Oficial · Panel de acceso</span><span>🎄 Feliz Navidad y próspero Año Nuevo 2027</span></footer>
- </div>
-</section>
-<div id="main" class="app-shell" hidden>
- <aside id="sidebar" class="sidebar"><div class="brand"><span class="brand-icon">R</span>RBN Oficial</div><nav id="navigation" aria-label="Menú principal"></nav><div class="holiday">🎄 Feliz Navidad</div></aside>
- <main class="workspace">
-  <div class="lights" aria-hidden="true"></div>
-  <header class="topbar row between"><div class="row"><button class="mobile-menu secondary" id="menuButton" aria-label="Abrir menú">☰</button><div><h1 id="pageTitle">Mis dispositivos</h1><p class="muted" id="welcome"></p></div></div><button class="secondary" id="logoutButton">Cerrar sesión</button></header>
-  <div class="timer"><div><span class="muted">Tiempo de acceso</span><p id="expirationDate" class="muted" style="margin:5px 0 0"></p></div><strong id="countdown">—</strong></div>
-  <div id="ceoAlert" class="notice" role="status" hidden></div>
-  <p id="cloudStatus" class="message" role="status" hidden></p>
-  <section id="devicePage">
-   <div class="row between"><div><h2 style="margin-bottom:5px">Mis dispositivos</h2><span class="muted">Dispositivos creados: <b id="deviceCount">0</b></span></div><div class="row"><button id="createButton">＋ Crear dispositivo</button><button id="deleteOneButton" class="secondary">🗑 Eliminar dispositivo</button><button id="deleteAllButton" class="danger">Borrar todos los dispositivos</button></div></div>
-   <div id="deleteOnePanel" class="panel delete-one-panel" hidden>
-    <h3>Eliminar un dispositivo</h3>
-    <form id="deleteOneForm">
-     <label for="deleteOneSelect">Selecciona el teléfono que deseas eliminar</label>
-     <select id="deleteOneSelect" required><option value="">Selecciona un teléfono</option></select>
-     <div class="row"><button id="deleteOneConfirm" class="danger" type="submit" disabled>Eliminar seleccionado</button><button id="deleteOneCancel" class="secondary" type="button">Cancelar</button></div>
-    </form>
-    <p id="deleteOneStatus" class="message" role="status"></p>
-   </div>
-   <div id="emptyMessage" class="empty"><h3>No tienes dispositivos creados</h3><p class="muted">Presiona Crear dispositivo para comenzar.</p></div>
-   <p id="deviceActionStatus" class="message" role="status"></p>
-   <div id="devices" class="grid"></div>
-  </section>
-  <section id="appsPage" hidden>
-   <h2>Aplicaciones</h2>
-   <p class="muted">Selecciona una aplicación para abrir su página oficial en otra pestaña.</p>
-   <div class="app-toolbar">
-    <input id="appSearch" type="search" aria-label="Buscar aplicaciones" placeholder="Buscar aplicación…">
-    <span id="appCount" class="muted" aria-live="polite"></span>
-   </div>
-   <div id="appCategories" class="app-categories" aria-label="Categorías de aplicaciones"></div>
-   <div id="appsList" class="app-grid"></div>
-   <div id="noApps" class="empty" hidden>No se encontraron aplicaciones.</div>
-   <p class="muted">Cada plataforma administra su propio inicio de sesión. RBN no sincroniza cuentas ni contraseñas.</p>
-  </section>
-  <section id="adminPage" hidden>
-   <div class="panel"><h2 id="adminTitle">Panel de control CEO</h2><div id="stats" class="stats"></div><div id="newNotice" class="notice" hidden></div>
-    <div id="createAccountSection" class="approval" hidden>
-    <h3>Crear cuenta nueva</h3>
-    <form id="createAccountForm">
-      <label for="ceoNewName">Nombre de usuario (sin espacios)</label><input id="ceoNewName" maxlength="60" minlength="3" required>
-      <label for="ceoNewEmail">Correo electrónico</label><input id="ceoNewEmail" type="email" autocomplete="off" required>
-      <label for="ceoNewPass">Contraseña inicial</label><input id="ceoNewPass" type="password" minlength="8" autocomplete="new-password" required>
-      <button id="createAccountButton" type="submit" class="gold full">Crear cuenta</button>
-    </form>
-    <p id="createAccountMessage" class="message" role="status"></p>
-    <p class="muted">La cuenta se registra como usuario pendiente. Si Supabase solicita confirmación, el titular debe verificar su correo. Después puedes aprobar su acceso y elegir su rango.</p>
-    <a href="https://supabase.com/dashboard/project/bkpxnstvjukhjqrcpbye/auth/users" target="_blank" rel="noopener noreferrer">Gestionar cuentas de Authentication en Supabase ↗</a>
-   </div><div id="requestsSection" hidden><h3>Solicitudes de acceso</h3><div id="requestsList"></div></div>
-    <h3 style="margin-top:24px">Usuarios registrados</h3>
-    <div class="filters"><input id="searchUser" placeholder="Buscar usuario" aria-label="Buscar usuario"><select id="filterRole" aria-label="Filtrar rango"><option value="all">Todos los rangos</option></select><select id="filterStatus" aria-label="Filtrar estado"><option value="all">Todos los estados</option><option value="pending">Pendientes</option><option value="approved">Aprobados</option><option value="expired">Vencidos</option><option value="rejected">Rechazados</option></select><button id="refreshButton">Actualizar registros</button></div>
-    <p id="refreshMessage" class="muted" role="status"></p><div id="usersList"></div>
-    <div id="historySection" hidden><h3>Historial de actividades</h3><div id="historyList"></div></div>
-   </div>
-  </section>
-  <section id="mediaPage" class="panel" hidden>
-   <h2>Configurar videos de YouTube</h2>
-   <p class="muted">Elige por separado el video público de la portada y el que abrirá YouTube en cada teléfono.</p>
-   <form id="mediaForm" class="media-form">
-    <div class="media-option">
-     <h3>Video de portada</h3><p>Aparece antes de iniciar sesión, en Anuncios y medios oficiales.</p>
-     <label for="coverUrl">Enlace del video</label><input id="coverUrl" placeholder="https://youtu.be/..." required>
-     <div class="checks"><label><input id="coverAutoplay" type="checkbox">Reproducción automática sin sonido (si el navegador lo permite)</label></div>
-     <button type="button" id="previewCover" class="secondary">Probar video de portada ↗</button>
-    </div>
-    <div class="media-option">
-     <h3>YouTube en los dispositivos</h3><p>Se abrirá al presionar YouTube en cualquiera de los teléfonos o en Aplicaciones.</p>
-     <label for="phoneUrl">Enlace del video</label><input id="phoneUrl" placeholder="https://youtu.be/..." required>
-     <button type="button" id="previewPhone" class="secondary">Probar video de dispositivos ↗</button>
-    </div>
-    <div class="media-form-actions"><button type="submit">Guardar cambios</button><p id="mediaStatus" class="message" role="status"></p></div>
-   </form>
-   <p class="muted" style="margin-top:15px">Configuración compartida en Supabase. Utiliza videos que permitan reproducción insertada en sitios web. Los demás se pueden abrir directamente en YouTube.</p>
-  </section>
-  <section id="accountPage" class="panel" hidden><h2>Mi cuenta</h2><p id="accountDetails"></p><p class="muted">Las sesiones de Google se gestionan en el navegador. Los teléfonos de RBN son accesos directos, no emuladores.</p><button id="changeOwnPassword" class="gold">Cambiar mi contraseña</button></section>
-  <footer class="holiday">🎁 Feliz Navidad y próspero Año Nuevo 2027</footer>
- </main>
-</div>
-<noscript><p style="padding:20px">Activa JavaScript en tu navegador para utilizar RBN Oficial.</p></noscript>
-<script>
-function reportStartupFailure(detail) {
- const login=document.getElementById("loginPanel"), main=document.getElementById("main"), message=document.getElementById("loginMessage");
- if(login && main && message && main.hidden && !window.rbnStarted){
-  login.hidden=false;
-  message.textContent="No se pudo cargar RBN Oficial: "+detail+" Recarga el archivo sin borrar los datos.";
- }
-}
-window.addEventListener("unhandledrejection",event=>reportStartupFailure(event.reason?.message||"Error de inicialización"));
-window.addEventListener("DOMContentLoaded",()=>{
- setTimeout(()=>{if(!window.rbnStarted&&!window.rbnStartupFinished)reportStartupFailure("La inicialización tardó demasiado.");},20000);
-});
-window.addEventListener("error", function(event) {
- const login=document.getElementById("loginPanel"), main=document.getElementById("main"), msg=document.getElementById("loginMessage");
- if(login && main && msg && main.hidden){
-  login.hidden=false;
-  msg.textContent="No se pudo iniciar RBN Oficial. Recarga el archivo. Detalle: "+(event.message||"Error de JavaScript");
- }
-});
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-"use strict";
-const $=id=>document.getElementById(id);
-const SUPABASE_URL="https://bkpxnstvjukhjqrcpbye.supabase.co";
-const SUPABASE_KEY="sb_publishable_BPm4V3nUSJzF8iCsLJvzNw_HAua7Jt-";
-const REMEMBER_KEY="RBN_OFICIAL_REMEMBERED_LOGIN";
-const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
-const VIDEO_URL="https://youtu.be/M9UeRm6JMJc?si=cKIl_bw6y3SoUKGa";
-const APPS=[
- ["TikTok","♪","tt","https://www.tiktok.com/","Redes sociales","#151515"],
- ["Facebook","f","fb","https://www.facebook.com/","Redes sociales","#1877f2"],
- ["Instagram","◎","ig","https://www.instagram.com/","Redes sociales","#c13584"],
- ["YouTube","▶","yt",VIDEO_URL,"Video y contenido","#ed182f"],
- ["Threads","@","threads","https://www.threads.com/","Redes sociales","#181818"],
- ["X","𝕏","x","https://x.com/","Redes sociales","#151515"],
- ["Snapchat","👻","snap","https://web.snapchat.com/","Redes sociales","#ffdf00"],
- ["Pinterest","P","pin","https://www.pinterest.com/","Redes sociales","#bd081c"],
- ["Reddit","◉","reddit","https://www.reddit.com/","Redes sociales","#d93e00"],
- ["LinkedIn","in","linkedin","https://www.linkedin.com/","Redes sociales","#0a66c2"],
- ["Bluesky","🦋","bluesky","https://bsky.app/","Redes sociales","#1688ff"],
- ["WhatsApp","☎","wa","https://web.whatsapp.com/","Mensajería","#128c5e"],
- ["Messenger","ϟ","messenger","https://www.facebook.com/messages/","Mensajería","#166bff"],
- ["Telegram","➤","telegram","https://web.telegram.org/","Mensajería","#229ed9"],
- ["Discord","◈","discord","https://discord.com/app","Mensajería","#5865f2"],
- ["Google Chat","▣","chat","https://chat.google.com/","Mensajería","#168849"],
- ["Twitch","◧","twitch","https://www.twitch.tv/","Video y contenido","#9146ff"],
- ["Vimeo","v","vimeo","https://vimeo.com/","Video y contenido","#167fa3"],
- ["Dailymotion","d","dailymotion","https://www.dailymotion.com/","Video y contenido","#161616"],
- ["Spotify","≋","spotify","https://open.spotify.com/","Video y contenido","#169943"],
- ["Canva","C","canva","https://www.canva.com/","Creación y productividad","#087fba"],
- ["CapCut","✂","capcut","https://www.capcut.com/","Creación y productividad","#161616"],
- ["Gmail","M","gmail","https://mail.google.com/","Creación y productividad","#c83e32"],
- ["Google Drive","△","drive","https://drive.google.com/","Creación y productividad","#18864b"]
-];
-const PHONE_APPS=APPS;
-const APP_CATEGORIES=["Todas","Redes sociales","Mensajería","Video y contenido","Creación y productividad"];
-let appCategory="Todas";
-const ROLES=["usuario","manager","administrador","owner","ceo"], LEVELS={usuario:0,manager:1,administrador:2,owner:3,ceo:4};
-const STATES={pending:"Pendiente",approved:"Aprobado",expired:"Vencido",rejected:"Rechazado"};
-let users=[],currentUser=null,ready=false,page="devices",expanded=new Set(),busy=false;
-let devices=[],activity=[],authUser=null,media={cover:"M9UeRm6JMJc",device:"M9UeRm6JMJc",autoplay:false};
-let syncing=false,epoch=0;
-const norm=x=>String(x).trim().toLowerCase();
-const principal=u=>!!u?.principal;
-const hasExpired=u=>u&&u.expiresAt!=null&&u.expiresAt<=Date.now();
-const hasAccess=u=>!!u&&!u.blocked&&u.approval==="approved"&&!hasExpired(u);
-const isCEO=()=>hasAccess(currentUser)&&currentUser.role==="ceo"&&principal(currentUser);
-const canView=()=>hasAccess(currentUser)&&LEVELS[currentUser.role]>=1;
-const canManage=u=>canView()&&u&&!principal(u)&&u.id!==currentUser.id&&(isCEO()||(u.rawState==="aprobado"&&LEVELS[currentUser.role]>=2&&LEVELS[u.role]<LEVELS[currentUser.role]&&LEVELS[u.baseRole]<LEVELS[currentUser.role]));
-const allowedRoles=()=>ROLES.filter(r=>r!=="ceo"&&LEVELS[r]<LEVELS[currentUser.role]);
-function profile(p){
- const until=p.acceso_hasta?Date.parse(p.acceso_hasta):null;
- const roleUntil=p.rango_hasta?Date.parse(p.rango_hasta):null;
- return {id:p.id,username:p.apodo,loginName:p.usuario,role:roleUntil!==null&&roleUntil<=Date.now()?p.rango_base:p.rango,baseRole:p.rango_base,roleUntil,rawState:p.estado,approval:p.estado==="aprobado"&&until!==null&&until<=Date.now()?"expired":({pendiente:"pending",aprobado:"approved",rechazado:"rejected",vencido:"expired"}[p.estado]),blocked:p.bloqueado,principal:p.principal,expiresAt:until,registered:date(p.creado_en)};
-}
-function make(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
-function button(text,fn,cls=""){const e=make("button",text,cls);e.type="button";e.onclick=fn;return e}
-function msg(text){$("loginMessage").textContent=text}
-function show(id,visible){$(id).hidden=!visible}
-function date(ms){return new Date(ms).toLocaleString("es-DO")}
-function formatTime(ms){let s=Math.max(0,Math.ceil(ms/1000));const d=Math.floor(s/86400);return (d?d+"d ":"")+[Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,"0")).join(":")}
-function hex(bytes){return Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")}
-function unpack(result){if(result.error)throw result.error;return result.data}
-function errorText(e){
- const message=e?.message||String(e);
- if(e?.code==="PGRST205"||e?.code==="42P01")return "Faltan las tablas RBN. Ejecuta primero el SQL de usuarios y permisos en Supabase.";
- if(e?.code==="PGRST202")return "Faltan las funciones RBN. Revisa el SQL de usuarios y permisos.";
- if(e?.code==="42501")return "Supabase no permite esta operación para tu cuenta.";
- if(e?.code==="invalid_credentials")return "Usuario o contraseña incorrectos.";
- if(e?.code==="email_not_confirmed")return "Confirma primero tu correo electrónico.";
- return message;
-}
-function setCloudStatus(text){$("cloudStatus").textContent=text;show("cloudStatus",!!text)}
-function remember(){try{if($("remember").checked)localStorage.setItem(REMEMBER_KEY,$("loginUser").value.trim());else localStorage.removeItem(REMEMBER_KEY)}catch{}}
-function hideMain(message="",renewable=false){
- currentUser=null;users=[];devices=[];activity=[];expanded.clear();closeDeleteOne();show("main",false);show("loginPanel",true);
- $("sidebar").classList.remove("open");$("loginPass").value="";$("showPass").checked=false;$("loginPass").type="password";
- $("usersList").replaceChildren();$("requestsList").replaceChildren();$("historyList").replaceChildren();$("devices").replaceChildren();
- $("ceoNewPass").value="";show("renewButton",renewable);show("pendingLogout",!!authUser);switchAuth("login");msg(message);
- if(!coverState)showCoverVideo();
-}
-function refreshSession(){
- if(!hasAccess(currentUser)){
-  if(currentUser)hideMain("Tu acceso terminó. Solicita una nueva aprobación.",!currentUser.blocked);
-  return false;
- }
- if(currentUser.roleUntil!==null&&currentUser.roleUntil<=Date.now()&&currentUser.role!==currentUser.baseRole){
-  currentUser.role=currentUser.baseRole;
-  if((!canView()&&["admin","stats","ceo","history","requests"].includes(page))||(!isCEO()&&["ceo","media","history","requests"].includes(page)))navigate("devices");
- }
- return true;
-}
-async function logout(message=""){
- if(busy)return;
- busy=true;epoch++;authUser=null;hideMain("Cerrando sesión…");
- try{unpack(await db.auth.signOut({scope:"local"}));show("pendingLogout",false);msg(message||"Sesión cerrada.");}
- catch(e){show("pendingLogout",true);msg("No se pudo cerrar la sesión: "+errorText(e));}
- finally{busy=false}
-}
-function statusFor(u){
- if(!u)return "No existe el perfil de esta cuenta. Revisa el SQL de usuarios y permisos.";
- if(u.blocked)return "Tu cuenta está bloqueada.";
- if(u.approval==="pending")return "Tu solicitud está pendiente de aprobación de Morris.";
- return "Tu acceso no está autorizado. Puedes solicitar una nueva aprobación.";
-}
-async function rows(table,query=x=>x){
- const all=[];const size=500;
- for(let start=0;;start+=size){
-  const part=unpack(await query(db.from(table).select("*")).order("id").range(start,start+size-1))||[];
-  all.push(...part);if(part.length<size)return all;
- }
-}
-async function loadState(user){
- const gen=epoch;
- const row=unpack(await db.from("rbn_perfiles").select("*").eq("id",user.id).maybeSingle());
- if(gen!==epoch)return;
- const me=row?profile(row):null;
- authUser=user;$("loginUser").value=row?.usuario||$("loginUser").value;
- if(!hasAccess(me)){
-  const renewable=!!me&&!me.blocked&&["expired","rejected"].includes(me.approval);
-  if(currentUser||!$("main").hidden||$("pendingLogout").hidden)hideMain(statusFor(me),renewable);
-  else{show("renewButton",renewable);msg(statusFor(me));}
-  return;
- }
- const [rawDevices,rawUsers,rawActivity]=await Promise.all([
-  rows("rbn_dispositivos_virtuales",q=>q.eq("usuario_id",user.id)),
-  LEVELS[me.role]>=1?rows("rbn_perfiles"):Promise.resolve([row]),
-  me.role==="ceo"&&me.principal?db.from("rbn_historial").select("*").order("id",{ascending:false}).limit(200).then(unpack):Promise.resolve([])
- ]);
- if(gen!==epoch)return;
- const nextUsers=rawUsers.map(profile),nextDevices=rawDevices.map(d=>({id:String(d.id),name:d.nombre}));
- const oldUser=currentUser, changedUsers=JSON.stringify(users)!==JSON.stringify(nextUsers)||JSON.stringify(activity)!==JSON.stringify(rawActivity);
- const changedDevices=JSON.stringify(devices)!==JSON.stringify(nextDevices);
- users=nextUsers;devices=nextDevices;activity=rawActivity||[];
- if(!oldUser||oldUser.id!==me.id||$("main").hidden){showMain(me);return}
- currentUser=me;
- if((!canView()&&["admin","stats","ceo","history","requests"].includes(page))||(!isCEO()&&["ceo","media","history","requests"].includes(page))){navigate("devices");return}
- updateCountdown();
- if(changedUsers||oldUser.role!==me.role){updateHeader();if(!$("adminPage").hidden)renderAdmin();if(page==="account")$("accountDetails").textContent=me.username+" · "+me.role.toUpperCase()}
- if(changedDevices&&page==="devices")renderDevices();
-}
-async function loadMedia(){
- const row=unpack(await db.from("rbn_videos").select("*").eq("id",1).single());
- const next={cover:videoId(row.video_portada)||DEFAULT_VIDEO_ID,device:videoId(row.video_dispositivos)||DEFAULT_VIDEO_ID,autoplay:row.autoplay===true};
- const changed=JSON.stringify(next)!==JSON.stringify(media);media=next;
- if(changed&&!$("loginPanel").hidden)showCoverVideo();
-}
-async function login(e){
- e?.preventDefault();if(!ready||busy)return;
- busy=true;$("loginButton").disabled=true;show("renewButton",false);msg("Verificando cuenta en Supabase…");
- try{
-  epoch++;
-  const user=$("loginUser").value.trim().toLowerCase();
-  if(!/^[a-z0-9_.-]{3,60}$/.test(user))throw Error("Introduce tu nombre de usuario, no el correo.");
-  const result=await fetch(SUPABASE_URL+"/functions/v1/rbn-login",{
-   method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},
-   body:JSON.stringify({usuario:user,password:$("loginPass").value}),cache:"no-store"
-  });
-  if(result.status===404)throw Error("La función rbn-login aún no está desplegada en Supabase.");
-  const credentials=await result.json().catch(()=>({}));
-  if(!result.ok||!credentials.access_token||!credentials.refresh_token)throw Error(credentials.error||"No se pudo iniciar sesión. Comprueba que rbn-login esté desplegada.");
-  const data=unpack(await db.auth.setSession({access_token:credentials.access_token,refresh_token:credentials.refresh_token}));
-  authUser=data.user;remember();$("loginPass").value="";
-  await loadState(data.user);
- }catch(err){hideMain("No se pudo iniciar sesión: "+errorText(err))}
- finally{busy=false;$("loginButton").disabled=!ready}
-}
-function signupOptions(name){
- const options={data:{apodo:name,usuario:name.toLowerCase()}};
- if(["http:","https:"].includes(location.protocol))options.emailRedirectTo=location.origin+location.pathname;
- return options;
-}
-function signupInput(name,email,password){
- name=name.trim();email=email.trim();
- if(!/^[a-z0-9_.-]{3,60}$/.test(name.toLowerCase())||norm(name)==="morris"||password.length<8)throw Error("Usuario: 3–60 letras, números, punto, guion o guion bajo. Contraseña: mínimo 8. Morris está reservado.");
- return {email,password,options:signupOptions(name)};
-}
-async function register(e){
- e.preventDefault();if(!ready||busy||syncing)return;
- busy=true;$("registerButton").disabled=true;const out=$("registerMessage");
- try{
-  const email=$("newEmail").value.trim(),alias=$("newUser").value.trim();
-  const data=unpack(await db.auth.signUp(signupInput(alias,email,$("newPass").value)));
-  $("registerForm").reset();$("loginUser").value=alias;remember();
-  if(data.session&&data.user){authUser=data.user;epoch++;await loadState(data.user)}
-  else{switchAuth("login");msg("Revisa tu correo para confirmar la cuenta. Después inicia sesión y espera la aprobación.");}
- }catch(err){out.textContent="No se pudo registrar: "+errorText(err)}
- finally{busy=false;$("registerButton").disabled=!ready}
-}
-async function renew(){
- if(busy||syncing||!authUser)return;busy=true;$("renewButton").disabled=true;
- try{unpack(await db.rpc("rbn_renovar_acceso"));await loadState(authUser);msg("Solicitud de renovación enviada.")}
- catch(err){msg(errorText(err))}finally{busy=false;$("renewButton").disabled=false}
-}
-async function createAccount(e){
- e.preventDefault();if(!isCEO()||busy||syncing)return;
- busy=true;$("createAccountButton").disabled=true;const out=$("createAccountMessage");
- try{
-  const input=signupInput($("ceoNewName").value,$("ceoNewEmail").value,$("ceoNewPass").value);
-  // Un cliente temporal separado evita que la nueva cuenta reemplace la sesión de Morris.
-  const temporary=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"rbn-signup-temporary"}});
-  const result=unpack(await temporary.auth.signUp(input));
-  $("createAccountForm").reset();$("ceoNewPass").value="";
-  await loadState(authUser);
-  out.textContent="Solicitud procesada. Comprueba la cuenta en Usuarios registrados y aprueba su acceso. Si corresponde, debe confirmar su correo.";
- }catch(err){out.textContent="No se pudo crear: "+errorText(err)}
- finally{busy=false;$("createAccountButton").disabled=false}
-}
-function showMain(u){currentUser=u;expanded.clear();closeDeleteOne();$("deviceActionStatus").textContent="";navigate("devices");if(!currentUser)return;updateCountdown();show("main",true);show("loginPanel",false);stopCoverVideo()}
-function navigate(dest){if(!refreshSession())return;if(["admin","requests","stats","history","ceo"].includes(dest)&&!canView())dest="devices";if(["requests","history","ceo","media"].includes(dest)&&!isCEO())dest="devices";page=dest;if(dest!=="devices")closeDeleteOne();$("sidebar").classList.remove("open");show("devicePage",dest==="devices");show("appsPage",dest==="apps");show("accountPage",dest==="account");show("mediaPage",dest==="media");show("adminPage",["admin","requests","stats","history","ceo"].includes(dest));$("pageTitle").textContent=({devices:"Mis dispositivos",apps:"Aplicaciones",admin:"Usuarios registrados",requests:"Solicitudes de acceso",stats:"Estadísticas",history:"Historial",ceo:"Panel CEO",media:"Configurar videos",account:"Mi cuenta"})[dest]||"Mis dispositivos";updateHeader();if(dest==="devices")renderDevices();if(dest==="apps")renderApps();if(dest==="media")fillMediaForm();if(canView()&&!$("adminPage").hidden){renderAdmin();if(dest==="requests")$("requestsSection").scrollIntoView({block:"start"});if(dest==="history")$("historySection").scrollIntoView({block:"start"})}if(dest==="account")$("accountDetails").textContent=currentUser.username+" · "+currentUser.role.toUpperCase()}
-function updateHeader(){const pending=users.filter(u=>u.approval==="pending");show("ceoAlert",isCEO()&&pending.length>0);$("ceoAlert").textContent=pending.length?"🔔 Nuevas solicitudes de acceso: "+pending.length+" — entra en Solicitudes de acceso para revisarlas.":"";$("welcome").textContent=currentUser.username+" · "+currentUser.role.toUpperCase();const nav=$("navigation");nav.replaceChildren();let items=[["▣","Mis dispositivos","devices"],["◷","Tiempo de acceso","timer"],["＠","Cuentas","accounts"],["▦","Aplicaciones","apps"],["👤","Mi cuenta","account"]];if(canView())items.splice(1,0,["▥","Estadísticas","stats"],["♙","Usuarios registrados","admin"]);if(isCEO())items.splice(3,0,["🔔","Solicitudes de acceso","requests"],["♛","Panel CEO","ceo"],["▶","Configurar videos","media"],["▤","Historial","history"]);for(const [icon,label,dest] of items){const b=button("",()=>{if(dest==="timer"){$("countdown").scrollIntoView({block:"center",behavior:"smooth"});$("sidebar").classList.remove("open")}else if(dest==="accounts"){openExternal("https://accounts.google.com/");$("sidebar").classList.remove("open")}else navigate(dest)},"nav-btn"+(dest===page?" active":""));b.append(make("span",icon,"ico"),make("span",label));if(dest==="requests"){const n=users.filter(u=>u.approval==="pending").length;if(n)b.append(make("span",String(n),"badge"))}nav.append(b)}nav.append(make("div","Próximas funciones","nav-label"));for(const name of ["Publicaciones","Automatización","Scripts","Proxies","Biblioteca","Recursos","Soporte","Referidos","Facturación","Conectar teléfonos"]){const b=button(name,()=>{},"nav-btn");b.disabled=true;b.title="No implementado";nav.append(b)}nav.append(button("↪ Cerrar sesión",()=>logout(),"nav-btn"))}
-function updateCountdown(){if(!currentUser)return;$("countdown").textContent=currentUser.expiresAt==null?"Permanente":formatTime(Number(currentUser.expiresAt)-Date.now());$("expirationDate").textContent=currentUser.expiresAt==null?"Sin vencimiento":"Vence: "+date(currentUser.expiresAt)}
-function deviceData(){return {devices}}
-async function deviceOperation(fn,message){
- if(!refreshSession()||busy||syncing)return;
- busy=true;$("createButton").disabled=true;
- try{await fn();await loadState(authUser);if(currentUser){renderDevices();$("deviceActionStatus").textContent=message}return true}
- catch(e){$("deviceActionStatus").textContent="No se pudo completar: "+errorText(e);return false}
- finally{busy=false;$("createButton").disabled=false}
-}
-async function createDevice(){
- return deviceOperation(async()=>{
-  for(let attempt=0;attempt<3;attempt++){
-   const all=await rows("rbn_dispositivos_virtuales",q=>q.eq("usuario_id",currentUser.id));
-   const used=new Set(all.map(x=>x.nombre));let n=1;while(used.has("Teléfono "+n))n++;
-   const result=await db.from("rbn_dispositivos_virtuales").insert({nombre:"Teléfono "+n});
-   if(!result.error)return;if(result.error.code!=="23505")throw result.error;
-  }
-  throw Error("Otro equipo está creando dispositivos. Inténtalo otra vez.");
- },"Dispositivo guardado en Supabase.");
-}
-async function deleteDevice(id){
- const d=devices.find(x=>x.id===String(id));
- if(!d||!refreshSession()||!confirm("¿Eliminar únicamente "+d.name+"?"))return;
- return deleteSelected(d);
-}
-async function deleteSelected(d){
- const ok=await deviceOperation(async()=>{
-  const result=unpack(await db.from("rbn_dispositivos_virtuales").delete().eq("id",d.id).eq("usuario_id",currentUser.id).select("id"));
-  if(!result?.length)throw Error("El dispositivo ya no existe o no tienes acceso.");
-  expanded.delete(d.id);
- },d.name+" eliminado correctamente.");
- if(ok)closeDeleteOne();
-}
-async function deleteAll(){
- if(!refreshSession()||!devices.length||!confirm("¿Borrar todos tus dispositivos?"))return;
- return deviceOperation(async()=>{unpack(await db.from("rbn_dispositivos_virtuales").delete().eq("usuario_id",currentUser.id));expanded.clear()},"Dispositivos eliminados.");
-}
-function openExternal(url){if(refreshSession())window.open(url===VIDEO_URL?watchUrl(mediaConfig().device):url,"_blank","noopener,noreferrer")}
-function renderApps(){
- if(!currentUser)return;
- const area=$("appsList"),categoryArea=$("appCategories");
- const term=norm($("appSearch").value).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
- area.replaceChildren();categoryArea.replaceChildren();
- for(const category of APP_CATEGORIES){
-  const tab=button(category,()=>{if(!refreshSession())return;appCategory=category;renderApps()},"app-category"+(category===appCategory?" active":""));
-  tab.setAttribute("aria-pressed",String(category===appCategory));categoryArea.append(tab);
- }
- const filtered=APPS.filter(([name,,,,category])=>(appCategory==="Todas"||appCategory===category)&&norm(name+" "+category).normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(term));
- $("appCount").textContent=filtered.length+" de "+APPS.length+" aplicaciones";
- show("noApps",filtered.length===0);
- for(const [name,icon,cls,url,category,color] of filtered){
-  const tile=button("",()=>openExternal(url),"app-card");
-  tile.setAttribute("aria-label","Abrir "+name+" en una pestaña nueva");
-  const logo=make("span",icon,"app-icon "+cls);
-  logo.style.backgroundColor=color;
-  if(cls==="snap")logo.style.color="#151515";
-  tile.append(logo,make("strong",name),make("small",category,"muted"),make("span","Abrir aplicación ↗"));
-  area.append(tile);
- }
-}
-$("appSearch").addEventListener("input",renderApps);
-
-function closeDeleteOne(){
- show("deleteOnePanel",false);$("deleteOneSelect").value="";$("deleteOneConfirm").disabled=true;$("deleteOneStatus").textContent="";
-}
-function updateDeleteOne(d){
- $("deleteOneButton").disabled=d.devices.length===0;
- if(!d.devices.length){closeDeleteOne();return}
- if($("deleteOnePanel").hidden)return;
- const select=$("deleteOneSelect"),previous=select.value;select.replaceChildren();
- const placeholder=make("option","Selecciona un teléfono");placeholder.value="";placeholder.disabled=true;select.append(placeholder);
- for(const item of d.devices){const option=make("option",item.name);option.value=String(item.id);select.append(option)}
- select.value=d.devices.some(item=>String(item.id)===previous)?previous:"";
- $("deleteOneConfirm").disabled=!select.value;
-}
-function openDeleteOne(){
- if(!refreshSession())return;
- const d=deviceData();if(!d.devices.length)return;
- show("deleteOnePanel",true);$("deleteOneStatus").textContent="";updateDeleteOne(d);$("deleteOneSelect").focus();
-}
-function submitDeleteOne(event){
- event.preventDefault();const item=devices.find(x=>x.id===$("deleteOneSelect").value);
- if(item)deleteDevice(item.id);else $("deleteOneStatus").textContent="Selecciona un teléfono válido.";
-}
-function renderDevices(){
- if(!currentUser)return;
- const d=deviceData(),area=$("devices");
- $("deviceCount").textContent=d.devices.length;updateDeleteOne(d);
- $("deleteAllButton").disabled=!d.devices.length;
- show("emptyMessage",!d.devices.length);
- area.replaceChildren();
- for(const x of d.devices){
-  const card=make("article",undefined,"device");
-  const phone=make("div",undefined,"phone");
-  phone.tabIndex=0;
-  phone.setAttribute("role","group");
-  phone.setAttribute("aria-label","Teléfono virtual: "+x.name);
-  const screen=make("div",undefined,"screen");
-  screen.append(make("span",undefined,"island"));
-  const apps=make("div",undefined,"apps");apps.setAttribute("aria-label","24 aplicaciones del teléfono");apps.tabIndex=0;
-  for(const [name,icon,cls,url,category,color] of PHONE_APPS){
-   const b=button("",()=>openExternal(url),"app-link");
-   b.setAttribute("aria-label",name+" de "+x.name);
-   const logo=make("span",icon,"app-icon "+cls);logo.style.backgroundColor=color;logo.style.color=cls==="snap"?"#151515":"white";b.append(logo,make("span",name,"app-name"));
-   b.addEventListener("click",e=>e.stopPropagation());
-   apps.append(b);
-  }
-  const dock=make("div",undefined,"dock");
-  const g=button("",()=>openExternal("https://accounts.google.com/"),"app-link");
-  g.setAttribute("aria-label","Abrir Google");
-  g.append(make("span","G","app-icon"));
-  g.addEventListener("click",e=>e.stopPropagation());
-  const menu=button("",()=>toggle(),"app-link");
-  menu.setAttribute("aria-label","Opciones de "+x.name);
-  menu.append(make("span","⋯","app-icon"));
-  menu.addEventListener("click",e=>e.stopPropagation());
-  dock.append(g,menu);
-  screen.append(make("div","24 aplicaciones · Desliza ↓","phone-app-caption"),apps,dock,make("span",undefined,"home-bar"));
-  phone.append(screen);
-  const actions=make("div",undefined,"device-actions");
-  actions.hidden=!expanded.has(x.id);
-  menu.setAttribute("aria-expanded",String(!actions.hidden));
-  function toggle(){if(!refreshSession())return;expanded.has(x.id)?expanded.delete(x.id):expanded.add(x.id);actions.hidden=!expanded.has(x.id);menu.setAttribute("aria-expanded",String(!actions.hidden))}
-  phone.onclick=toggle;
-  phone.onkeydown=e=>{if(e.target===phone&&["Enter"," "].includes(e.key)){e.preventDefault();toggle()}};
-  actions.append(
-   button("＋ Crear cuenta de Google",()=>openExternal("https://accounts.google.com/signup")),
-   button("Iniciar sesión en Google",()=>openExternal("https://accounts.google.com/"),"secondary"),
-   button("▶ Abrir YouTube",()=>openExternal(VIDEO_URL),"danger"),
-   make("small","Si YouTube requiere una cuenta, inicia sesión en Google en la pestaña que se abre."),
-   button("Borrar dispositivo",()=>deleteDevice(x.id),"outline")
-  );
-  card.append(phone,make("h3",x.name),make("p","● Disponible","device-status"),actions);
-  area.append(card);
- }
-}
-function roleSelect(selected,roles=ROLES){const s=make("select");s.setAttribute("aria-label","Rango");for(const r of roles){const o=make("option",r.toUpperCase());o.value=r;s.append(o)}s.value=roles.includes(selected)?selected:roles[0];return s}
-function target(id){if(!refreshSession())return null;const u=users.find(x=>x.id===id);return canManage(u)?u:null}
-async function manage(id,action,role=null,seconds=null){
- if(!target(id)||busy||syncing)return;
- busy=true;
- try{
-  unpack(await db.rpc("rbn_gestionar_usuario",{p_usuario:id,p_accion:action,p_rango:role,p_segundos:seconds}));
-  await loadState(authUser);if(canView())renderAdmin();$("refreshMessage").textContent="Cambio guardado en Supabase.";
- }catch(e){alert("No se pudo completar: "+errorText(e))}
- finally{busy=false}
-}
-function changeRole(id,role){if(target(id)&&allowedRoles().includes(role))return manage(id,"rango",role)}
-function approve(id,role,ms){const u=target(id);if(!u||!isCEO()||!allowedRoles().includes(role)||u.blocked)return;
- const seconds=ms===null?null:Math.ceil(ms/1000);
- if(seconds!==null&&(!Number.isFinite(seconds)||seconds<1||seconds>315360000))return alert("Duración inválida.");
- if(confirm("¿Autorizar a "+u.username+" como "+role+" durante "+(ms===null?"tiempo permanente":formatTime(ms))+"?"))return manage(id,"aprobar",role,seconds)
-}
-function reject(id){const u=target(id);if(u&&isCEO()&&confirm("¿Revocar acceso de "+u.username+"?"))return manage(id,"revocar")}
-function toggleBlock(id){const u=target(id);if(u)return manage(id,u.blocked?"desbloquear":"bloquear")}
-function temporaryRole(id,role){
- if(!target(id)||!allowedRoles().includes(role))return;
- const hours=prompt("¿Durante cuántas horas tendrá el nuevo rango?","24");
- if(hours===null)return;const seconds=Math.ceil(Number(hours)*3600);
- if(!Number.isFinite(seconds)||seconds<1||seconds>315360000)return alert("Duración inválida.");
- return manage(id,"rango_temporal",role,seconds);
-}
-function approvalControls(u){const box=make("div",undefined,"approval"),role=roleSelect(u.role,allowedRoles()),amount=make("input"),unit=make("select");amount.type="number";amount.min="0.01";amount.step="any";amount.value="30";amount.setAttribute("aria-label","Cantidad de tiempo");unit.setAttribute("aria-label","Unidad de tiempo");for(const [label,val] of [["Minutos",60000],["Horas",3600000],["Días",86400000],["Permanente",0]]){const o=make("option",label);o.value=val;unit.append(o)}unit.onchange=()=>amount.disabled=unit.value==="0";const presets=make("div",undefined,"row");for(const [label,a,m] of [["5 min",5,60000],["30 min",30,60000],["1 hora",1,3600000],["24 horas",24,3600000],["Permanente",1,0]])presets.append(button(label,()=>{amount.value=a;unit.value=m;amount.disabled=m===0},"secondary"));const time=make("div",undefined,"row");time.append(amount,unit);box.append(make("h3","Configurar tiempo de acceso"),make("label","Rango"),role,presets,make("label","Duración personalizada"),time,button("Aprobar / renovar acceso",()=>approve(u.id,role.value,unit.value==="0"?null:Number(amount.value)*Number(unit.value))));return box}
-function userCard(u,request=false){
- const card=make("article",undefined,"user-card");
- card.append(make("h3",u.username+(principal(u)?" · CEO principal":"")),make("p","Usuario de acceso: "+(u.loginName||u.username),"muted"),make("p","Rango: "+u.role.toUpperCase()),make("p","Estado: "+(STATES[u.approval]||"No autorizado")+(u.blocked?" · Bloqueado":"")),make("p","Registro: "+u.registered,"muted"));
- if(u.roleUntil>Date.now())card.append(make("p","Rango temporal hasta: "+date(u.roleUntil),"muted"));
- if(u.approval==="approved"){const t=make("p",u.expiresAt==null?"Acceso permanente":"Tiempo restante: "+formatTime(u.expiresAt-Date.now()),"muted");if(u.expiresAt!=null)t.dataset.expires=u.expiresAt;card.append(t)}
- if(canManage(u)){
-  if(isCEO())card.append(approvalControls(u),button(u.approval==="pending"?"Rechazar solicitud":"Revocar acceso",()=>reject(u.id),"outline"));
-  if(!request){
-   const role=roleSelect(u.role,allowedRoles());
-   card.append(role,button("Guardar rango",()=>changeRole(u.id,role.value),"gold"),button("Rango temporal",()=>temporaryRole(u.id,role.value),"secondary"),button(u.blocked?"Desbloquear":"Bloquear",()=>toggleBlock(u.id),"secondary"));
-  }
- }
- return card;
-}
-function renderUserList(){if(!canView())return;const list=$("usersList"),search=norm($("searchUser").value),r=$("filterRole").value,s=$("filterStatus").value;list.replaceChildren();const filtered=users.filter(u=>norm(u.username).includes(search)&&(r==="all"||u.role===r)&&(s==="all"||u.approval===s));if(!filtered.length)list.append(make("p","No se encontraron usuarios.","muted"));for(const u of filtered)list.append(userCard(u))}
-function renderAdmin(){if(!refreshSession()||!canView())return;updateHeader();$("adminTitle").textContent=isCEO()?"Panel de control CEO":"Panel de administración";const pending=users.filter(u=>u.approval==="pending");const stats=$("stats");stats.replaceChildren();for(const [label,n] of [["Registrados",users.length],["Pendientes",pending.length],["Aprobados",users.filter(hasAccess).length],["Vencidos",users.filter(u=>u.approval==="expired").length],["Rechazados",users.filter(u=>u.approval==="rejected").length],["Bloqueados",users.filter(u=>u.blocked).length]]){const card=make("div",undefined,"stat");card.append(make("strong",String(n)),make("span",label,"muted"));stats.append(card)}show("newNotice",isCEO()&&pending.length>0);$("newNotice").textContent="🔔 Solicitudes pendientes: "+pending.map(u=>u.username).join(", ");show("createAccountSection",isCEO());show("requestsSection",isCEO());show("historySection",isCEO());$("requestsList").replaceChildren();$("historyList").replaceChildren();if(isCEO()){if(!pending.length)$("requestsList").append(make("p","No tienes solicitudes pendientes.","muted"));for(const u of pending)$("requestsList").append(userCard(u,true));const h=activity.map(x=>({date:date(x.creado_en),username:users.find(u=>u.id===x.objetivo)?.username||"",action:x.accion,role:x.detalle,actor:users.find(u=>u.id===x.actor)?.username||""}));if(!h.length)$("historyList").append(make("p","No hay actividades registradas.","muted"));for(const x of h)$("historyList").append(make("div",[x.date,x.username,x.action,x.role,x.actor].filter(Boolean).join(" · "),"history-item"))}renderUserList()}
-async function changeOwnPassword(){
- if(!refreshSession()||busy||syncing||!authUser?.email)return;
- const old=prompt("Contraseña actual:");if(old===null)return;
- const next=prompt("Nueva contraseña de mínimo 8 caracteres:");if(next===null||next.length<8)return;
- busy=true;
- try{unpack(await db.auth.signInWithPassword({email:authUser.email,password:old}));unpack(await db.auth.updateUser({password:next}));alert("Contraseña actualizada.")}
- catch(e){alert(errorText(e))}finally{busy=false}
-}
-$("changeOwnPassword").onclick=changeOwnPassword;
-async function sync(){
- if(!ready||busy||syncing)return;
- syncing=true;
- try{
-  const gen=epoch;const session=unpack(await db.auth.getSession()).session;
-  if(gen!==epoch||busy)return;
-  if(session?.user){await loadState(session.user);if(currentUser)setCloudStatus("")}
-  else if(authUser||currentUser){epoch++;authUser=null;hideMain("Sesión cerrada.")}
-  await loadMedia();
- }catch(e){if(currentUser)setCloudStatus("No se pudo sincronizar: "+errorText(e));else if(authUser)msg("No se pudo verificar tu perfil: "+errorText(e));console.warn(e)}
- finally{syncing=false}
-}
-$("loginForm").addEventListener("submit",login);$("registerForm").addEventListener("submit",register);$("renewButton").onclick=renew;$("logoutButton").onclick=()=>logout();$("menuButton").onclick=()=>$("sidebar").classList.toggle("open");$("showPass").onchange=()=>$("loginPass").type=$("showPass").checked?"text":"password";$("remember").onchange=remember;$("loginUser").oninput=()=>{remember();show("renewButton",false)};$("createButton").onclick=()=>{$("deviceActionStatus").textContent="";createDevice()};$("deleteOneButton").onclick=openDeleteOne;$("deleteOneCancel").onclick=closeDeleteOne;$("deleteOneSelect").onchange=()=>{$("deleteOneConfirm").disabled=!$("deleteOneSelect").value;$("deleteOneStatus").textContent=""};$("deleteOneForm").addEventListener("submit",submitDeleteOne);$("deleteAllButton").onclick=deleteAll;$("searchUser").oninput=renderUserList;$("filterRole").onchange=renderUserList;$("filterStatus").onchange=renderUserList;$("refreshButton").onclick=async()=>{if(!refreshSession()||!canView()||busy||syncing)return;await sync();if(canView()){renderAdmin();$("refreshMessage").textContent="Consulta de registros: "+date(Date.now())}};for(const r of ROLES){const o=make("option",r.toUpperCase());o.value=r;$("filterRole").append(o)}
-$("pendingLogout").onclick=()=>logout();
-$("createAccountForm").addEventListener("submit",createAccount);
-window.addEventListener("focus",sync);
-setInterval(sync,15000);
-setInterval(()=>{if(currentUser){if(refreshSession())updateCountdown()}document.querySelectorAll("[data-expires]").forEach(el=>el.textContent="Tiempo restante: "+formatTime(Number(el.dataset.expires)-Date.now()))},1000);
-for(const strip of document.querySelectorAll(".lights"))for(const color of ["#ed505c","#eac977","#8be4ab","#a5d2ff","#ed505c","#eac977","#8be4ab","#a5d2ff"]){const bulb=make("i");bulb.style.color=color;strip.append(bulb)}for(let i=0;i<20;i++){const f=make("span","❄","flake");f.style.left=Math.random()*100+"%";f.style.fontSize=8+Math.random()*10+"px";f.style.animationDuration=10+Math.random()*13+"s";f.style.animationDelay=-Math.random()*23+"s";$("snow").append(f)}
-
-/* Configuración independiente de los videos y controles de portada */
-const BROWSER_ID_KEY="RBN_OFICIAL_BROWSER_ID_V1";
-const DEFAULT_VIDEO_ID="M9UeRm6JMJc";
-const VALID_VIDEO_ID=/^[A-Za-z0-9_-]{11}$/;
-function videoId(value){
- const v=String(value??"").trim();
- if(VALID_VIDEO_ID.test(v))return v;
- try{
-  const u=new URL(v);
-  if(!["https:","http:"].includes(u.protocol)||u.username||u.password||u.port)return null;
-  const host=u.hostname.toLowerCase(),parts=u.pathname.split("/").filter(Boolean);
-  let id=null;
-  if(host==="youtu.be")id=parts[0];
-  else if(["youtube.com","www.youtube.com","m.youtube.com","music.youtube.com","youtube-nocookie.com","www.youtube-nocookie.com"].includes(host)){
-   if(parts[0]==="watch")id=u.searchParams.get("v");
-   else if(["embed","shorts","live","v"].includes(parts[0]))id=parts[1];
-  }
-  return typeof id==="string"&&VALID_VIDEO_ID.test(id)?id:null;
- }catch{return null}
-}
-function watchUrl(id){return "https://www.youtube.com/watch?v="+id}
-function mediaConfig(){return media}
-function browserIdentifier(){
- try{
-  let id=localStorage.getItem(BROWSER_ID_KEY);
-  if(!id){
-   const code=hex(crypto.getRandomValues(new Uint8Array(8))).toUpperCase();
-   id="RBN-"+code.match(/.{4}/g).join("-");
-   localStorage.setItem(BROWSER_ID_KEY,id);
-  }
-  return id;
- }catch{return "No disponible"}
-}
-async function copyBrowserId(){
- const value=$("browserId").textContent;
- if(value==="No disponible")return;
- try{
-  if(!navigator.clipboard?.writeText)throw Error("Clipboard no disponible");
-  await navigator.clipboard.writeText(value);
-  $("browserIdMessage").textContent="Identificador copiado.";
- }catch{
-  const field=make("textarea");field.value=value;field.setAttribute("readonly","");field.style.position="fixed";field.style.opacity="0";document.body.append(field);
-  field.select();let copied=false;try{copied=document.execCommand("copy")}catch{}field.remove();
-  $("browserIdMessage").textContent=copied?"Identificador copiado.":"Selecciona y copia el identificador manualmente.";
- }
-}
-function switchAuth(view){
- const loginMode=view!=="register";
- show("loginView",loginMode);show("registerView",!loginMode);
- $("loginTab").classList.toggle("active",loginMode);
- $("registerTab").classList.toggle("active",!loginMode);
- $("loginTab").setAttribute("aria-pressed",String(loginMode));
- $("registerTab").setAttribute("aria-pressed",String(!loginMode));
- $("lobbyMenu").open=false;
-}
-let coverState="";
-function stopCoverVideo(){
- const frame=$("lobbyVideo");frame.removeAttribute("src");
- show("lobbyVideo",false);show("videoPlaceholder",true);coverState="";
-}
-function showCoverVideo(play=false){
- const config=mediaConfig(),frame=$("lobbyVideo");
- $("openYoutube").href=watchUrl(config.cover);
- if($("loginPanel").hidden){stopCoverVideo();return}
- const auto=play||config.autoplay;
- const next=config.cover+"|"+auto+"|"+play;
- if(next===coverState)return;
- coverState=next;
- // Display the YouTube player by default; autoplay is opt-in and muted.
- const muted=config.autoplay&&!play?1:0;
- frame.src="https://www.youtube-nocookie.com/embed/"+config.cover+"?autoplay="+(auto?1:0)+"&mute="+muted+"&playsinline=1&rel=0";
- show("lobbyVideo",true);show("videoPlaceholder",false);
- $("playerMessage").textContent=location.protocol==="file:"?
-  "Si YouTube no reproduce desde el archivo local, abre la página con Live Server o utiliza Abrir en YouTube.":
-  "Si el video no permite reproducción insertada, utiliza Abrir en YouTube.";
-}
-function popupCover(){
- $("lobbyMenu").open=false;
- window.open(watchUrl(mediaConfig().cover),"_blank","popup,width=960,height=600,noopener,noreferrer");
-}
-async function fullscreenCover(){
- try{
-  if(document.fullscreenElement)await document.exitFullscreen();
-  else if($("lobbyPlayer").requestFullscreen){
-   if($("lobbyVideo").hidden)showCoverVideo(true);
-   await $("lobbyPlayer").requestFullscreen();
-  }else{$("playerMessage").textContent="Usa el botón de pantalla completa del reproductor de YouTube."}
- }catch{$("playerMessage").textContent="Usa el botón de pantalla completa del reproductor de YouTube."}
-}
-function fillMediaForm(){
- if(!isCEO())return;
- const config=mediaConfig();
- $("coverUrl").value=watchUrl(config.cover);$("phoneUrl").value=watchUrl(config.device);
- $("coverAutoplay").checked=config.autoplay;$("mediaStatus").textContent="";
-}
-function previewMedia(field){
- if(!refreshSession()||!isCEO())return;
- const id=videoId($(field).value);
- if(!id){$("mediaStatus").textContent="Introduce un enlace válido de un video de YouTube.";return}
- window.open(watchUrl(id),"_blank","noopener,noreferrer");
-}
-async function saveMedia(event){
- event.preventDefault();if(!refreshSession()||!isCEO()||busy||syncing)return;
- const cover=videoId($("coverUrl").value),device=videoId($("phoneUrl").value);
- if(!cover||!device){$("mediaStatus").textContent="Introduce dos enlaces válidos de YouTube.";return}
- busy=true;
- try{
-  const updated=unpack(await db.from("rbn_videos").update({video_portada:cover,video_dispositivos:device,autoplay:$("coverAutoplay").checked}).eq("id",1).select("id"));
-  if(!updated?.length)throw Error("No se pudo actualizar la configuración.");
-  await loadMedia();$("coverUrl").value=watchUrl(cover);$("phoneUrl").value=watchUrl(device);
-  $("mediaStatus").textContent="Videos guardados en Supabase.";
- }catch(e){$("mediaStatus").textContent=errorText(e)}finally{busy=false}
-}
-function setupLobby(){
- $("browserId").textContent=browserIdentifier();
- $("loginTab").onclick=()=>switchAuth("login");$("registerTab").onclick=()=>switchAuth("register");
- $("menuLogin").onclick=()=>switchAuth("login");$("menuRegister").onclick=()=>switchAuth("register");
- $("menuCopyId").onclick=()=>{$("lobbyMenu").open=false;copyBrowserId()};$("copyBrowserId").onclick=copyBrowserId;
- $("loadCoverVideo").onclick=()=>showCoverVideo(true);
- $("fullVideo").onclick=fullscreenCover;$("popupVideo").onclick=popupCover;$("menuOpenVideo").onclick=popupCover;
- $("previewCover").onclick=()=>previewMedia("coverUrl");$("previewPhone").onclick=()=>previewMedia("phoneUrl");
- $("mediaForm").addEventListener("submit",saveMedia);
- showCoverVideo();
-}
-
-async function initialize(){
- try{
-  if(!db)throw Error("No se cargó Supabase. Comprueba tu conexión a Internet.");
-  try{const remembered=localStorage.getItem(REMEMBER_KEY);if(remembered){$("loginUser").value=remembered;$("remember").checked=true}}catch{}
-  ready=true;window.rbnStarted=true;$("loginButton").disabled=false;$("registerButton").disabled=false;
-  msg("Inicia sesión con tu nombre de usuario y tu contraseña.");
-  await sync();
- }catch(err){msg("No se pudo iniciar: "+errorText(err))}
- finally{window.rbnStartupFinished=true}
-}
-setupLobby();
-initialize();
-</script>
-</body>
-</html>
+.media-option p{font-size:13px;line-height:1.5;color:
